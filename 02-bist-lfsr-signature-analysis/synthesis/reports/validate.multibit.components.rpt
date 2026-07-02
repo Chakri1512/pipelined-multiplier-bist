@@ -1,0 +1,125 @@
+ 
+****************************************
+Report : multibit
+Design : validate
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:51:20 2025
+****************************************
+
+Attributes:
+    b - black box (unknown)
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    u - contains unmapped logic
+
+
+Multibit Component : bist_counter_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+bist_counter_reg[7]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[6]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[5]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[4]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[3]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[2]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[1]     **SEQGEN**                     0.00   1      n, u
+bist_counter_reg[0]     **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 8 cells                                          0.00   8
+
+
+Multibit Component : lfsr_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+sa_lower/lfsr_reg[15]   **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[14]   **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[13]   **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[12]   **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[11]   **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[10]   **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[9]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[8]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[7]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[6]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[5]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[4]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[3]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[2]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[1]    **SEQGEN**                     0.00   1      n, u
+sa_lower/lfsr_reg[0]    **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 16 cells                                         0.00   16
+
+
+Multibit Component : lfsr_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+sa_upper/lfsr_reg[15]   **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[14]   **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[13]   **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[12]   **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[11]   **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[10]   **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[9]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[8]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[7]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[6]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[5]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[4]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[3]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[2]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[1]    **SEQGEN**                     0.00   1      n, u
+sa_upper/lfsr_reg[0]    **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 16 cells                                         0.00   16
+
+
+Multibit Component : out_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+sa_lower/out_reg[15]    **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[14]    **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[13]    **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[12]    **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[11]    **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[10]    **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[9]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[8]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[7]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[6]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[5]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[4]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[3]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[2]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[1]     **SEQGEN**                     0.00   1      n, u
+sa_lower/out_reg[0]     **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 16 cells                                         0.00   16
+
+
+Multibit Component : out_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+sa_upper/out_reg[15]    **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[14]    **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[13]    **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[12]    **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[11]    **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[10]    **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[9]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[8]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[7]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[6]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[5]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[4]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[3]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[2]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[1]     **SEQGEN**                     0.00   1      n, u
+sa_upper/out_reg[0]     **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 16 cells                                         0.00   16
+
+
+Total 5 Multibit Components
+1

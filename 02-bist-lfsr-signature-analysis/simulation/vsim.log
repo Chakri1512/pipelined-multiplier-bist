@@ -1,0 +1,142 @@
+Reading pref.tcl
+
+# 10.6e_2
+
+# vsim -c work.tb_fast -do "run -all" 
+# Start time: 18:08:31 on Mar 18,2025
+# //  Questa Sim-64
+# //  Version 10.6e_2 linux_x86_64 Nov 20 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.chip_tb(fast)
+# Loading work.chip(fast)
+# Loading work.multmode(fast)
+# Loading work.INVX0P6BA12TR(fast)
+# Loading work.AO22X0P5A12TR(fast)
+# Loading work.lfsr16_multmode_1(fast)
+# Loading work.DFFRPQX0P5A12TR(fast)
+# Loading work.DFFQX0P5A12TR(fast)
+# Loading work.DFFSQX0P5A12TR(fast)
+# Loading work.INVX0P5BA12TR(fast)
+# Loading work.XOR2X0P5A12TR(fast)
+# Loading work.lfsr16_multmode_0(fast)
+# Loading work.mult(fast)
+# Loading work.ADDFX1A12TR(fast)
+# Loading work.NOR3X1MA12TR(fast)
+# Loading work.OAI21X0P7A12TR(fast)
+# Loading work.OAI21X0P5A12TR(fast)
+# Loading work.OAI211X0P7A12TR(fast)
+# Loading work.AOI221X0P5A12TR(fast)
+# Loading work.AOI221X0P7A12TR(fast)
+# Loading work.AOI21BX0P7A12TR(fast)
+# Loading work.NOR2X1MA12TR(fast)
+# Loading work.NAND2BX0P5A12TR(fast)
+# Loading work.NAND2X0P7BA12TR(fast)
+# Loading work.NAND2BX1A12TR(fast)
+# Loading work.OAI2XB1X0P7A12TR(fast)
+# Loading work.OAI21BX0P5A12TR(fast)
+# Loading work.NAND3X1MA12TR(fast)
+# Loading work.NOR3X0P5MA12TR(fast)
+# Loading work.AO1B2X0P5A12TR(fast)
+# Loading work.BUFX1A12TR(fast)
+# Loading work.INVX0P8BA12TR(fast)
+# Loading work.OAI22X0P5A12TR(fast)
+# Loading work.NAND2X0P5BA12TR(fast)
+# Loading work.OAI221X0P5A12TR(fast)
+# Loading work.AOI22X0P5A12TR(fast)
+# Loading work.NOR2X0P5MA12TR(fast)
+# Loading work.AO21BX0P5A12TR(fast)
+# Loading work.AND2X0P5A12TR(fast)
+# Loading work.AOI21X0P5A12TR(fast)
+# Loading work.XNOR2X0P5A12TR(fast)
+# Loading work.AOI31X0P5A12TR(fast)
+# Loading work.NAND4X0P5MA12TR(fast)
+# Loading work.AOI2XB1X0P5A12TR(fast)
+# Loading work.INVX0P5A12TR(fast)
+# Loading work.OAI211X0P5A12TR(fast)
+# Loading work.NAND2X0P5MA12TR(fast)
+# Loading work.INVX2A12TR(fast)
+# Loading work.NAND3X0P5MA12TR(fast)
+# Loading work.NOR2X1A12TR(fast)
+# Loading work.AOI211X0P5A12TR(fast)
+# Loading work.OA22X0P5A12TR(fast)
+# Loading work.OA21X0P5A12TR(fast)
+# Loading work.XOR3X0P5A12TR(fast)
+# Loading work.OR2X0P5A12TR(fast)
+# Loading work.AOI21BX0P5A12TR(fast)
+# Loading work.AO21X0P5A12TR(fast)
+# Loading work.NAND3X0P7MA12TR(fast)
+# Loading work.NOR3X1P4MA12TR(fast)
+# Loading work.DLY2X0P5A12TR(fast)
+# Loading work.NOR2X0P5A12TR(fast)
+# Loading work.validate(fast)
+# Loading work.AND3X0P5A12TR(fast)
+# Loading work.OR4X0P5A12TR(fast)
+# Loading work.sa16_validate_1(fast)
+# Loading work.sa16_validate_0(fast)
+# Loading instances from ../synthesis/results/mult.mapped.sdf
+# Loading instances from ../synthesis/results/multmode.mapped.sdf
+# Loading instances from ../synthesis/results/validate.mapped.sdf
+# ** Warning: (vsim-3015) ../synthesis/chip.v(33): [PCDPC] - Port size (32) does not match connection size (1) for port 'signature'. The port definition is at: ../synthesis/results/validate.mapped.v(128).
+#    Time: 0 ps  Iteration: 0  Instance: /chip_tb/dut/val File: ../synthesis/results/validate.mapped.v
+# Loading timing data from ../synthesis/results/mult.mapped.sdf
+# Loading timing data from ../synthesis/results/multmode.mapped.sdf
+# Loading timing data from ../synthesis/results/validate.mapped.sdf
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /chip_tb File: chip_tb.v
+# run -all
+# Running BIST test...
+# BIST completed.
+# BIST PASSED!
+# Testing Normal Mode with GoldenResult inputs...
+# Applying Inputs: a = -91, b = -43
+# Applying Inputs: a = -107, b = -96
+# Applying Inputs: a = 98, b = -47
+# Applying Inputs: a = -37, b = -3
+# Applying Inputs: a = -79, b = 47
+# Applying Inputs: a = -117, b = -83
+# Applying Inputs: a = -123, b = 78
+# Applying Inputs: a = -96, b = 14
+# Applying Inputs: a = 32, b = -78
+# Applying Inputs: a = 45, b = -49
+# Applying Inputs: a = 102, b = -64
+# Applying Inputs: a = -22, b = -22
+# Applying Inputs: a = -53, b = -23
+# Applying Inputs: a = -111, b = -101
+# Applying Inputs: a = -99, b = -122
+# Applying Inputs: a = 69, b = -126
+# Applying Inputs: a = 60, b = 94
+# Applying Inputs: a = 76, b = 115
+# Applying Inputs: a = 2, b = 112
+# Applying Inputs: a = -73, b = 18
+# Applying Inputs: a = -42, b = -88
+# Applying Inputs: a = 74, b = 73
+# Applying Inputs: a = 118, b = 122
+# Applying Inputs: a = 113, b = 35
+# Applying Inputs: a = 50, b = -55
+# Applying Inputs: a = 114, b = 47
+# Applying Inputs: a = -78, b = -119
+# Applying Inputs: a = -92, b = -1
+# Applying Inputs: a = -95, b = 74
+# Applying Inputs: a = -112, b = -127
+# Applying Inputs: a = -82, b = -83
+# Applying Inputs: a = -107, b = 106
+# Applying Inputs: a = 27, b = -65
+# Applying Inputs: a = 92, b = -103
+# Applying Inputs: a = -111, b = -47
+# Applying Inputs: a = 115, b = -47
+# Simulation completed.
+# ** Note: $finish    : chip_tb.v(109)
+#    Time: 3505 ns  Iteration: 1  Instance: /chip_tb
+# End time: 18:08:32 on Mar 18,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 1

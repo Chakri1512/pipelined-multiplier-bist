@@ -1,0 +1,3225 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_2/synthesis
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+# source ${SCRIPT_PATH}/rm_dc_scripts/dc.tcl
+if { ![info exists SCRIPT_PATH] } {
+    if { [info exists ::env(SCRIPT_PATH)] } {
+	set SCRIPT_PATH $::env(SCRIPT_PATH)
+	echo "SCRIPT_Path set to " $SCRIPT_PATH
+    } else {
+	set SCRIPT_PATH "."
+	echo "setting script path to ."
+    }
+}
+SCRIPT_Path set to  ../scripts
+source -echo -verbose ${SCRIPT_PATH}/rm_setup/dc_setup.tcl
+### Include path references
+source -echo -verbose ${SCRIPT_PATH}/rm_setup/common_setup.tcl
+puts "RM-Info: Running script [info script]\n"
+RM-Info: Running script /home/u1538580/Adv_VLSI/Lab_2/scripts/rm_setup/common_setup.tcl
+
+##########################################################################################
+# Variables common to all reference methodology scripts
+# Script: common_setup.tcl
+# Version: Q-2019.12-SP4 
+# Copyright (C) 2007-2020 Synopsys, Inc. All rights reserved.
+##########################################################################################
+### Take the following from environment variables, if defined
+### Otherwise use the defaults here:
+### 
+### DESIGN_NAME       <top-cell-name>
+### LAYOUT_DENSITY    0.80
+### ASPECT_RATIO      2.00
+### FP_WIDTH and FP_HEIGHT (if defined, use W,H not aspect ratio)
+# Define IO to core spacing for power rings
+# Spacing for power and ground ring around design
+# Should be multiple of 2.4 for current library
+####################################################################
+# Begin Design Definition and Mode Setup
+# Define top level cell.
+# To make generic, create DESIGN_NAME environmental variable
+if { ![info exists DESIGN_NAME] } {
+    if { [info exists ::env(DESIGN_NAME)] } {
+	set DESIGN_NAME $::env(DESIGN_NAME)
+	echo "Design set to $DESIGN_NAME"
+    } else {
+	set DESIGN_NAME "design"
+	echo "Warning: setting design name to default of $DESIGN_NAME"
+    }
+}
+Design set to mult
+# Define layout density
+# To make generic, create LAYOUT_DENSITY environmental variable
+if { ![info exists LAYOUT_DENSITY] } {
+    if { [info exists ::env(LAYOUT_DENSITY)] } {
+	set LAYOUT_DENSITY $::env(LAYOUT_DENSITY)
+	echo "Design density set to $LAYOUT_DENSITY"
+    } else {
+	set LAYOUT_DENSITY 0.80
+	echo "Information: setting layout density to default of $LAYOUT_DENSITY"
+    }
+}
+Information: setting layout density to default of 0.80
+# Define aspect ratio
+# To make generic, create ASPECT_RATIO environmental variable
+if { ![info exists ASPECT_RATIO] } {
+    if { [info exists ::env(ASPECT_RATIO)] } {
+	set ASPECT_RATIO $::env(ASPECT_RATIO)
+	echo "Design Aspect Ratio set to $ASPECT_RATIO"
+    } else {
+	set ASPECT_RATIO 1.00
+	echo "Information: setting aspect ratio to default of $ASPECT_RATIO"
+    }
+}
+Information: setting aspect ratio to default of 1.00
+# To use width and heigh rather than aspect ratio, define these env vars
+if { [info exists ::env(FP_WIDTH)] } {
+    puts "Information: Defining floorplan by width and height"
+    puts "Design Width = $::env(FP_WIDTH), height = $::env(FP_HEIGHT)"
+    set FP_WIDTH $::env(FP_WIDTH)
+    set FP_HEIGHT $::env(FP_HEIGHT)
+}
+if { ![info exists CRITICAL_RANGE] } {
+    if { [info exists ::env(CRITICAL_RANGE)] } {
+	set CRITICAL_RANGE $::env(CRITICAL_RANGE)
+	echo "Critical Range set to $CRITICAL_RANGE"
+    } else {
+	set CRITICAL_RANGE 0.100
+	echo "Information: setting critical range to default of $CRITICAL_RANGE"
+    }
+}
+Information: setting critical range to default of 0.100
+if { ![info exists MAXIMUM_TRANSITION] } {
+    if { [info exists ::env(MAXIMUM_TRANSITION)] } {
+	set MAXIMUM_TRANSITION $::env(MAXIMUM_TRANSITION)
+	echo "Maximum transition set to $MAXIMUM_TRANSITION"
+    } else {
+	set MAXIMUM_TRANSITION 0.180
+	echo "Information: setting maximum transition to default of $MAXIMUM_TRANSITION"
+    }
+}
+Information: setting maximum transition to default of 0.180
+if { ![info exists OUTPUT_LOAD_MULTIPLIER] } {
+    if { [info exists ::env(OUTPUT_LOAD_MULTIPLIER)] } {
+	set OUTPUT_LOAD_MULTIPLIER $::env(OUTPUT_LOAD_MULTIPLIER)
+	echo "OUTPUT_LOAD_MULTIPLIER set to $OUTPUT_LOAD_MULTIPLIER"
+    } else {
+	set OUTPUT_LOAD_MULTIPLIER 5
+	echo "Information: setting OUTPUT_LOAD_MULTIPLIER to default of $OUTPUT_LOAD_MULTIPLIER"
+    }
+}
+Information: setting OUTPUT_LOAD_MULTIPLIER to default of 5
+##################################################################
+### Set up the operating modes either from Makefile or Environment
+if { ![info exists GATE_CLOCKP] } {
+    if { [info exists ::env(GATE_CLOCKP)] } {
+	set GATE_CLOCKP $::env(GATE_CLOCKP)
+	echo "Clock gating mode set to " $GATE_CLOCKP
+    } else {
+	set GATE_CLOCKP "false"
+	echo "Setting clock gating mode to false"
+    }
+}
+Setting clock gating mode to false
+if { ![info exists GATE_POWERP] } {
+    if { [info exists ::env(GATE_POWERP)] } {
+	set GATE_POWERP $::env(GATE_POWERP)
+	echo "Power gating mode set to " $GATE_POWERP
+    } else {
+	set GATE_POWERP "false"
+	echo "Setting power gating mode to false"
+    }
+}
+Setting power gating mode to false
+if { ![info exists SCAN_TESTP] } {
+    if { [info exists ::env(SCAN_TESTP)] } {
+	set SCAN_TESTP $::env(SCAN_TESTP)
+	echo "Scan test mode set to " $SCAN_TESTP
+    } else {
+	set SCAN_TESTP "false"
+	echo "Setting scan test mode to false"
+    }
+}
+Setting scan test mode to false
+if { ![info exists RETIMEP] } {
+    if { [info exists ::env(RETIMEP)] } {
+	set RETIMEP $::env(RETIMEP)
+	echo "Retiming optimizations set to " $RETIMEP
+    } else {
+	set RETIMEP "false"
+	echo "Setting retiming optimizations to false"
+    }
+}
+Setting retiming optimizations to false
+# End Design Definition and Mode Setup
+####################################################################
+##set DESIGN_REF_DATA_PATH          ""  ;#  Absolute path prefix variable for library/design data.
+#  Use this variable to prefix the common absolute path  
+#  to the common variables defined below.
+#  Absolute paths are mandatory for hierarchical 
+#  reference methodology flow.
+#######################################################################################
+############################## GF cmos65g Library #####################################
+#######################################################################################
+set typ_lib         "tt_1p0v_25c"
+tt_1p0v_25c
+set max_lib         "ss_0p9v_125c"
+ss_0p9v_125c
+set min_lib         "ff_1p1v_m40c"
+ff_1p1v_m40c
+set tech_path       "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12
+set cell_density    "scadv12"
+scadv12
+set cell_height     "a12"
+a12
+set base_name	    "cmos10sf"
+cmos10sf
+set lib_thresh0     "rvt"
+rvt
+set lib_thresh1	    "hvt"
+hvt
+set lib_thresh2	    "lvt"
+lvt
+## Nodes without operating condition:
+set node_name0       "${cell_density}_${base_name}_${lib_thresh0}"
+scadv12_cmos10sf_rvt
+set node_name1       "${cell_density}_${base_name}_${lib_thresh1}"
+scadv12_cmos10sf_hvt
+set node_name2       "${cell_density}_${base_name}_${lib_thresh2}"
+scadv12_cmos10sf_lvt
+############# Wire models incomplete:
+set wire_load_model "cmos10sf_wl10"
+cmos10sf_wl10
+set wire_model_syn "5_20_02_ut20"
+5_20_02_ut20
+### nb: need TLU files!
+set tlu_path       ""
+set tlu_map_path   ""
+########### END wire models
+set lib_path0      "${tech_path}/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+# k7: make sure set_wire_load_selection_group is used rather than wire_load_model
+set WIRE_LOAD_MODEL              ${wire_load_model}	;# Use wire load model if not in topographical mode
+cmos10sf_wl10
+set DRIVING_CELL                 "INVX1A12TR"
+INVX1A12TR
+set LOAD_PIN                     "A"		;# pin for output load (4x of driving cell)
+A
+set OPERATING_CONDITION          "$typ_lib"	;# operating conditions
+tt_1p0v_25c
+#######################################################################################
+############################### LIB ACCESS USAGE ######################################
+#######################################################################################
+########## Libs used in the design ##########
+## set LIBRARY_DONT_USE_SYN_* files to force specific gate usage.
+## Probably very important for hvt devices 
+set cell_paths "${lib_path0}"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+set lib_names "${node_name0}"
+scadv12_cmos10sf_rvt
+#set lib_names "${node_name0} ${node_name1} ${node_name2}"
+################
+## Generic paths
+## Structure design to synthesize in subdirectory:
+set synthesis_path  "./synthesis" ;
+./synthesis
+## k7: Wire load, input load, output load definition
+#  Milkyway technology file (used by DC, DCNXT)
+set TECH_FILE             "${tech_path}/astro/tf/${base_name}_${cell_height}_${wire_model_syn}.tf"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/astro/tf/cmos10sf_a12_5_20_02_ut20.tf
+# NDM Reference Library (used by DCNXT)
+set NDM_REFERENCE_LIB_DIRS        "" 
+# Mapping file for TLUplus  (used by DC, DCNXT)
+##set MAP_FILE              "${tlu_map_path}/starrc_2xa1xd3xe2z_1.0a.map"
+set MAP_FILE              ""
+# Max TLUplus file  (used by DC, DCNXT)
+##set TLUPLUS_MAX_FILE      "${tlu_path}/typical_CCworst/cln12ffc_1p9m_2xa1xd3xe2z_mim_ut-alrdl_typical_CCworst.tluplus"  ;#  Max TLUplus file
+set TLUPLUS_MAX_FILE              ""  ;
+##set TLUPLUS_FILE          "${tlu_path}/typical/cln12ffc_1p9m_2xa1xd3xe2z_mim_ut-alrdl_typical.tluplus"
+# Min TLUplus file  (used by DC, DCNXT)
+##set TLUPLUS_MIN_FILE      "${tlu_path}/typical_CCbest/cln12ffc_1p9m_2xa1xd3xe2z_mim_ut-alrdl_typical_CCbest.tluplus"  ;#  Min TLUplus file
+set TLUPLUS_MIN_FILE              ""  ;
+#### NB: k7: MISSING MODELS RIGHT NOW...
+### Leave FA, FB, and LB for over the cell signal, power, and ground routing
+set MIN_ROUTING_LAYER            "M1"   ;# Min routing layer (used by DC, DCNXT)
+M1
+set MAX_ROUTING_LAYER            "M5"   ;# Max routing layer (used by DC, DCNXT)
+M5
+set TARGET_LIBRARY_NAME	 "${node_name0}"	;# lib
+scadv12_cmos10sf_rvt
+#set TARGET_LIBRARY_NAME2 "${node_name1}"	;# lib
+echo $TARGET_LIBRARY_NAME
+scadv12_cmos10sf_rvt
+# Tcl file with library modifications for dont_use
+set LIBRARY_DONT_USE_FILE        "${SCRIPT_PATH}/data/dont-use-sim.tcl"
+../scripts/data/dont-use-sim.tcl
+## TIEHI and TIELO cells: (not used)
+#set TIEHI_CELL_NAME      "TIEHIX1A12TR"
+#set TIELO_CELL_NAME      "TIELOX1A12TR"
+##########################################################################################
+# Hierarchical Flow Design Variables
+##########################################################################################
+set HIERARCHICAL_DESIGNS           "$DESIGN_NAME" ;# List of hierarchical block design names "DesignA DesignB" ...
+mult
+set HIERARCHICAL_CELLS             "$DESIGN_NAME" ;# List of hierarchical block cell instance names "u_DesignA u_DesignB" ...
+mult
+##########################################################################################
+# Library Setup Variables
+##########################################################################################
+# For the following variables, use a blank space to separate multiple entries.
+# Example: set TARGET_LIBRARY_FILES "lib1.db lib2.db lib3.db"
+#  Additional search path to be added to the default search path (used by all tools)
+## k7: This messes up ICC when we run dc in topographical mode... just add for DC:
+#set ADDITIONAL_SEARCH_PATH        "$synthesis_path/${DESIGN_NAME}_LIB/CEL";
+set ADDITIONAL_SEARCH_PATH        "${synthesis_path}/results"
+./synthesis/results
+foreach {specific_cell_path} $cell_paths {
+    set ADDITIONAL_SEARCH_PATH        "${specific_cell_path} $ADDITIONAL_SEARCH_PATH"
+}
+echo "Information: Added additional search path: $ADDITIONAL_SEARCH_PATH"
+Information: Added additional search path: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys ./synthesis/results
+#  Target technology logical libraries (used by DC, DCCNT)
+set TARGET_LIBRARY_FILES          ""
+foreach {specific_lib_name} $lib_names {
+    set TARGET_LIBRARY_FILES  "${specific_lib_name}_${typ_lib}.db $TARGET_LIBRARY_FILES"
+}
+echo "Information: Added additional library files: $TARGET_LIBRARY_FILES"
+Information: Added additional library files: scadv12_cmos10sf_rvt_tt_1p0v_25c.db 
+set ADDITIONAL_LINK_LIB_FILES     ""  ;#  Extra link logical libraries not included in TARGET_LIBRARY_FILES (used by DC, DCNXT)
+#  List of max min library pairs "max1 min1 max2 min2 max3 min3"...
+set MIN_LIBRARY_FILES             ""
+foreach specific_lib_name $lib_names {
+    set MIN_LIBRARY_FILES "${specific_lib_name}_${max_lib}.db
+                           ${specific_lib_name}_${min_lib}.db
+                           $MIN_LIBRARY_FILES"
+}
+echo "Information: Added min lib files: $MIN_LIBRARY_FILES"
+Information: Added min lib files: scadv12_cmos10sf_rvt_ss_0p9v_125c.db
+                           scadv12_cmos10sf_rvt_ff_1p1v_m40c.db
+                           
+#  Milkyway reference libraries (include IC Compiler ILMs here) (used by DC, DCNXT)
+set MW_REFERENCE_LIB_DIRS         ""
+#foreach specific_cell_path $cell_paths specific_lib_name $lib_names {
+#    set MW_REFERENCE_LIB_DIRS "${specific_cell_path}/milkyway_eval/${specific_lib_name}.mw $MW_REFERENCE_LIB_DIRS"
+#}
+#echo "Information: Added additional MW reference library directories $MW_REFERENCE_LIB_DIRS"
+set MW_REFERENCE_CONTROL_FILE     ""  ;#  Reference Control file to define the Milkyway reference libs
+# Tcl file with library modifications for dont_use
+set LIBRARY_DONT_USE_FILE        "${SCRIPT_PATH}/data/dont-use-layout.tcl"
+../scripts/data/dont-use-layout.tcl
+#Tcl file for customized don't use list before first compile
+set LIBRARY_DONT_USE_PRE_COMPILE_LIST "${SCRIPT_PATH}/data/dont-use-sim.tcl"
+../scripts/data/dont-use-sim.tcl
+# Tcl file with library modifications for dont_use before incr compile
+set LIBRARY_DONT_USE_PRE_INCR_COMPILE_LIST ""
+##########################################################################################
+# Multivoltage Common Variables
+#
+# Define the following multivoltage common variables for the reference methodology scripts 
+# for multivoltage flows. 
+# Use as few or as many of the following definitions as needed by your design.
+##########################################################################################
+set PD1                          ""           ;# Name of power domain/voltage area  1
+set VA1_COORDINATES              {}           ;# Coordinates for voltage area 1
+set MW_POWER_NET1                "VDD1"       ;# Power net for voltage area 1
+VDD1
+set PD2                          ""           ;# Name of power domain/voltage area  2
+set VA2_COORDINATES              {}           ;# Coordinates for voltage area 2
+set MW_POWER_NET2                "VDD2"       ;# Power net for voltage area 2
+VDD2
+set PD3                          ""           ;# Name of power domain/voltage area  3
+set VA3_COORDINATES              {}           ;# Coordinates for voltage area 3
+set MW_POWER_NET3                "VDD3"       ;# Power net for voltage area 3
+VDD3
+set PD4                          ""           ;# Name of power domain/voltage area  4
+set VA4_COORDINATES              {}           ;# Coordinates for voltage area 4
+set MW_POWER_NET4                "VDD4"       ;# Power net for voltage area 4
+VDD4
+puts "RM-Info: Completed script [info script]\n"
+RM-Info: Completed script /home/u1538580/Adv_VLSI/Lab_2/scripts/rm_setup/common_setup.tcl
+
+source -echo -verbose ${SCRIPT_PATH}/rm_setup/dc_setup_filenames.tcl
+puts "RM-Info: Running script [info script]\n"
+RM-Info: Running script /home/u1538580/Adv_VLSI/Lab_2/scripts/rm_setup/dc_setup_filenames.tcl
+
+#################################################################################
+# Design Compiler Reference Methodology Filenames Setup
+# Script: dc_setup_filenames.tcl
+# Version: Q-2019.12-SP4 
+# Copyright (C) 2010-2020 Synopsys, Inc. All rights reserved.
+#################################################################################
+#################################################################################
+# Use this file to customize the filenames used in the Design Compiler
+# Reference Methodology scripts.  This file is designed to be sourced at the
+# beginning of the dc_setup.tcl file after sourcing the common_setup.tcl file.
+#
+# Note that the variables presented in this file depend on the type of flow
+# selected when generating the reference methodology files.
+#
+# Example.
+#    If you set DFT flow as FALSE, you will not see DFT related filename
+#    variables in this file.
+#
+# When reusing this file for different flows or newer release, ensure that
+# all the required filename variables are defined.  One way to do this is
+# to source the default dc_setup_filenames.tcl file and then override the
+# default settings as needed for your design.
+#
+# The default values are backwards compatible with older
+# Design Compiler Reference Methodology releases.
+#
+# Note: Care should be taken when modifying the names of output files
+#       that are used in other scripts or tools.
+#################################################################################
+#################################################################################
+# General Flow Files
+#################################################################################
+##########################
+# Milkyway Library Names #
+##########################
+set DCRM_MW_LIBRARY_NAME                                ${DESIGN_NAME}_LIB
+mult_LIB
+set DCRM_NDM_LIBRARY_NAME                               ${DESIGN_NAME}_LIB
+mult_LIB
+set DCRM_FINAL_MW_CEL_NAME                              ${DESIGN_NAME}_DCT
+mult_DCT
+###############
+# Input Files #
+###############
+set DCRM_SDC_INPUT_FILE                                 ${DESIGN_NAME}.cstr.tcl
+mult.cstr.tcl
+set DCRM_RETIME_INPUT_FILE                              ${DESIGN_NAME}.retime.tcl
+mult.retime.tcl
+set DCRM_CONSTRAINTS_INPUT_FILE                         ${DESIGN_NAME}.rt-constraints.tcl
+mult.rt-constraints.tcl
+#NDM BLOCK ABSTRACT RELATED FILES
+set DCRM_BLOCK_DDC_FILE                                  ${DESIGN_NAME}_BLOCK.ddc
+mult_BLOCK.ddc
+set NDM_ABSTRACT_DIR                                     ${DESIGN_NAME}_NDM_ABSTRACT_DIR
+mult_NDM_ABSTRACT_DIR
+###########
+# Reports #
+###########
+set DCRM_CHECK_LIBRARY_REPORT                           ${DESIGN_NAME}.check_library.rpt
+mult.check_library.rpt
+set DCRM_CONSISTENCY_CHECK_ENV_FILE                     ${DESIGN_NAME}.compile_ultra.env
+mult.compile_ultra.env
+set DCRM_CHECK_DESIGN_REPORT                            ${DESIGN_NAME}.check_design.rpt
+mult.check_design.rpt
+set DCRM_ANALYZE_DATAPATH_EXTRACTION_REPORT             ${DESIGN_NAME}.analyze_datapath_extraction.rpt
+mult.analyze_datapath_extraction.rpt
+set DCRM_FINAL_QOR_REPORT                               ${DESIGN_NAME}.mapped.qor.rpt
+mult.mapped.qor.rpt
+set DCRM_FINAL_TIMING_REPORT                            ${DESIGN_NAME}.mapped.timing.rpt
+mult.mapped.timing.rpt
+set DCRM_FINAL_AREA_REPORT                              ${DESIGN_NAME}.mapped.area.rpt
+mult.mapped.area.rpt
+set DCRM_FINAL_POWER_REPORT                             ${DESIGN_NAME}.mapped.power.rpt
+mult.mapped.power.rpt
+set DCRM_FINAL_CLOCK_GATING_REPORT                      ${DESIGN_NAME}.mapped.clock_gating.rpt
+mult.mapped.clock_gating.rpt
+set DCRM_FINAL_SELF_GATING_REPORT                       ${DESIGN_NAME}.mapped.self_gating.rpt
+mult.mapped.self_gating.rpt
+set DCRM_THRESHOLD_VOLTAGE_GROUP_REPORT                 ${DESIGN_NAME}.mapped.threshold.voltage.group.rpt
+mult.mapped.threshold.voltage.group.rpt
+set DCRM_INSTANTIATE_CLOCK_GATES_REPORT                 ${DESIGN_NAME}.instantiate_clock_gates.rpt
+mult.instantiate_clock_gates.rpt
+set DCRM_FINAL_DESIGNWARE_AREA_REPORT                   ${DESIGN_NAME}.mapped.designware_area.rpt
+mult.mapped.designware_area.rpt
+set DCRM_FINAL_RESOURCES_REPORT                         ${DESIGN_NAME}.mapped.final_resources.rpt
+mult.mapped.final_resources.rpt
+set DCRM_MULTIBIT_CREATE_REGISTER_BANK_FILE             ${DESIGN_NAME}.register_bank.rpt
+mult.register_bank.rpt
+set DCRM_MULTIBIT_CREATE_REGISTER_BANK_REPORT           ${DESIGN_NAME}.register_bank_report_file.rpt 
+mult.register_bank_report_file.rpt
+set DCRM_MULTIBIT_COMPONENTS_REPORT                     ${DESIGN_NAME}.multibit.components.rpt
+mult.multibit.components.rpt
+set DCRM_MULTIBIT_BANKING_REPORT                        ${DESIGN_NAME}.multibit.banking.rpt
+mult.multibit.banking.rpt
+################
+# Output Files #
+################
+set DCRM_AUTOREAD_RTL_SCRIPT                            ${DESIGN_NAME}.autoread_rtl.tcl
+mult.autoread_rtl.tcl
+set DCRM_ELABORATED_DESIGN_DDC_OUTPUT_FILE              ${DESIGN_NAME}.elab.ddc
+mult.elab.ddc
+set DCRM_COMPILE_ULTRA_DDC_OUTPUT_FILE                  ${DESIGN_NAME}.compile_ultra.ddc
+mult.compile_ultra.ddc
+set DCRM_FINAL_DDC_OUTPUT_FILE                          ${DESIGN_NAME}.mapped.ddc
+mult.mapped.ddc
+set DCRM_FINAL_PG_VERILOG_OUTPUT_FILE                   ${DESIGN_NAME}.mapped.pg.v
+mult.mapped.pg.v
+set DCRM_FINAL_VERILOG_OUTPUT_FILE                      ${DESIGN_NAME}.mapped.v
+mult.mapped.v
+set DCRM_FINAL_SDC_OUTPUT_FILE                          ${DESIGN_NAME}.mapped.sdc
+mult.mapped.sdc
+set DCRM_FINAL_DESIGN_ICC2                              ICC2_files
+ICC2_files
+#################################################################################
+# DCT Flow Files
+#################################################################################
+###################
+# DCT Input Files #
+###################
+set DCRM_DCT_DEF_INPUT_FILE                             ${DESIGN_NAME}.def
+mult.def
+set DCRM_DCT_FLOORPLAN_INPUT_FILE                       ${DESIGN_NAME}.fp
+mult.fp
+set DCRM_DCT_PHYSICAL_CONSTRAINTS_INPUT_FILE            ${DESIGN_NAME}.physical_constraints.tcl
+mult.physical_constraints.tcl
+###############
+# DCT Reports #
+###############
+set DCRM_DCT_PHYSICAL_CONSTRAINTS_REPORT                ${DESIGN_NAME}.physical_constraints.rpt
+mult.physical_constraints.rpt
+set DCRM_DCT_FINAL_CONGESTION_REPORT                    ${DESIGN_NAME}.mapped.congestion.rpt
+mult.mapped.congestion.rpt
+set DCRM_DCT_FINAL_CONGESTION_MAP_OUTPUT_FILE           ${DESIGN_NAME}.mapped.congestion_map.png
+mult.mapped.congestion_map.png
+set DCRM_DCT_FINAL_CONGESTION_MAP_WINDOW_OUTPUT_FILE    ${DESIGN_NAME}.mapped.congestion_map_window.png
+mult.mapped.congestion_map_window.png
+set DCRM_ANALYZE_RTL_CONGESTION_REPORT_FILE             ${DESIGN_NAME}.analyze_rtl_congetion.rpt
+mult.analyze_rtl_congetion.rpt
+set DCRM_DCT_FINAL_QOR_SNAPSHOT_FOLDER                  ${DESIGN_NAME}.qor_snapshot
+mult.qor_snapshot
+set DCRM_DCT_FINAL_QOR_SNAPSHOT_REPORT                  ${DESIGN_NAME}.qor_snapshot.rpt
+mult.qor_snapshot.rpt
+####################
+# DCT Output Files #
+####################
+set DCRM_DCT_FLOORPLAN_OUTPUT_FILE                      ${DESIGN_NAME}.initial.fp
+mult.initial.fp
+set DCRM_DCT_FINAL_FLOORPLAN_OUTPUT_FILE                ${DESIGN_NAME}.mapped.fp
+mult.mapped.fp
+set DCRM_DCT_FINAL_SPEF_OUTPUT_FILE                     ${DESIGN_NAME}.mapped.spef
+mult.mapped.spef
+set DCRM_DCT_FINAL_SDF_OUTPUT_FILE                      ${DESIGN_NAME}.mapped.sdf
+mult.mapped.sdf
+# Uncomment the DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE variable setting to save the
+# standard cell placement for physical guidance flow when ASCII hand-off to IC Compiler 
+# is used.  
+set DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE                  ${DESIGN_NAME}.mapped.std_cell.def
+mult.mapped.std_cell.def
+#################################################################################
+# Formality Flow Files
+#################################################################################
+set DCRM_SVF_OUTPUT_FILE                                ${DESIGN_NAME}.mapped.svf
+mult.mapped.svf
+set FMRM_UNMATCHED_POINTS_REPORT                        ${DESIGN_NAME}.fmv_unmatched_points.rpt
+mult.fmv_unmatched_points.rpt
+set FMRM_FAILING_SESSION_NAME                           ${DESIGN_NAME}
+mult
+set FMRM_FAILING_POINTS_REPORT                          ${DESIGN_NAME}.fmv_failing_points.rpt
+mult.fmv_failing_points.rpt
+set FMRM_ABORTED_POINTS_REPORT                          ${DESIGN_NAME}.fmv_aborted_points.rpt
+mult.fmv_aborted_points.rpt
+set FMRM_ANALYZE_POINTS_REPORT                          ${DESIGN_NAME}.fmv_analyze_points.rpt
+mult.fmv_analyze_points.rpt
+puts "RM-Info: Completed script [info script]\n"
+RM-Info: Completed script /home/u1538580/Adv_VLSI/Lab_2/scripts/rm_setup/dc_setup_filenames.tcl
+
+puts "RM-Info: Running script [info script]\n"
+RM-Info: Running script /home/u1538580/Adv_VLSI/Lab_2/scripts/rm_setup/dc_setup.tcl
+
+#set variable OPTIMIZATION_FLOW from following RM+ flows
+#High Performance Low Power (hplp)
+#High Connectivity (hc)
+#Runtime Exploration (rtm_exp)
+#set OPTIMIZATION_FLOW  "hplp" ;# Specify one flow out of hplp | hc | rtm_exp
+### Determine the optimizations to use in Design Compiler:
+if { ![info exists OPTIMIZATION_FLOW] } {
+    if { [info exists ::env(OPTIMIZATION_FLOW)] } {
+	set OPTIMIZATION_FLOW $::env(OPTIMIZATION_FLOW)
+	echo "OPTIMIZATION_FLOW set to " $OPTIMIZATION_FLOW
+    } else {
+	echo "setting optimization flow to default hplp (high performance low power)"
+	set OPTIMIZATION_FLOW "hplp"
+    }
+}
+setting optimization flow to default hplp (high performance low power)
+hplp
+#################################################################################
+# Design Compiler Reference Methodology Setup for Top-Down MCMM Flow
+# Script: dc_setup.tcl
+# Version: Q-2019.12-SP4 
+# Copyright (C) 2007-2020 Synopsys, Inc. All rights reserved.
+#################################################################################
+#################################################################################
+# Setup Variables
+#
+# Modify settings in this section to customize your Design Compiler Reference 
+# Methodology run.
+# Portions of dc_setup.tcl may be used by other tools so program name checks
+# are performed where necessary.
+#################################################################################
+# The following setting removes new variable info messages from the end of the log file
+set_app_var sh_new_variable_message false
+false
+if {$synopsys_program_name == "dc_shell" || $synopsys_program_name == "de_shell" || $synopsys_program_name == "dcnxt_shell"}  {
+
+    #################################################################################
+    # Design Compiler and  DC Explorer Setup Variables
+    #################################################################################
+
+    # Use the set_host_options command to enable multicore optimization to improve runtime.
+    # This feature has special usage and license requirements.  Refer to the 
+    # "Support for Multicore Technology" section in the Design Compiler User Guide
+    # for multicore usage guidelines.
+    # Note: This is a DC Ultra feature and is not supported in DC Expert.
+
+    set_host_options -max_cores 4
+
+    if {[shell_is_dcnxt_shell]} {
+	set_host_options -max_cores 8
+    }
+
+
+    # Change alib_library_analysis_path to point to a central cache of analyzed libraries
+    # to save runtime and disk space.  The following setting only reflects the
+    # default value and should be changed to a central location for best results.
+
+    set_app_var alib_library_analysis_path .
+
+    # Add any additional Design Compiler variables needed here
+
+    #################################################################################
+    # DC Explorer Specific Setup Variables
+    #################################################################################
+
+    if {[shell_is_in_exploration_mode]} {
+	# Uncomment the following setting to use top-level signal ports instead of a  
+	# isolation power controller.
+
+	# set_app_var upf_auto_iso_enable_source top_level_port
+ 
+	# Uncomment the following setting to allow DC Explorer to perform optimization with
+	# physical design data and ensure all scenarios for Multicorner-Multimode (MCMM) are 
+	# considered during synthesis.
+ 
+	set_app_var de_enable_physical_flow true 
+
+	# Add any additional DC Explorer variables needed here
+
+    }
+}
+### Identify the files to synthesize from RTL_SOURCE_FILES or DESIGN_NAME
+if { ![info exists RTL_SOURCE_FILES] } {
+    if { [info exists ::env(RTL_SOURCE_FILES)] } {
+	set RTL_SOURCE_FILES $::env(RTL_SOURCE_FILES)
+	echo "RTL_SOURCE_FILES set to " $RTL_SOURCE_FILES
+    } else {
+	if { ![info exists DESIGN_NAME] } {
+	    set DESIGN_NAME $::env(DESIGN_NAME)
+	}
+	echo "setting rtl source files to ${DESIGN_NAME}.v"
+	set RTL_SOURCE_FILES "${DESIGN_NAME}.v"
+    }
+}
+RTL_SOURCE_FILES set to  /home/u1538580/Adv_VLSI/Lab_2/synthesis/mult.v /home/u1538580/Adv_VLSI/Lab_2/synthesis/chip.v /home/u1538580/Adv_VLSI/Lab_2/synthesis/lfsr16.v /home/u1538580/Adv_VLSI/Lab_2/synthesis/sa16.v /home/u1538580/Adv_VLSI/Lab_2/synthesis/multmode.v /home/u1538580/Adv_VLSI/Lab_2/synthesis/validate.v
+# The location of the pins: k7:
+set PIN_PHYSICAL_CONSTRAINTS_FILE "${DESIGN_NAME}.pin_pad_constraints.tcl"	;
+mult.pin_pad_constraints.tcl
+# The following variables are used by scripts in the rm_dc_scripts folder to direct 
+# the location of the output files.
+set REPORTS_DIR "reports"
+reports
+set RESULTS_DIR "results"
+results
+file mkdir ${REPORTS_DIR}
+file mkdir ${RESULTS_DIR}
+## Set the varible to TRUE if ICC2 LINK is being used in the flow. { TRUE FALSE }
+set ICC2LINK_FLOW "FALSE" 
+FALSE
+## Set the varible to TRUE to enable NDM Flow in DCNXT. { TRUE FALSE }
+set NDM_FLOW "FALSE"
+FALSE
+### NB:k7: I think these are extensions to the RM flow
+### Bug fix for topographical mode: Define these three files.
+### -topo mode doesn't do min_delay, so create delays by running non-topo
+### mode, then manually create this file, and then run -topo mode.
+set IN_SIZEONLY_FILE        "" ;# "${DESIGN_NAME}.sizeonly.tcl" ;#
+set RTL_SOURCE_TOPO_FILE    "" ;# $DCRM_FINAL_VERILOG_OUTPUT_FILE ;# When fixing topo bug
+set CONSTRAINTS_TOPO_FILE   "" ;# $DCRM_FINAL_SDC_OUTPUT_FILE ;#
+set DC_RELATIVE_PLACE_FILE  "" ;#
+###set IN_SIZEONLY_FILE        ${DESIGN_NAME}.sizeonly.tcl ;#
+###set RTL_SOURCE_TOPO_FILE    ${RESULTS_DIR}/${DCRM_FINAL_VERILOG_OUTPUT_FILE} ;# When fixing topo bug
+###set CONSTRAINTS_TOPO_FILE   ${RESULTS_DIR}/${DCRM_FINAL_SDC_OUTPUT_FILE} ;#
+###set DC_RELATIVE_PLACE_FILE  ${DESIGN_NAME}.relativeplace.tcl
+#################################################################################
+# Search Path Setup
+#
+# Set up the search path to find the libraries and design files.
+#################################################################################
+## Add DC specific milkyway search path for topographical mode...
+#set_app_var search_path ". $synthesis_path $synthesis_path/${DESIGN_NAME}_LIB/CEL ${ADDITIONAL_SEARCH_PATH} $search_path"
+set_app_var search_path ". ${ADDITIONAL_SEARCH_PATH} $search_path"
+. /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys ./synthesis/results . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+#################################################################################
+# Library Setup
+#
+# This section is designed to work with the settings from common_setup.tcl
+# without any additional modification.
+#################################################################################
+# Milkyway variable settings
+# Make sure to define the Milkyway library variable
+# mw_design_library, it is needed by write_milkyway command
+set mw_reference_library ${MW_REFERENCE_LIB_DIRS}
+set ndm_reference_library ${NDM_REFERENCE_LIB_DIRS}
+set mw_design_library ${DCRM_MW_LIBRARY_NAME}
+mult_LIB
+set ndm_design_library ${DCRM_NDM_LIBRARY_NAME}
+mult_LIB
+set mw_site_name_mapping { {CORE unit} {Core unit} {core unit} }
+ {CORE unit} {Core unit} {core unit} 
+# The remainder of the setup below should only be performed in Design Compiler or DC Explorer
+if {$synopsys_program_name == "dc_shell" || $synopsys_program_name == "de_shell" || $synopsys_program_name == "dcnxt_shell"}  {
+
+    set_app_var target_library ${TARGET_LIBRARY_FILES}
+    set_app_var synthetic_library dw_foundation.sldb
+
+    set_app_var link_library "* $target_library $ADDITIONAL_LINK_LIB_FILES $synthetic_library"
+
+    echo "TARGET LIBRARIES: ${TARGET_LIBRARY_FILES}"
+    echo "MIN LIBRARIES: ${MIN_LIBRARY_FILES}"
+
+    # To apply the same min library to all scenarios for Multicorner-Multimode (MCMM), 
+    # uncomment the following to use set_min_library here.  Otherwise specify the min library
+    # with set_operating_conditions for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}.
+    # Set min libraries if they exist
+    foreach {max_library min_library} $MIN_LIBRARY_FILES {
+	echo "set_min_library $max_library -min_version $min_library"
+	set_min_library $max_library -min_version $min_library
+    }
+
+    if {[shell_is_in_topographical_mode]} {
+
+	if {$NDM_FLOW == TRUE} {
+	    if {[shell_is_dcnxt_shell]} {   
+		create_lib -technology ${TECH_FILE} -ref_libs $ndm_reference_library $ndm_design_library
+	    }
+	## \} I think this is a mistake, I removed this.
+	} else {
+
+	# To activate the extended layer mode to support 4095 layers
+	# uncomment the extend_mw_layers command before creating the
+	# Milkyway library. The extended layer mode is permanent and
+	# cannot be reverted back to the 255 layer mode once activated.
+
+	extend_mw_layers
+
+	# Only create new Milkyway design library if it doesn't already exist
+	if {![file isdirectory $mw_design_library ]} {
+	    create_mw_lib -technology $TECH_FILE \
+		-mw_reference_library $mw_reference_library \
+		$mw_design_library
+	} else {
+	    # If Milkyway design library already exists, ensure that it is consistent
+	    # with specified Milkyway reference libraries
+	    set_mw_lib_reference $mw_design_library -mw_reference_library $mw_reference_library
+	}
+
+	open_mw_lib     $mw_design_library
+
+	set_check_library_options -mcmm
+	check_library > ${REPORTS_DIR}/${DCRM_CHECK_LIBRARY_REPORT}
+
+	## NB:k7: Get TLUPLUS working...
+	#set_tlu_plus_files -max_tluplus $TLUPLUS_MAX_FILE \
+	#    -min_tluplus $TLUPLUS_MIN_FILE \
+	#    -tech2itf_map $MAP_FILE
+	#check_tlu_plus_files
+
+	# For MCMM flow, do not set_tlu_plus_files here.  TLUPlus files should be
+	# set up for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+    }
+    }
+
+
+    #################################################################################
+    # Library Modifications
+    #
+    # Apply library modifications after the libraries are loaded.
+    #################################################################################
+
+    if {[file exists [which ${LIBRARY_DONT_USE_FILE}]]} {
+	puts "RM-Info: Sourcing script file [which ${LIBRARY_DONT_USE_FILE}]\n"
+	source -echo -verbose ${LIBRARY_DONT_USE_FILE}
+    } else {
+	puts "RM-Info: -D- Did not find file ${LIBRARY_DONT_USE_FILE}]\n"
+    }
+
+    # Tcl file for Synopsys Logic Library don't use list before first compile          
+    # Redefined
+    #set LIBRARY_DONT_USE_PRE_COMPILE_LIST  "./rm_dc_scripts/snpsll_hpdu_synth.tcl"
+}
+TARGET LIBRARIES: scadv12_cmos10sf_rvt_tt_1p0v_25c.db 
+MIN LIBRARIES: scadv12_cmos10sf_rvt_ss_0p9v_125c.db
+                           scadv12_cmos10sf_rvt_ff_1p1v_m40c.db
+                           
+set_min_library scadv12_cmos10sf_rvt_ss_0p9v_125c.db -min_version scadv12_cmos10sf_rvt_ff_1p1v_m40c.db
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Warning: File '../scripts/data/dont-use-layout.tcl' was not found in search path. (CMD-030)
+RM-Info: -D- Did not find file ../scripts/data/dont-use-layout.tcl]
+
+#################################################################################
+### k7: Suppress error messages that we don't want to see
+### LINT-28: unconnected ports
+### LINT-29: feedthroughs
+### LINT-31: shorted outputs
+### LINT-52: constant outputs
+if [info exists dc_shell_mode] {
+    set_message_info -id CMD-036   -limit 10 ;# value for object list must have 1 element 
+    set_message_info -id DDB-72    -limit 10 ;# added DesignWare key list to module
+    set_message_info -id HDL-193   -limit 25 ;# Contact is missing an attribute
+    set_message_info -id LBR-1     -limit 5  ;# Cannot find the design
+    set_message_info -id OPT-164   -limit 7  ;# Multi-driven net pin excluded from MPN fixing
+    set_message_info -id OPT-170   -limit 2  ;# Changing wire load model
+    set_message_info -id OPT-319   -limit 2  ;# Complementing port
+    set_message_info -id OPT-776   -limit 10 ;# Ungrouping hierarchy before pass 1
+    set_message_info -id OPT-1726  -limit 1  ;# Variable only suppored in DC NXT
+    set_message_info -id PSYN-024  -limit 5  ;# Library cell without physical cell description
+    set_message_info -id PSYN-025  -limit 5  ;# Physical cell without logical cell description
+    set_message_info -id PSYN-039  -limit 5  ;# Cell being marked as dont_use
+    set_message_info -id PSYN-040  -limit 5  ;# Cell marked as dont_touch due to fixed placement
+    set_message_info -id PSYN-053  -limit 10 ;# Relative Placement block size estimate
+    set_message_info -id PSYN-058  -limit 5  ;# No physical link for logical cell lib
+    set_message_info -id PSYN-1002 -limit 2  ;# Skipping high fanout net marked dont_touch
+    set_message_info -id PWR-80    -limit 1  ;# There is no defined clock in the design
+    set_message_info -id PWR-703   -limit 3  ;# Performing clock-gating on design
+    set_message_info -id PWR-730   -limit 3  ;# Performing clock gating on design
+    set_message_info -id PWR-806   -limit 3  ;# Skipping clock-gating on design
+    set_message_info -id PWR-891   -limit 1  ;# Low power placement not performed
+    set_message_info -id TIM-112   -limit 10 ;# Input delay added to clock's propagated skew
+    set_message_info -id TIM-113   -limit 10 ;# Delay values added to clock's propagated skew
+    set_message_info -id TIM-175   -limit 2  ;# break timing path due to user constraint
+    set_message_info -id UID-4     -limit 5  ;# Design is not defined
+    set_message_info -id UID-95    -limit 5  ;# Can't find RP groups
+    set_message_info -id UID-109   -limit 10 ;# Can't find cell
+    set_message_info -id UID-193   -limit 2  ;# Set size_only for all instances of cell
+    set_message_info -id UID-341   -limit 5  ;# Desing has unresolved references
+    set_message_info -id UID-401   -limit 2  ;# Driving cell design attribute added
+
+}
+1
+set report_default_significant_digits 3
+3
+puts "RM-Info: Completed script [info script]\n"
+RM-Info: Completed script /home/u1538580/Adv_VLSI/Lab_2/scripts/rm_setup/dc_setup.tcl
+
+#################################################################################
+# Design Compiler Reference Methodology Script for Top-Down MCMM Flow
+# Script: dc.tcl
+# Version: Q-2019.12-SP4  
+# Copyright (C) 2007-2020 Synopsys, Inc. All rights reserved.
+#################################################################################
+# Design Compiler must be run in topographical mode for XOR Self-Gating support
+if {![shell_is_in_topographical_mode]} {
+    puts "RM-Error: dc_shell must be run in topographical mode for XOR Self-Gating support."
+    ##exit 1
+}
+RM-Error: dc_shell must be run in topographical mode for XOR Self-Gating support.
+# Design Compiler must be run in topographical mode and Physical flow must be enabled
+# in DC Explorer for MCMM flow support
+if { (![shell_is_in_exploration_mode] && ![shell_is_in_topographical_mode]) ||
+     ([shell_is_in_exploration_mode] && !$de_enable_physical_flow) } {
+    puts "RM-Error: dc_shell must be run in topographical mode and physical flow must be enabled in de_shell for MCMM support."
+    #exit 1
+}
+RM-Error: dc_shell must be run in topographical mode and physical flow must be enabled in de_shell for MCMM support.
+# Design Compiler must be run in topographical mode for SPG flow support
+# SPG also requires a license for Design Compiler Graphical
+if {![shell_is_in_topographical_mode]} {
+    puts "RM-Error: dc_shell must be run in topographical mode for SPG support."
+    #exit 1
+}
+RM-Error: dc_shell must be run in topographical mode for SPG support.
+#################################################################################
+# Additional Variables
+#
+# Add any additional variables needed for your flow here.
+#################################################################################
+################################################################################
+# You can enable inference of multibit registers from the buses defined in the RTL.
+# The replacement of single-bit cells with multibit library cells occurs during execution 
+# of the compile_ultra command. This variable has to be set before reading the RTL
+#
+# set_app_var hdlin_infer_multibit default_all
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    set_app_var hdlin_infer_multibit default_all
+}
+default_all
+# Enable the support of via resistance for RC estimation to improve the timing 
+# correlation with IC Compiler
+set_app_var spg_enable_via_resistance_support true
+true
+if {[file exists [which ${LIBRARY_DONT_USE_PRE_COMPILE_LIST}]]} {
+    puts "RM-Info: Sourcing script file [which ${LIBRARY_DONT_USE_PRE_COMPILE_LIST}]\n"
+    source -echo -verbose $LIBRARY_DONT_USE_PRE_COMPILE_LIST
+}
+Warning: File '../scripts/data/dont-use-sim.tcl' was not found in search path. (CMD-030)
+#################################################################################
+# Setup for Formality Verification
+#################################################################################
+# In the event of an inconclusive (or hard) verification, we recommend using
+# the set_verification_priority commands provided from the analyze_points command
+# in Formality. The set_verification_priority commands target specific
+# operators to reduce verification complexity while minimizing QoR impact.
+# The set_verification_priority commands should be applied after the design
+# is read and elaborated.
+# For designs that don't have tight QoR constraints and don't have register retiming,
+# you can use the following variable to enable the highest productivity single pass flow.
+# This flow modifies the optimizations to make verification easier.
+# This variable setting should be applied prior to reading in the RTL for the design.
+# set_app_var simplified_verification_mode true
+# For more information about facilitating formal verification in the flow, refer
+# to the following SolvNet article:
+# "Resolving Inconclusive and Hard Verifications in Design Compiler"
+# https://solvnet.synopsys.com/retrieve/033140.html
+# Define the verification setup file for Formality
+##k7:set_svf ${RESULTS_DIR}/${DCRM_SVF_OUTPUT_FILE}
+#################################################################################
+# Setup SAIF Name Mapping Database
+#
+# Include an RTL SAIF for better power optimization and analysis.
+#
+# saif_map should be issued prior to RTL elaboration to create a name mapping
+# database for better annotation.
+################################################################################
+saif_map -start
+Information: The SAIF name mapping information database is now active. (PWR-602)
+1
+#################################################################################
+# Read in the RTL Design
+#
+# Read in the RTL source files or read in the elaborated design (.ddc).
+#################################################################################
+define_design_lib WORK -path ./WORK
+1
+###The following variable helps verification when there are differences between
+###DC and FM while inferring logical hierarchies 
+#set_app_var hdlin_enable_hier_map true
+## k7: Fix topographical mode bug: first run topographical mode, then
+if {[file exists [which ${RTL_SOURCE_TOPO_FILE}]]} {
+    puts "RM-Info: Loading previously synthesized design file: ${RTL_SOURCE_TOPO_FILE}"
+    analyze -format verilog ${RTL_SOURCE_TOPO_FILE}
+} else {
+    analyze -format verilog ${RTL_SOURCE_FILES}
+}
+Running PRESTO HDLC
+Compiling source file /home/u1538580/Adv_VLSI/Lab_2/synthesis/mult.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_2/synthesis/chip.v
+Warning:  /home/u1538580/Adv_VLSI/Lab_2/synthesis/chip.v:38: the undeclared symbol 'signature' assumed to have the default net type, which is 'wire'. (VER-936)
+Compiling source file /home/u1538580/Adv_VLSI/Lab_2/synthesis/lfsr16.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_2/synthesis/sa16.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_2/synthesis/multmode.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_2/synthesis/validate.v
+Presto compilation completed successfully.
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb'
+1
+##analyze -format verilog ${RTL_SOURCE_FILES}
+elaborate ${DESIGN_NAME}
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/gtech.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/standard.sldb'
+  Loading link library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+
+Inferred memory devices in process
+	in routine mult line 15 in file
+		'/home/u1538580/Adv_VLSI/Lab_2/synthesis/mult.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   stage3_res_reg    | Flip-flop |  32   |  Y  | Y  | N  | N  | N  | N  | N  |
+|   stage4_res_reg    | Flip-flop |  32   |  Y  | Y  | N  | N  | N  | N  | N  |
+|     RESULT_reg      | Flip-flop |  32   |  Y  | Y  | N  | N  | N  | N  | N  |
+|    stage1_a2_reg    | Flip-flop |  32   |  Y  | Y  | N  | N  | N  | N  | N  |
+|    stage2_ab_reg    | Flip-flop |  32   |  Y  | Y  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (mult)
+Elaborated 1 design.
+Current design is now 'mult'.
+1
+## following required when hdlin_enable_heir_map is true:
+#set_verification_top
+# OR
+# You can read an elaborated design from the same release.
+# Using an elaborated design from an older release will not give the best results.
+# read_ddc ${DCRM_ELABORATED_DESIGN_DDC_OUTPUT_FILE}
+#write -hierarchy -format ddc -output ${RESULTS_DIR}/${DCRM_ELABORATED_DESIGN_DDC_OUTPUT_FILE}
+## k7: This is the ending point for rtlopt and starting point for dcopt
+#################################################################################
+# sets the multibit_mode attribute
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    # Enable mapping to multibit only if the timing is not degraded.
+    # Adjust the critical Range as required by the design.
+    ## ? set_multibit_options -mode timing_driven
+    ##set_multibit_options -mode timing_only -critical_range 0.1
+    set_multibit_options -mode timing_only
+}
+1
+#################################################################################
+# Reports pre-synthesis congestion analysis.
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hc"} {
+    #Analyze the RTL constructs which may lead to congestion
+    analyze_rtl_congestion > ${REPORTS_DIR}/${DCRM_ANALYZE_RTL_CONGESTION_REPORT_FILE}
+}
+#################################################################################
+# Apply Logical Design Constraints
+#################################################################################
+# For MCMM, do not apply the constraints here.  Constraints should be
+# applied for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+### k7: I load them anyway, currently not set up for MCMM...
+puts "RM-Info: Output Load Multiplier value is $OUTPUT_LOAD_MULTIPLIER"
+RM-Info: Output Load Multiplier value is 5
+set_driving_cell -lib_cell $DRIVING_CELL -library ${TARGET_LIBRARY_NAME}_${typ_lib} [all_inputs]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Note - message 'UID-401' limit (2) exceeded.  Remainder will be suppressed.
+1
+set_load [expr $OUTPUT_LOAD_MULTIPLIER * [load_of ${TARGET_LIBRARY_NAME}_${typ_lib}/${DRIVING_CELL}/${LOAD_PIN}]] [all_outputs]
+1
+puts "RM-Info: Critical Range value is $CRITICAL_RANGE"
+RM-Info: Critical Range value is 0.100
+set_critical_range $CRITICAL_RANGE [get_designs *]
+1
+## Signal transition time
+puts "RM-Info: Maximum Transition value is $MAXIMUM_TRANSITION"
+RM-Info: Maximum Transition value is 0.180
+set_max_transition $MAXIMUM_TRANSITION [get_designs *]
+1
+#set_max_transition 0.100 [remove_from_collection [all_inputs] [get_port rst]]
+### Load specific design constraints
+## Fix topographical mode bug:
+if {[file exists [which ${CONSTRAINTS_TOPO_FILE}]]} {
+    puts "RM-Info: Loading previosly synthesized constraint file: ${CONSTRAINTS_TOPO_FILE}"
+    source ${CONSTRAINTS_TOPO_FILE}
+}
+if {[file exists ${DCRM_CONSTRAINTS_INPUT_FILE}]} {
+    puts "RM-Info: Sourcing script file [which ${DCRM_CONSTRAINTS_INPUT_FILE}]\n"
+    source ${DCRM_CONSTRAINTS_INPUT_FILE}
+}
+### This must execute AFTER rt-constraints.tcl file, for ungroup to work
+### NB: Does this create a problem with path finding?
+# You can use either SDC file ${DCRM_SDC_INPUT_FILE} or Tcl file 
+# ${DCRM_CONSTRAINTS_INPUT_FILE} to constrain your design.
+if {[file exists [which ${DCRM_SDC_INPUT_FILE}]]} {
+    puts "RM-Info: Reading SDC file [which ${DCRM_SDC_INPUT_FILE}]\n"
+    ## read_sdc fails
+    ##read_sdc -echo ${DCRM_SDC_INPUT_FILE}
+    source -echo ${DCRM_SDC_INPUT_FILE}
+}
+RM-Info: Reading SDC file /home/u1538580/Adv_VLSI/Lab_2/synthesis/mult.cstr.tcl
+
+#######################################################################
+# tcl variable $design_name defined in calling script
+set design_name mult
+current_design $design_name
+Current design is 'mult'.
+#######################################################################
+# Define operational modes
+#set_operating_conditions "tt_1p0v_25c" -library scadv12_cmos10sf_rvt_tt_1p0v_25c
+#set_wire_load_mode "segmented"
+#set_wire_load_model -name "cmos10sf_wl10"
+set_max_fanout 64 $design_name
+#######################################################################
+# Define frequency parameters
+set clk_period       0.787
+set clk_port      "CLK"
+set clk_name      "clock"
+### Derived frequency values:
+### 50% duty cycle, 5% variation in clock tree
+set duty_cycle        0.50
+set clk_skew_factor   0.05
+set clk_phase   [expr $clk_period * $duty_cycle]
+#######################################################################
+# create clocks
+create_clock -name $clk_name -period $clk_period -waveform "0 $clk_phase" [get_port $clk_port]
+#######################################################################
+# constrain clocks
+set_clock_uncertainty [expr $clk_skew_factor * $clk_period] $clk_name
+#set_propagated_clock [all_clocks]
+#set_fix_hold [all_clocks]
+set_dont_touch_network $clk_port
+#####################
+### input output delay and load models
+### caps in pf for Utah and Artisan, ff for UWash
+set CLKTOQ 0.100
+set_input_delay $CLKTOQ  -clock [get_clocks $clk_name] [all_inputs]
+set TSETUP 0.100
+set_output_delay $TSETUP -clock [get_clocks $clk_name] [all_outputs]
+# Set the input and output loads
+set_default_load -wire_load 0.005
+remove_input_delay -clock $clk_name [get_port $clk_port]
+##set_clock_latency -source 0 [all_clocks]
+# Set actual load for the outputs
+set_load 0.009269 [all_outputs]
+#######################################################################
+### size_only constraints
+#set_size_only -all_instances { */linear_control0 }
+#######################################################################
+### Break loops:
+#set_disable_timing -from A3 -to Z  [find -hier cell *linear_control0]
+#######################################################################
+### Timing Constraints:
+#set_max_delay $clk_period -from R0_reg/q -to { R10_reg/d R11_reg/d }
+## in topo mode, load the pin placement definitions:
+if {[shell_is_in_topographical_mode]} {
+    #source $PIN_PHYSICAL_CONSTRAINTS_FILE
+    echo "Loading pin placement information"
+    puts "Warning: *** NOT LOADING PIN PLACEMENT FILE\n"
+}
+#  ## k7: non-topo mode doesn't understand relative place
+#  ## in topo mode, load RP file when justified
+#  if {[shell_is_in_topographical_mode]} {
+#      echo "In Topographical Mode"
+#  } else {
+#      ## Definitions loaded in .cstr file...
+#      if {[file exists [which ${DC_RELATIVE_PLACE_FILE}]]} {
+#      puts "RM-Info: Sourcing RP file ${DC_RELATIVE_PLACE_FILE}\n"
+#      source ${DC_RELATIVE_PLACE_FILE}
+#      }
+#  }
+#  ## Uniquify names such that we don't get modelsim clashes:
+#  ## k7: unfortunately this messes up relative place...  figure it out!
+#  ## find all cells in the design
+#  set list0 [list [get_cell -hier *]]
+#  ## find all mutex cells in the design
+#  set list1 [list [get_cell -hier MMTX2]]
+#  
+#  ## combine all of the muex cells
+#  set mutex_cell_list [list $list1]
+#  ## create empty1 list
+#  set non_mutex_cell_list [list ]
+#  set startlen 0
+#  ## Include all items in list0 to non_mutex_cell_list if not in mutex_cell_list
+#  foreach_in_collection val0 $list0 {
+#      set startlen [expr $startlen + 1]
+#      set foundit 0
+#      set variable0 [get_object_name $val0]
+#      foreach_in_collection val1 $mutex_cell_list { 
+#  	set variable1 [get_object_name $val1]
+#  	if {$variable0 eq $variable1} {set foundit 1}
+#      }
+#      if {$foundit eq 0} {lappend non_mutex_cell_list $variable0
+#      } else {echo "Did not include mutex cell $variable0"}
+#  }
+#  echo "start cell length: $startlen, end length [llength $non_mutex_cell_list]"
+set uniquify_naming_style "%s_${DESIGN_NAME}_%d"
+%s_mult_%d
+#uniquify -cell $non_mutex_cell_list
+uniquify -force
+1
+#check_rp_group -all --- for some reason this seems to fail.
+# You can enable analysis and optimization for multiple clocks per register.
+# To use this, you must constrain to remove false interactions between mutually exclusive
+# clocks.  This is needed to prevent unnecessary analysis that can result in
+# a significant runtime increase with this feature enabled.
+#
+# set_clock_groups -physically_exclusive | -logically_exclusive | -asynchronous \
+#                  -group {CLKA, CLKB} -group {CLKC, CLKD} 
+#
+# set_app_var timing_enable_multiple_clocks_per_reg true
+#################################################################################
+# Apply The Operating Conditions
+#################################################################################
+# For MCMM, do not apply the operating conditions here.  Operating conditions
+# should be applied for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+#  #################################################################################
+#  # Set Up the Multicorner Multimode (MCMM) Scenarios
+#  #
+#  # Note: The MCMM flow is only supported in topographical mode and it requires
+#  #       a license for Design Compiler Graphical. 
+#  #################################################################################
+#  
+#  # Use the dc.mcmm.scenarios.tcl example file as as reference for
+#  # what should be included in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+#  
+#  puts "RM-Info: Sourcing script file [which ${DCRM_MCMM_SCENARIOS_SETUP_FILE}]\n"
+#  source -echo -verbose ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+#  
+#  # To get the best memory and runtime performance, only define scenarios
+#  # needed for optimization in Design Compiler.
+#  # If additional scenarios are also included, use the following command to
+#  # select the set of desired scenarios for optimization.
+#  
+#  # set_active_scenarios <list of scenarios for synthesis optimization>
+#  
+#  report_scenarios > ${REPORTS_DIR}/${DCRM_MCMM_SCENARIOS_REPORT}
+#  check_scenarios -output ${REPORTS_DIR}
+#### NON MCMM APPROACH:
+# Set operating condition on top level
+# set_operating_conditions -max <max_opcond> -min <min_opcond>
+#################################################################################
+# Create Default Path Groups
+#
+# Separating these paths can help improve optimization.
+# Remove these path group settings if user path groups have already been defined.
+#################################################################################
+##set current_scenario_saved [current_scenario]
+##foreach scenario [all_active_scenarios] {
+##    current_scenario ${scenario}
+set ports_clock_root [filter_collection [get_attribute [get_clocks] sources] object_class==port]
+{CLK}
+group_path -name REGOUT -to [all_outputs] 
+1
+group_path -name REGIN -from [remove_from_collection [all_inputs] ${ports_clock_root}] 
+1
+group_path -name FEEDTHROUGH -from [remove_from_collection [all_inputs] ${ports_clock_root}] -to [all_outputs]
+1
+##}
+##current_scenario ${current_scenario_saved}
+### k7: added in:
+## Define critical range for group paths.
+## This optimizes paths that are less than most critical but still negative
+group_path -name REGOUT      -critical_range $CRITICAL_RANGE
+1
+group_path -name REGIN       -critical_range $CRITICAL_RANGE
+1
+group_path -name FEEDTHROUGH -critical_range $CRITICAL_RANGE
+1
+#################################################################################
+# Power Optimization Section
+#################################################################################
+#############################################################################
+# Clock Gating Setup
+#############################################################################
+# If your design has instantiated clock gates, you should use identify_clock_gating
+# command to identify and the report_clock_gating -multi_stage to report them.
+# identify_clock_gating
+report_clock_gating -multi_stage -nosplit > ${REPORTS_DIR}/${DCRM_INSTANTIATE_CLOCK_GATES_REPORT}
+# If you do not want clock-gating to optimize your user instantiated
+# clock-gating cells, you should set the pwr_preserve_cg attribute upon
+# those clock-gating cells.
+# set_preserve_clock_gate [all_clock_gates]
+# Default clock_gating_style suits most designs.  Change only if necessary.
+# set_clock_gating_style -positive_edge_logic {integrated} -negative_edge_logic {integrated} -control_point before ...   
+# Clock gate insertion is now performed during compile_ultra -gate_clock
+# so insert_clock_gating is no longer recommended at this step.
+# The following setting can be used to enable global clock gating.
+# With global clock gating, common enables are extracted across hierarchies
+# which results in fewer redundant clock gates. 
+# set compile_clock_gating_through_hierarchy true 
+# For better timing optimization of enable logic, clock latency for 
+# clock gating cells can be optionally specified.
+# set_clock_gate_latency -clock <clock_name> -stage <stage_num> \
+#         -fanout_latency {fanout_range1 latency_val1 fanout_range2 latency_val2 ...}
+# You can use "set_self_gating_options" command to specify self-gating 
+# options when -self_gating option is used in addition to -gate_clock 
+# option at the compile_ultra command. To inserts self-gate on clock-gated
+# registers, uncomment the following line:
+#set_self_gating_options -interaction_with_clock_gating insert
+# To improve enable timing in high performance designs, physically aware clock gating 
+# is available in Design Compiler topographical for Synopsys Physical Guidance (SPG) 
+# flow. This flow works best with a corresponding IC Compiler  SPG flow. To enable 
+# physically aware clock gating in Design Compiler Graphical, uncomment the 
+# following setting:
+# set_app_var power_cg_physically_aware_cg true
+#############################################################################
+# Power Optimization Setup
+#############################################################################
+# For MCMM, do not apply the SAIF file here.  The SAIF file should be read in
+# for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+if {[shell_is_in_topographical_mode]} {
+    # For multi-Vth design, replace the following to set the threshold voltage groups in the libraries.
+
+    # set_attribute <my_hvt_lib> default_threshold_voltage_group HVT -type string
+    # set_attribute <my_lvt_lib> default_threshold_voltage_group LVT -type string
+}
+# Starting in J-2014.09, leakage optimization is the default flow and is always enabled.
+# For MCMM, include a leakage scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}.
+# Power prediction with clock tree estimation is not supported with MCMM.
+# Do not use the set_power_prediction command with MCMM designs.
+######################### END MCMM SCENARIO STUFF.  FOLLOWING IS SINGLE MODE:
+# Include a SAIF file, if possible, for dynamic power scenario.  If a SAIF file
+# is not provided, the default switching activity values will be used on input port for propagating
+# switching activity.
+if {[file exists ${DESIGN_NAME}.saif]} {
+    read_saif -auto_map_names -input ${DESIGN_NAME}.saif -instance ${DESIGN_NAME} -verbose
+}
+# If a SAIF file is not available and a PrimePower mapping file is still
+# needed for the design, you can manually update the saif_map database.
+## Create a collection of registers in the design
+# set power_keep_license_after_power_commands true 
+# set track_reg [filter_collection [remove_from_collection [all_registers] [all_macro_cells]] "ff_edge_sense!=0"]; 
+#foreach map_reg $track_reg { 
+# set RTL_NAME [regsub {_reg} $map_reg {}] 
+# saif_map -add_name $RTL_NAME $map_reg 
+#}
+set_dynamic_optimization true
+1
+set_app_var power_low_power_placement true
+true
+set power_keep_license_after_power_commands false
+false
+#unset track_reg
+if {[shell_is_in_topographical_mode]} {
+    # For multi-Vth design, replace the following to set the threshold voltage groups in the libraries.
+
+    # set_attribute <my_hvt_lib> default_threshold_voltage_group HVT -type string
+    # set_attribute <my_lvt_lib> default_threshold_voltage_group LVT -type string
+}
+# Starting in J-2014.09, leakage optimization is the default flow and is always enabled.
+if {[shell_is_in_topographical_mode]} {
+    # Use the following command to enable power prediction using clock tree estimation.
+
+    # set_power_prediction true -ct_references <LIB CELL LIST>
+}
+######################### END SAIF SINGLE MODE CODE
+if {[shell_is_in_topographical_mode]} {
+
+    ##################################################################################
+    # Apply Physical Design Constraints
+    #
+    # Optional: Floorplan information can be read in here if available.
+    # This is highly recommended for irregular floorplans.
+    #
+    # Floorplan constraints can be provided from one of the following sources:
+    # 	* extract_physical_constraints with a DEF file
+    #	* read_floorplan with a floorplan file (written by write_floorplan)
+    #	* User generated Tcl physical constraints
+    #
+    ##################################################################################
+
+    # Specify ignored layers for routing to improve correlation
+    # Use the same ignored layers that will be used during place and route
+
+    if { ${MIN_ROUTING_LAYER} != ""} {
+	set_ignored_layers -min_routing_layer ${MIN_ROUTING_LAYER}
+    }
+    if { ${MAX_ROUTING_LAYER} != ""} {
+	set_ignored_layers -max_routing_layer ${MAX_ROUTING_LAYER}
+    }
+
+    report_ignored_layers
+
+    # If the macro names change after mapping and writing out the design due to
+    # ungrouping or Verilog change_names renaming, it may be necessary to translate 
+    # the names to correspond to the cell names that exist before compile.
+
+    # During DEF constraint extraction, extract_physical_constraints automatically
+    # matches DEF names back to precompile names in memory using standard matching rules.
+    # read_floorplan will also automatically perform this name matching.
+
+    # Modify set_query_rules if other characters are used for hierarchy separators
+    # or bus names. 
+
+    # set_query_rules  -hierarchical_separators {/ _ .} \
+    #                  -bus_name_notations {[] __ ()}   \
+    #                  -class {cell pin port net}       \
+    #                  -wildcard                        \
+    #                  -regsub_cumulative               \
+    #                  -show
+
+
+    ##############################################
+    ## For DEF floorplan input
+    ##############################################
+
+#      # The DEF file for Design Compiler Topographical can be written from IC Compiler using the following 
+#      # recommended options:
+#      # icc_shell> write_def -version 5.7 -rows_tracks_gcells -fixed -pins -blockages -specialnets \
+#      #                      -vias -regions_groups -verbose -output ${DCRM_DCT_DEF_INPUT_FILE}
+#  
+#      if {[file exists [which ${DCRM_DCT_DEF_INPUT_FILE}]]} {
+#  	# If you have physical only cells as a part of your floorplan DEF file, you can use
+#  	# the -allow_physical_cells option with extract_physical_constraints to include
+#  	# the physical only cells as a part of the floorplan in Design Compiler to improve correlation.
+#  	#
+#  	# Note: With -allow_physical_cells, new logical cells in the DEF file
+#  	#       that have a fixed location will also be added to the design in memory.
+#  	#       See the extract_physical_constraints manpage for more information about
+#  	#       identifying the cells added to the design when using -allow_physical_cells.
+#  
+#  	# extract_physical_constraints -allow_physical_cells ${DCRM_DCT_DEF_INPUT_FILE}
+#  
+#  	puts "RM-Info: Reading in DEF file [which ${DCRM_DCT_DEF_INPUT_FILE}]\n"
+#  	if { $OPTIMIZATION_FLOW == "hplp"} {
+#  	    extract_physical_constraints -allow_physical_cells ${DCRM_DCT_DEF_INPUT_FILE}  
+#  	} else {
+#  	    extract_physical_constraints ${DCRM_DCT_DEF_INPUT_FILE}
+#  	}
+#      }
+#      
+
+    # OR
+
+
+#      ## For floorplan file input
+#  
+#      # The floorplan file for Design Compiler Topographical can be written from IC Compiler using the following 
+#      # recommended options:
+#      # Note: IC Compiler requires the use of -placement {terminal} with -create_terminal beginning in the
+#      #       D-2010.03-SP1 release.
+#      # icc_shell> write_floorplan -placement {io terminal hard_macro soft_macro} -create_terminal \
+#      #                            -row -create_bound -preroute -track ${DCRM_DCT_FLOORPLAN_INPUT_FILE}
+#  
+#      # Read in the secondary floorplan file, previously written by write_floorplan in Design Compiler,
+#      # to restore physical-only objects back to the design, before reading the main floorplan file.
+#  
+#      if {[file exists [which ${DCRM_DCT_FLOORPLAN_INPUT_FILE}.objects]]} {
+#  	puts "RM-Info: Reading in secondary floorplan file [which ${DCRM_DCT_FLOORPLAN_INPUT_FILE}.objects]\n"
+#  	read_floorplan ${DCRM_DCT_FLOORPLAN_INPUT_FILE}.objects
+#      }
+#  
+#      if {[file exists [which ${DCRM_DCT_FLOORPLAN_INPUT_FILE}]]} {
+#  	puts "RM-Info: Reading in floorplan file [which ${DCRM_DCT_FLOORPLAN_INPUT_FILE}]\n"
+#  	read_floorplan ${DCRM_DCT_FLOORPLAN_INPUT_FILE}
+#      }
+#  
+
+
+    # OR
+
+    ## For Tcl file input
+
+    # For Tcl constraints, the name matching feature must be explicitly enabled
+    # and will also use the set_query_rules setttings.  This should be turned off
+    # after the constraint read in order to minimize runtime.
+
+    if {[file exists [which ${DCRM_DCT_PHYSICAL_CONSTRAINTS_INPUT_FILE}]]} {
+	set_app_var enable_rule_based_query true
+	puts "RM-Info: Sourcing script file [which ${DCRM_DCT_PHYSICAL_CONSTRAINTS_INPUT_FILE}]\n"
+	source -echo -verbose ${DCRM_DCT_PHYSICAL_CONSTRAINTS_INPUT_FILE}
+	set_app_var enable_rule_based_query false 
+    }
+
+
+    # Use write_floorplan to save the applied floorplan.
+
+    # Note: A secondary floorplan file ${DCRM_DCT_FLOORPLAN_OUTPUT_FILE}.objects
+    #       might also be written to capture physical-only objects in the design.
+    #       This file should be read in before reading the main floorplan file.
+
+    write_floorplan -all ${RESULTS_DIR}/${DCRM_DCT_FLOORPLAN_OUTPUT_FILE}
+
+    # Verify that all the desired physical constraints have been applied
+    # Add the -pre_route option to include pre-routes in the report
+    report_physical_constraints > ${REPORTS_DIR}/${DCRM_DCT_PHYSICAL_CONSTRAINTS_REPORT}
+}
+#################################################################################
+# Apply Additional Optimization Constraints
+#################################################################################
+# Prevent assignment statements in the Verilog netlist.
+set_fix_multiple_port_nets -all -buffer_constants
+1
+#################################################################################
+# Save the compile environment snapshot for the Consistency Checker utility.
+#
+# This utility checks for inconsistent settings between Design Compiler and
+# IC Compiler which can contribute to correlation mismatches.
+#
+# Download this utility from SolvNet.  See the following SolvNet article for
+# complete details:
+#
+# https://solvnet.synopsys.com/retrieve/026366.html
+#
+# The article is titled: "Using the Consistency Checker to Automatically Compare
+# Environment Settings Between Design Compiler and IC Compiler"
+#################################################################################
+# Uncomment the following to snapshot the environment for the Consistency Checker
+# for each active scenario.  You will also need to run the Consistency Checker
+# utility for each scenario environment snapshot.
+# set current_scenario_saved [current_scenario]
+# foreach scenario [all_active_scenarios] {
+#   current_scenario ${scenario}
+#   write_environment -consistency -output ${REPORTS_DIR}/[dcrm_mcmm_filename ${DCRM_CONSISTENCY_CHECK_ENV_FILE} ${scenario}]
+# }
+# current_scenario ${current_scenario_saved}
+## for no MCMM
+# write_environment -consistency -output ${REPORTS_DIR}/${DCRM_CONSISTENCY_CHECK_ENV_FILE}
+#################################################################################
+# Topographical Mode Bug Fix
+#
+# Apply library modifications after the libraries are loaded.
+#################################################################################
+### k7: this overwrites others...
+#  if {[file exists [which ${IN_SIZEONLY_FILE}]]} {
+#      puts "RM-Info: Loading manual sizeonly file ${IN_SIZEONLY_FILE} to fix topographical bug"
+#      source ${IN_SIZEONLY_FILE}
+#  }
+#################################################################################
+# Check for Design Problems
+#################################################################################
+# Check the current design for consistency
+check_design -summary
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5
+Date:        Tue Mar 18 18:06:40 2025
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               1
+    Cells do not drive (LINT-1)                                     1
+--------------------------------------------------------------------------------
+
+Information: Use the 'check_design' command for 
+	 more information about warnings. (LINT-98)
+
+1
+check_design > ${REPORTS_DIR}/${DCRM_CHECK_DESIGN_REPORT}
+# The analyze_datapath_extraction command can help you to analyze why certain data 
+# paths are not extracted, uncomment the following line to report analyisis.
+#analyze_datapath_extraction > ${REPORTS_DIR}/${DCRM_ANALYZE_DATAPATH_EXTRACTION_REPORT}
+#################################################################################
+# Check for Design Mismatches and Missing Constraints
+#################################################################################
+if {[shell_is_in_exploration_mode]} {
+  # Report all missing constraints
+  report_missing_constraints > ${REPORTS_DIR}/${DCRM_DCE_MISSING_CONSTRAINTS_REPORT}
+
+  # Report design mismatches that were circumvented
+  report_design_mismatch > ${REPORTS_DIR}/${DCRM_DCE_DESIGN_MISMATCH_REPORT}
+}
+#################################################################################
+# Multibit Register Reports pre-compile_ultra
+#################################################################################
+#################################################################################
+# Uncomment the next line to verify that the desired bussed registers are grouped as multibit components 
+# These multibit components are mapped to multibit registers during compile_ultra
+#
+redirect ${REPORTS_DIR}/${DCRM_MULTIBIT_COMPONENTS_REPORT} {report_multibit -hierarchical }
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    redirect ${REPORTS_DIR}/${DCRM_MULTIBIT_COMPONENTS_REPORT} {report_multibit -hierarchical }
+}
+#################################################################################
+# Compile the Design
+#
+# Recommended Options:
+#
+#     -scan
+#     -gate_clock (-self_gating)
+#     -retime
+#     -spg
+#
+# Use compile_ultra as your starting point. For test-ready compile, include
+# the -scan option with the first compile and any subsequent compiles.
+#
+# Use -gate_clock to insert clock-gating logic during optimization.  This
+# is now the recommended methodology for clock gating.
+#
+# Use -self_gating option in addition to -gate_clock for potentially saving 
+# additional dynamic power, in topographical mode only. For registers 
+# not clock gated will be considered for XOR self gating.
+# that are already clock gated, the inserted self-gate will be collapsed 
+# with the existing clock gate. This behavior can be controlled 
+# using the set_self_gating_options command
+# XOR self gating should be performed along with clock gating, using -gate_clock
+# and -self_gating options. XOR self gates will be inserted only if there is 
+# potential power saving without degrading the timing.
+# An accurate switching activity annotation either by reading in a saif 
+# file or through set_switching_activity command is recommended.
+# You can use "set_self_gating_options" command to specify self-gating 
+# options.
+#
+# Use -retime to enable adaptive retiming optimization for further timing benefit.
+#
+# Use the -spg option to enable Design Compiler Graphical physical guidance flow.
+# The physical guidance flow improves QoR, area and timing correlation, and congestion.
+# It also improves place_opt runtime in IC Compiler.
+#
+# Note: In addition to -spg option you can enable the support of via resistance for 
+#       RC estimation to improve the timing correlation with IC Compiler by using the 
+#       following setting:
+#
+#       set_app_var spg_enable_via_resistance_support true
+#
+# You can selectively enable or disable the congestion optimization on parts of 
+# the design by using the set_congestion_optimization command.
+# This option requires a license for Design Compiler Graphical.
+#
+# The constant propagation is enabled when boundary optimization is disabled. In 
+# order to stop constant propagation you can do the following
+#
+# set_compile_directives -constant_propagation false <object_list>
+#
+# Note: Layer optimization is on by default in Design Compiler Graphical, to 
+#       improve the the accuracy of certain net delay during optimization.
+#       To disable the the automatic layer optimization you can use the 
+#       -no_auto_layer_optimization option.
+#
+#################################################################################
+## RM+ Variable and Command Settings before first compile_ultra
+#################################################################################
+## These variables can result in much larger run-times for the tool.
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    if {[shell_is_in_topographical_mode]} {
+
+	# The following variable, when set to true, runs additional optimizations to improve the timing of  
+	# the design at the cost of additional run time.
+	set_app_var compile_timing_high_effort true
+
+	# The following variable enables a mode of coarse placement in which cells are not distributed  
+	# evenly  across the surface but are allowed to clump together for better QoR     
+	set_app_var placer_max_cell_density_threshold 0.75
+
+	#Set the maximum utilization to 0.9 in congestion options 
+	set_congestion_options -max_util 0.90
+
+
+	# The following variable, when set to true, enables very high effort optimization to fix total negative slack 
+	# Setting following variable to true may affect run time
+	set_app_var psynopt_tns_high_effort true
+
+	# Use the following variable to enable the physically aware clock gating 
+	set_app_var power_cg_physically_aware_cg true
+	
+	#The following variable helps to reduce the total negative slack of the design
+	set_app_var placer_tns_driven true
+
+	# Enable low power placement.  
+	# Low power placement affects the placement of cells, pulls them closer together, 
+	# on nets with high switching activity to reduce the overall dynamic power of your design.  
+        set_app_var compile_enable_total_power_optimization true
+
+        # In MCMM flow use set_scenario_options -dynamic_power true 
+# Low power placement may save additional dynamic power by shortening the net lengths 
+# of nets with high switching activity, in physical guidance flow.
+# Enable dynamic power optimization for low power placement to work.
+# Reading a SAIF file is also recommended to get accurate switching activity information.
+	set_dynamic_optimization true
+
+    # The following variable enables register replication across the hierarchy by creating new ports
+    # on the instances of the subdesigns if it is necessary to improve the timing of the design
+    set_app_var compile_register_replication_across_hierarchy true 
+    }
+
+   if {[shell_is_dcnxt_shell]} {
+       # The following variable, when set to true, runs additional optimizations
+       # to improve the timing of  the design at the cost of additional run time,
+       # area and power.  General recommendation is to enable enhanced timing
+       # optimization only after main compile.  But for the case when design is
+       # having too many timing violations, user can enable below switch before
+       # main compile.
+
+       set compile_enhanced_tns_optimization
+    }
+
+    # The following variable enables register replication across the hierarchy by creating new ports
+    # on the instances of the subdesigns if it is necessary to improve the timing of the design
+    set_app_var compile_register_replication_across_hierarchy true 
+}
+true
+if { $OPTIMIZATION_FLOW == "hc"} {
+    if {[shell_is_in_topographical_mode]} {
+
+	# This command enables congestion aware Global buffering based on Zroutebased estimation,
+	# reducing congestion along narrow channels across macros. Enabling this feature may have 
+	# runtime and QOR impact. Enable this variable on macro intensive designs with narrow channels.
+	# set_ahfs_options -global_route true
+
+
+	# With the following variables set, Zroute-based congestion-driven placement is enabled
+	# instead of virtual route based estimation. 
+	# Enabling this feature may have runtime impact. Enable this for highly congested designs
+	# set_app_var placer_congestion_effort medium
+	# set_app_var placer_enable_enhanced_router true
+
+	# Enabling the variable can lead to lower congestion for designs that have congestion due to
+	# multiplexing logic in the RTL. This variable is supported only in the initial compile step,
+	# Not supported in incremental compile.
+	set_app_var compile_prefer_mux true
+    }
+}
+if { $OPTIMIZATION_FLOW == "rtm_exp"} {
+    if {[shell_is_in_topographical_mode]} {
+	
+	set_host_options -max_cores 8
+	# The following command overrides runtime-intensive user settings with settings designed
+	# to improve runtime. Since the run time intensive optimizations are turned off it might 
+	# impact QoR. You can use this as an exploration flow when run time is a concern.
+	compile_prefer_runtime
+    }
+}
+if {[shell_is_in_topographical_mode]} {
+
+    # The following variable, when set to true, runs additional optimizations
+    # to improve the timing of the design at the cost of additional run time.
+    set_app_var compile_timing_high_effort true
+
+    if {[shell_is_dcnxt_shell]} {
+	#################################################################################
+	# Applying Required Settings for High Performance Cores
+	#################################################################################
+	# Use the set_technology and set_hpc_options command either before compile_ultra 
+	# or before compile_ultra -incremental commands to set the core and stage 
+	# specific settings for high performance cores. 
+	# Refer to the "Applying Required Settings for High Performance Cores "
+	# section in the Design Compiler User Guide for details.
+	# Note: This is a Design Compiler NXT feature and is not supported in 
+	# other flavors of the tool.
+	# set_technology -node <n>              
+	# set_hpc_options -core <core> -stage compile
+	# Any individual settings applied after the set_hpc_options will 
+	# override the recommended settings.
+	if {$ICC2LINK_FLOW == TRUE || $NDM_FLOW == TRUE} {
+	    ### DCNXT ICC2link flow is recommended for 7nm and lower node for better
+	    ### timing & congestion correlation with ICC2
+	    ### Set ICC2link related option using “set_icc2_options” command.
+	    ### For MW mode, it is recommended to use
+	    ### “-congestion_use_global_route true” with ICC2link flow.
+	    ### This option is not required for NDM based flow.
+	    set_icc2_options -technology $TECH_FILE -ref_libs $NDM_REFERENCE_LIB_DIRS  -congestion_use_global_route true
+	    ### Please specify node name using “set_technology” command.
+	    set_technology -node $NODE
+
+	    ### Turn on Auto timing control setting for timing critical design
+	    set_app_var placer_auto_timing_control true
+
+	    ### Enable this feature for buffering aware timing driven placement
+	    set_app_var placer_buffering_aware true
+
+	    ### Enable this feature for congestion driven restructuring  to improve congestion
+	    #set_app_var placer_cong_restruct true
+	}   
+	
+    }
+}
+if {[shell_is_in_topographical_mode]} {
+  # Use the "-check_only" option of "compile_ultra" to verify that your
+  # libraries and design are complete and that optimization will not fail
+  # in topographical mode.  Use the same options as will be used in compile_ultra.
+
+  # compile_ultra -scan -gate_clock -self_gating -spg -check_only
+}
+#############################
+#compile_ultra -gate_clock -self_gating -spg
+############################  REPLACE ABOVE:
+## k7: set compile mode:
+## other options: -retime
+## to flatten completely, comment out following.
+## Otherwise DC decides how much flattening to perform.
+#ungroup -all -flatten
+## Control flattening in .cstr file.
+## Thus pass no_autoungroup
+## Use options of -scan -gate_clock -spg
+## k7: For some reason I can't pass environmental variable as arg??
+echo "Calling compile_ultra with calculated arguments"
+Calling compile_ultra with calculated arguments
+# Load in the retime file:
+if {[file exists [which ${DCRM_RETIME_INPUT_FILE}]]} {
+    puts "RM-Info: Reading retime file [which ${DCRM_RETIME_INPUT_FILE}]\n"
+    source -e ${DCRM_RETIME_INPUT_FILE}
+} else {
+    puts "Warning: retiming file ${DCRM_RETIME_INPUT_FILE} not found!\n"
+}
+RM-Info: Reading retime file /home/u1538580/Adv_VLSI/Lab_2/synthesis/mult.retime.tcl
+
+### Retime the design!
+### Required Variables:
+# RETIME_AMT        : Integer number of pipeline stages to be retimed
+# RETIMED_SUBMODULE : Name of the design module to be retimed (usually $DESIGN_NAME)
+# RETIME_OUTPUT_REG : Output register (not retimed) - don't define if not used
+# Allow the first synthesis to optimize for total retimed path latency
+set_multicycle_path $env(RETIME_AMT) -from [all_inputs] -to [all_registers -data_pins]
+## First run a compile to get minimal area of the design
+compile -area_effort high -no_design_rule
+Warning: Low power placement will not be performed because DCG has not been enabled.  (PWR-891)
+Information: Performing power optimization. (PWR-850)
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | S-2021.06-DWBB_202106.5 |     *     |
+| Licensed DW Building Blocks        | S-2021.06-DWBB_202106.5 |     *     |
+============================================================================
+
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 172            |
+| Number of User Hierarchies                              | 0              |
+| Sequential Cell Count                                   | 160            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+
+Information: There are 1 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+  Loading target library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'mult'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'mult_DW01_sub_0'
+  Mapping 'mult_DW_mult_tc_0'
+  Mapping 'mult_DW_mult_tc_1'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:03   10252.2      0.00       0.0      11.0                          
+    0:00:03   10252.2      0.00       0.0      11.0                          
+    0:00:03   10252.2      0.00       0.0      11.0                          
+    0:00:03   10252.2      0.00       0.0      11.0                          
+    0:00:03   10252.2      0.00       0.0      11.0                          
+    0:00:03    7218.0      0.12       0.3       0.0                          
+    0:00:03    7172.4      0.10       0.2       0.0                          
+    0:00:03    7179.0      0.04       0.1       0.0                          
+    0:00:04    7174.2      0.03       0.1       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+
+
+  Beginning Critical Range Optimization
+  -------------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:04    7180.2      0.00       0.0       0.0                          
+
+
+  Beginning Power Optimization
+  ----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7180.2      0.00       0.0       0.0                          
+    0:00:04    7178.4      0.00       0.0       0.0                          
+    0:00:04    7178.4      0.00       0.0       0.0                          
+    0:00:04    7178.4      0.00       0.0       0.0                          
+    0:00:04    7178.4      0.00       0.0       0.0                          
+    0:00:04    7178.4      0.00       0.0       0.0                          
+    0:00:04    7173.0      0.02       0.0       0.0                          
+    0:00:04    7173.0      0.02       0.0       0.0                          
+    0:00:04    7173.0      0.02       0.0       0.0                          
+    0:00:04    7173.0      0.02       0.0       0.0                          
+    0:00:04    7173.0      0.02       0.0       0.0                          
+    0:00:04    7173.0      0.02       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+    0:00:04    7153.8      0.00       0.0       0.0                          
+
+
+  Beginning Critical Range Optimization
+  -------------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:04    7153.8      0.00       0.0       0.0                          
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+    0:00:04    7153.8      0.00       0.0       0.0                          
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+#compile_ultra
+optimize_netlist -area
+Note - message 'PWR-891' limit (1) exceeded.  Remainder will be suppressed.
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 4 cores. (OPT-1500)
+
+Information: There are 24 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Loaded alib file './alib-52/scadv12_cmos10sf_rvt_tt_1p0v_25c.db.alib'
+
+  Updating timing information
+
+
+  Beginning Area Optimization
+  -----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02    7153.8      0.00       0.0       0.0                              0.0346
+Information: The register 'stage1_a2_reg[1]' is a constant and will be removed. (OPT-1206)
+    0:00:03    6153.0      0.00       0.0       0.0                              0.0262
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+# Now remove the multicycle_path constraints
+reset_path -to [all_registers -data_pins]
+### Set retime options:
+#set_app_var simplified_verification_mode_allow_retiming true
+## allow retiming across registers with different delay targets
+set_app_var compile_retime_exception_registers true
+## Ensure that logic isn't pushed to the output
+if { [info exists ::env(RETIME_OUTPUT_REG)] } {
+    echo "set_dont_retime [get_object_name [get_cells -hier $env(RETIME_OUTPUT_REG)]]"
+    set_dont_retime [get_cells -hier $env(RETIME_OUTPUT_REG)]
+}
+Warning: Can't find object 'RESULT' in design 'mult'. (UID-95)
+set_dont_retime 
+Warning: Can't find object 'RESULT' in design 'mult'. (UID-95)
+Error: Value for list 'object_list' must have 1 elements. (CMD-036)
+## First pass optimization:
+optimize_registers -justification_effort high
+  Loading design 'mult'
+
+  Beginning retiming
+  ------------------
+Information: Updating design information... (UID-85)
+  Retiming mult (top)
+  Preferred flip-flop is DFFQX1A12TR with setup = 0.02
+
+
+  Retiming base-clock clock, rising edge.
+Warning: Using high justification effort could lead to very long runtime. (RTDC-134)
+  Beginning minimum period retiming ...
+  ... minimum period retiming done.
+  Beginning minimum area retiming step 1 ...
+  ... minimum area retiming step 1 done.
+  Beginning minimum area retiming step 2 ...
+  5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 100% 
+  ... minimum area retiming step 2 done.
+  Beginning minimum area retiming step 3 ...
+  10% 20% 30% 40% 50% 60% ... 100% 
+  ... minimum area retiming step 3 done.
+  Beginning final register move ...
+  ... final register move done.
+  Lower bound estimate = 0.65
+  Critical path length = 0.65
+  Clock correction = 0.14 (clock-to-Q delay = 0.08, setup = 0.02, uncertainty = 0.04)
+
+  Retiming complete
+  -----------------
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 4 cores. (OPT-1500)
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 1414           |
+| Number of User Hierarchies                              | 3              |
+| Sequential Cell Count                                   | 271            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+
+Information: There are 25 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping  (Incremental)
+  ------------------------
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:01    7567.8      0.00       0.0       0.0                              0.0397
+    0:00:01    7567.8      0.00       0.0       0.0                              0.0397
+
+  Beginning Mapping Optimizations  (Ultra High effort)  (Incremental)
+  -------------------------------
+
+  Beginning Incremental Implementation Selection
+  ----------------------------------------------
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02    7567.8      0.00       0.0       0.0                              0.0397
+    0:00:02    7567.8      0.00       0.0       0.0                              0.0367
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0364
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7551.0      0.00       0.0       0.0                              0.0395
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0363
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0363
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+
+
+  Beginning Critical Range Optimization
+  -------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0363
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0363
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0394
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0363
+    0:00:02    7546.8      0.00       0.0       0.0                              0.0363
+    0:00:03    7221.6      0.00       0.0       0.0                              0.0351
+    0:00:03    7221.6      0.00       0.0       0.0                              0.0351
+    0:00:03    7221.6      0.00       0.0       0.0                              0.0351
+    0:00:03    7221.6      0.00       0.0       0.0                              0.0351
+    0:00:03    7219.8      0.00       0.0       0.0                              0.0351
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+## Turn on retiming optimizations in compile_ultra
+set_optimize_registers -design $env(RETIMED_SUBMODULE) true
+set_balance_registers true
+## Now proceed to traditional synthesis (with retiming variables set)
+if {[shell_is_in_topographical_mode]} {
+    ## -spg
+    if {$GATE_CLOCKP} {
+	## -gate_clock (-self_gating)
+	if {$SCAN_TESTP} {
+	    ## -scan
+	    echo "RUN: compile_ultra -spg -gate_clock -scan -no_autoungroup"
+	    compile_ultra -spg -gate_clock -scan -no_autoungroup
+	} else {
+	    ## !-scan
+	    echo "RUN: compile_ultra -spg -gate_clock -no_autoungroup"
+	    compile_ultra -spg -gate_clock -no_autoungroup
+	    echo "RUN: compile_ultra -spg -gate_clock -no_autoungroup"
+	    compile_ultra -spg -gate_clock -no_autoungroup
+	}
+    } else {
+	## !-gate_clock (-self_gating)
+	if {$SCAN_TESTP} {
+	    ## -scan
+	    echo "RUN: compile_ultra -spg -scan -no_autoungroup"
+	    compile_ultra -spg -scan -no_autoungroup
+	} else {
+	    ## !-scan
+	    echo "RUN: compile_ultra -spg -no_autoungroup"
+	    compile_ultra -spg -no_autoungroup
+	}
+    }
+} else {
+    ## !-spg
+    if {$GATE_CLOCKP} {
+	## -gate_clock (-self_gating)
+	if {$SCAN_TESTP} {
+	    ## -scan
+	    echo "RUN: compile_ultra -gate_clock -scan -no_autoungroup"
+	    compile_ultra -gate_clock -scan -no_autoungroup
+	} else {
+	    ## !-scan
+	    echo "RUN: compile_ultra -gate_clock -no_autoungroup"
+	    compile_ultra -gate_clock -no_autoungroup
+	}
+    } else {
+	## !-gate_clock (-self_gating)
+	if {$SCAN_TESTP} {
+	    ## -scan
+	    echo "RUN: compile_ultra -scan -no_autoungroup"
+	    compile_ultra -scan -no_autoungroup
+	} else {
+	    if {$RETIMEP} {
+		## !-scan
+		echo "RUN: compile_ultra -retime -no_autoungroup"
+		compile_ultra -retime -no_autoungroup
+	    } else {
+		## !-scan
+		echo "RUN: compile_ultra -no_autoungroup"
+		compile_ultra -no_autoungroup
+	    }
+	}
+    }
+}
+RUN: compile_ultra -no_autoungroup
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 4 cores. (OPT-1500)
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                       |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 1398           |
+| Number of User Hierarchies                              | 3              |
+| Sequential Cell Count                                   | 271            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+Information: Retiming is enabled. SVF file must be used for formal verification. (OPT-1210)
+
+Information: There are 26 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+  Simplifying Design 'mult'
+
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'mult_DW_mult_tc_0'
+  Processing 'mult_DW_mult_tc_1'
+  Processing 'mult'
+ Implement Synthetic for 'mult'.
+  Processing 'mult_DW01_sub_1'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: Checking pipeline property of design mult. (RTDC-137)
+Information: design mult is not a pipeline. (RTDC-139)
+Information: Checkpoint guidance is generated in the .svf file. (INFO-122)
+  Retiming mult (top)
+  Preferred flip-flop is DFFQX1A12TR with setup = 0.02
+
+
+  Retiming base-clock clock, rising edge.
+  Beginning minimum period retiming ...
+  ... minimum period retiming done.
+  Beginning minimum area retiming step 1 ...
+  ... minimum area retiming step 1 done.
+  Beginning minimum area retiming step 2 ...
+  5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 100% 
+  ... minimum area retiming step 2 done.
+  Beginning minimum area retiming step 3 ...
+  10% 20% 30% 40% 50% 60% ... 100% 
+  ... minimum area retiming step 3 done.
+  Beginning final register move ...
+  ... final register move done.
+  Lower bound estimate = 0.65
+  Critical path length = 0.65
+  Clock correction = 0.14 (clock-to-Q delay = 0.08, setup = 0.02, uncertainty = 0.04)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:05    8823.0      0.00       0.0      29.7                              0.0568
+    0:00:05    8798.4      0.00       0.0      29.7                              0.0567
+
+  Beginning Constant Register Removal
+  -----------------------------------
+
+  Beginning Global Optimizations
+  ------------------------------
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+Information: Added key list 'DesignWare' to design 'mult'. (DDB-72)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:05    7069.8      0.09       1.1      14.6                              0.0367
+    0:00:06    7465.8      0.00       0.0       8.0                              0.0407
+    0:00:06    7465.8      0.00       0.0       8.0                              0.0407
+    0:00:06    7467.0      0.00       0.0       8.0                              0.0407
+    0:00:06    7461.0      0.00       0.0       8.0                              0.0407
+    0:00:06    7461.0      0.00       0.0       8.0                              0.0407
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:00:06    7183.8      0.00       0.0       2.5                              0.0373
+    0:00:06    7183.8      0.00       0.0       2.5                              0.0373
+    0:00:06    7183.8      0.00       0.0       2.5                              0.0373
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+
+
+  Beginning Power Optimization
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:06    7020.6      0.00       0.0       0.0                              0.0348
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+  Global Optimization (Phase 35)
+  Global Optimization (Phase 36)
+  Global Optimization (Phase 37)
+  Global Optimization (Phase 38)
+  Global Optimization (Phase 39)
+  Global Optimization (Phase 40)
+  Global Optimization (Phase 41)
+  Global Optimization (Phase 42)
+  Global Optimization (Phase 43)
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0285
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0285
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0285
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:07    6814.8      0.00       0.0       0.0                              0.0284
+    0:00:07    6805.8      0.00       0.0       0.0                              0.0281
+    0:00:07    6805.8      0.00       0.0       0.0                              0.0281
+    0:00:07    6805.8      0.00       0.0       0.0                              0.0281
+    0:00:07    6805.8      0.00       0.0       0.0                              0.0281
+    0:00:07    6801.6      0.00       0.0       0.0                              0.0280
+    0:00:07    6801.6      0.00       0.0       0.0                              0.0280
+    0:00:07    6801.6      0.00       0.0       0.0                              0.0280
+    0:00:07    6801.6      0.00       0.0       0.0                              0.0280
+    0:00:07    6801.6      0.00       0.0       0.0                              0.0280
+    0:00:07    6801.6      0.00       0.0       0.0                              0.0280
+    0:00:07    6798.6      0.00       0.0       0.0                              0.0280
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+1
+######################### REPLACE FOR ABOVE
+if {$OPTIMIZATION_FLOW == "rtm_exp"} {
+    # Dirty SDC constraints can increase runtime in both update_timing
+    # and compile_ultra commands. If update_timing takes longer than
+    # expected, you can identify the dirty SDC constraints using the
+    # check_timing -sdc_runtime command after loading a mapped netlist.
+    # check_timing -sdc_runtime
+}
+if {$OPTIMIZATION_FLOW != "rtm_exp"} {
+    #################################################################################
+    # Performing placement aware multibit banking
+    #################################################################################
+
+    #################################################################################
+    if {[shell_is_in_topographical_mode]} {
+	# You can use placement aware multibit banking to group single-bit register cells that are
+	# physically near each other into a multibit registers. 
+	# This has to be done before DFT insertion in Design Compiler
+	# These commands require a Design Compiler Graphical license
+	# Please use -wns_threshold option with identify_register_banks command if you want to 
+	# exclude specific percentage of timing critical registers from multibit banking
+	#
+	# identify_register_banks -output ${RESULTS_DIR}/${DCRM_MULTIBIT_CREATE_REGISTER_BANK_FILE}
+	# redirect ${REPORTS_DIR}/${DCRM_MULTIBIT_CREATE_REGISTER_BANK_REPORT} {source -echo -verbose ${RESULTS_DIR}/${DCRM_MULTIBIT_CREATE_REGISTER_BANK_FILE}}
+    }
+    #################################################################################
+
+
+    ################################################################################
+    ## RM+ Variable and Command Settings before incremental compile
+    ################################################################################
+    if { $OPTIMIZATION_FLOW == "hplp" } {
+	if {[shell_is_in_topographical_mode]} {
+	    # You can use placement aware multibit banking to group single-bit register cells that 
+	    # are physically near each other into a multibit registers
+	    # Please use -wns_threshold option with identify_register_banks command if u want to 
+	    # exclude specific percentage of timing critical registers from multibit banking
+	    #
+	    #identify_register_banks -output \
+	    #	${RESULTS_DIR}/${DCRM_MULTIBIT_CREATE_REGISTER_BANK_FILE}
+	    #source -echo -verbose ${RESULTS_DIR}/${DCRM_MULTIBIT_CREATE_REGISTER_BANK_FILE}
+	}
+    }
+
+
+
+
+    ################################################################################
+    ## RM+ Variable and Command Settings before incremental compile
+    ################################################################################
+    if { $OPTIMIZATION_FLOW == "hplp" } {
+	if {[shell_is_dcnxt_shell]} {
+	    # The following variable, when set to true, runs additional optimizations
+	    # to improve the timing of  the design at the cost of additional run time.
+	    set_app_var compile_enhanced_tns_optimization true
+	} else {
+	    #Creating path groups to reduce TNS
+#  	    if { [llength [all_scenarios]] > 0 } {
+#  		set prd_save_curr_scen [current_scenario]
+#  		foreach prd_scen [all_scenarios] { 
+#  		    current_scenario $prd_scen   
+#  		    create_auto_path_groups -mode mapped
+#  		}
+#  		current_scenario $prd_save_curr_scen
+#  	    } else {
+		create_auto_path_groups -mode mapped
+#  	    }
+	}
+    }
+    if { (${OPTIMIZATION_FLOW} == "hc") || (${OPTIMIZATION_FLOW} == "hplp") } {
+	if {[shell_is_in_topographical_mode]} {
+
+	    # Enable congestion-driven  placement  in incremental compile to improve congestion    
+	    # while preserving quality of results
+	    set_app_var spg_congestion_placement_in_incremental_compile true
+	}
+    }
+
+    if {[file exists [which ${LIBRARY_DONT_USE_PRE_INCR_COMPILE_LIST}]]} {
+	puts "RM-Info: Sourcing script file [which ${LIBRARY_DONT_USE_PRE_INCR_COMPILE_LIST}]\n"
+	source -echo -verbose $LIBRARY_DONT_USE_PRE_INCR_COMPILE_LIST
+    }
+
+    if {[shell_is_dcnxt_shell]} {
+	# Use the set_technology and set_hpc_options command either before compile_ultra 
+	# or before compile_ultra -incremental commands to set the core and stage 
+	# specific settings for high performance cores. 
+	# Refer to the "Applying Required Settings for High Performance Cores"
+	# section in the Design Compiler User Guide for details.
+	# Note: This is a Design Compiler NXT feature and is not supported in 
+	# other flavors of the tool.
+	#
+	# set_hpc_options -core <core> -stage compile_inc
+	#
+	# Any individual settings applied after the set_hpc_options will 
+	# override the recommended settings.
+    }
+
+    #########################################################################
+    # Incremental compile is required if netlist and/or constraints are 
+    # changed after first compile
+    # Example: DFT insertion, Placement aware multibit banking etc.       
+    # Incremental compile is also recommended for final QoR signoff as well
+    #########################################################################   
+
+## k7 replaced below:
+#    if {![shell_is_in_exploration_mode]} {
+#	compile_ultra -incremental -scan
+#    }
+
+############ k7 modification:
+## comment out above incremental call
+
+    echo "Calling compile_ultra with calculated arguments"
+    if {[shell_is_in_topographical_mode]} {
+	## -spg
+	if {$SCAN_TESTP} {
+	    ## -scan
+	    compile_ultra -incremental -spg -scan -no_autoungroup
+	} else {
+	    ## !-scan
+	    compile_ultra -incremental -spg -no_autoungroup
+	}
+    } else {
+	## !-spg
+	if {$SCAN_TESTP} {
+	    ## -scan
+	    echo "RUN: compile_ultra -incremental -scan -no_autoungroup"
+	    compile_ultra -incremental -scan -no_autoungroup
+	} else {
+	    ## !-scan
+	    echo "RUN: compile_ultra -incremental -no_autoungroup"
+	    compile_ultra -incremental -no_autoungroup
+	}
+    }
+
+############ end k7
+
+
+    ################################################################################
+    # Remove the path groups generated by create_path_groups command. 
+    # This does not remove user created path groups
+    ################################################################################
+    if { $OPTIMIZATION_FLOW == "hplp" } {
+#  	if { [llength [all_scenarios]] > 0 } {
+#  	    set prd_save_curr_scen [current_scenario]
+#  	    foreach prd_scen [all_scenarios] { 
+#  		current_scenario $prd_scen   
+#  		remove_auto_path_groups
+#  	    }
+#  	    current_scenario $prd_save_curr_scen
+#  	} else {
+	    remove_auto_path_groups
+
+#  	}
+
+    }
+}
+INFO:    Saving user path groups to auto_path_groups.user_path_groups.tcl...
+INFO:    User path groups saved
+INFO:    Collecting hierarchies with timing violations...
+Information: Updating design information... (UID-85)
+INFO:    Collected 0 hierarchies with timing violations
+INFO:    Creating path groups for hierarchies with timing violations...
+INFO:    Number of reg path groups created: 0
+INFO:    Creating macro path groups...
+INFO:    No macro found, skipping...
+INFO:    Creating ICG path groups...
+INFO:    No ICG found, skipping...
+INFO:    Creating IO path groups...
+INFO:    group_path -name synopsys_pg_inputs -from [ remove_from_collection [all_inputs] [get_ports [get_attribute [get_clocks -filter defined(sources)] sources]] ]
+INFO:    group_path -name synopsys_pg_outputs -to [all_outputs]
+INFO:    group_path -name synopsys_pg_feedthrough -from [ remove_from_collection [all_inputs] [get_ports [get_attribute [get_clocks -filter defined(sources)] sources]] ] -to [all_outputs]
+INFO:    Number of IO path groups created: 3
+INFO:    Total number of path groups created: 3
+Calling compile_ultra with calculated arguments
+RUN: compile_ultra -incremental -no_autoungroup
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 4 cores. (OPT-1500)
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 1346           |
+| Number of User Hierarchies                              | 0              |
+| Sequential Cell Count                                   | 234            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping  (Incremental)
+  ------------------------
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+
+  Beginning Mapping Optimizations  (Ultra High effort)  (Incremental)
+  -------------------------------
+
+  Beginning Incremental Implementation Selection
+  ----------------------------------------------
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0280
+    0:00:02    6798.0      0.01       0.0       0.0                              0.0280
+    0:00:02    6798.0      0.01       0.0       0.0                              0.0280
+    0:00:02    6798.0      0.00       0.0       0.0                              0.0280
+    0:00:02    6798.0      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+
+
+  Beginning Critical Range Optimization
+  -------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:02    6799.2      0.00       0.0       0.0                              0.0280
+    0:00:03    6798.6      0.00       0.0       0.0                              0.0279
+    0:00:03    6798.6      0.00       0.0       0.0                              0.0279
+    0:00:03    6798.6      0.00       0.0       0.0                              0.0279
+    0:00:03    6798.6      0.00       0.0       0.0                              0.0279
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+INFO:    remove_path_group synopsys_pg_outputs
+INFO:    remove_path_group synopsys_pg_inputs
+INFO:    remove_path_group synopsys_pg_feedthrough
+INFO:    Number of path groups removed: 3
+INFO:    Restoring user path groups from auto_path_groups.user_path_groups.tcl...
+#################################################################################
+# High-effort area optimization
+#
+# optimize_netlist -area command, was introduced in I-2013.12 release to improve
+# area of gate-level netlists. The command performs monotonic gate-to-gate 
+# optimization on mapped designs, thus improving area without degrading timing or
+# leakage. 
+#################################################################################
+if {![shell_is_in_exploration_mode]} {
+  optimize_netlist -area
+}
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 4 cores. (OPT-1500)
+
+
+  Updating timing information
+
+
+  Beginning Area Optimization
+  -----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:01    6798.6      0.00       0.0       0.0                              0.0279
+    0:00:01    6721.8      0.00       0.0       0.0                              0.0277
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+1
+##########################################################
+# Perform final incremental compile to fix min_delay violations
+if {![shell_is_in_topographical_mode]} {
+    echo "Performing incremental compile fixing hold violations"
+    compile -incremental_mapping -only_hold_time
+}
+Performing incremental compile fixing hold violations
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 1305           |
+| Number of User Hierarchies                              | 0              |
+| Sequential Cell Count                                   | 234            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping  (Incremental)
+  ------------------------
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (Incremental)
+  -------------------------------
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:01    6721.8      0.00       0.0       0.0                              0.0277
+    0:00:01    6721.8      0.00       0.0       0.0                              0.0277
+    0:00:01    6721.8      0.00       0.0       0.0                              0.0277
+    0:00:01    6721.8      0.00       0.0       0.0                              0.0277
+    0:00:01    6722.4      0.00       0.0       0.0                              0.0277
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+    0:00:01    6722.4      0.00       0.0       0.0                              0.0274
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+1
+##########################################################
+#################################################################################
+# Write Out Final Design and Reports
+#
+#        .ddc:   Recommended binary format used for subsequent Design Compiler sessions
+#    Milkyway:   Recommended binary format for IC Compiler
+#        .v  :   Verilog netlist for ASCII flow (Formality, PrimeTime, VCS)
+#       .spef:   Topographical mode parasitics for PrimeTime
+#        .sdf:   SDF backannotated topographical mode timing for PrimeTime
+#        .sdc:   SDC constraints for ASCII flow
+#
+#################################################################################
+#  ### Change name to not use bogus backslash and array numbering:
+#  ## Identify 1st array index with underscore
+#  #define_name_rules -restricted "\[" -replacement_char "_" remove_left
+#  #change_names -rules remove_left
+#  define_name_rules -allowed "A-Za-z0-9_" -remove_chars restricted_charset
+#  change_names -rules restricted_charset
+## This works pretty well for now:
+change_names -rules verilog -hierarchy
+1
+write_icc2_files -force  -output ${RESULTS_DIR}/${DCRM_FINAL_DESIGN_ICC2}
+Information: During the execution of write_icc2_files error messages were issued, please check results/ICC2_files/write_icc2_files.log files. (DCT-228)
+1
+#################################################################################
+# Write out Design
+#################################################################################
+write -format verilog -hierarchy -output ${RESULTS_DIR}/${DCRM_FINAL_VERILOG_OUTPUT_FILE}
+Writing verilog file '/home/u1538580/Adv_VLSI/Lab_2/synthesis/results/mult.mapped.v'.
+1
+#write -format ddc     -hierarchy -output ${RESULTS_DIR}/${DCRM_FINAL_DDC_OUTPUT_FILE}
+# Write and close SVF file and make it available for immediate use
+set_svf -off
+1
+#################################################################################
+# Write out Design Data
+#################################################################################
+if {[shell_is_in_topographical_mode]} {
+
+    # Note: A secondary floorplan file ${DCRM_DCT_FINAL_FLOORPLAN_OUTPUT_FILE}.objects
+    #       might also be written to capture physical-only objects in the design.
+    #       This file should be read in before reading the main floorplan file.
+
+    write_floorplan -all ${RESULTS_DIR}/${DCRM_DCT_FINAL_FLOORPLAN_OUTPUT_FILE}
+
+    # If the DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE variable has been set in dc_setup_filenames.tcl
+    # file then the standard cell physical guidance is being created to support SPG ASCII hand-off
+    # to IC Compiler by the write_def command.
+    # Invoking write_def commands requires a Design Compiler Graphical license or an IC Compiler
+    # Design Planning license.
+
+    if {[info exists DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE]} {
+	write_def -components -output ${RESULTS_DIR}/${DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE}
+    }
+
+    # Do not write out net RC info into SDC
+    set_app_var write_sdc_output_lumped_net_capacitance false
+    set_app_var write_sdc_output_net_resistance false
+
+### Skip scenarios for now...  and ALWAYS do this even in not in topo mode:
+#      set all_active_scenario_saved [all_active_scenarios]
+#      set current_scenario_saved [current_scenario]
+#      set_active_scenarios -all
+#      foreach scenario [all_active_scenarios] {
+#  	current_scenario ${scenario}
+#  
+#  	# Write parasitics data from Design Compiler Topographical placement for static timing analysis
+#  	write_parasitics -output ${RESULTS_DIR}/[dcrm_mcmm_filename ${DCRM_DCT_FINAL_SPEF_OUTPUT_FILE} ${scenario}]
+#  
+#  	# Write SDF backannotation data from Design Compiler Topographical placement for static timing analysis
+#  	write_sdf ${RESULTS_DIR}/[dcrm_mcmm_filename ${DCRM_DCT_FINAL_SDF_OUTPUT_FILE} ${scenario}]
+#  
+#  	write_sdc -nosplit ${RESULTS_DIR}/[dcrm_mcmm_filename ${DCRM_FINAL_SDC_OUTPUT_FILE} ${scenario}]
+#      }
+#      current_scenario ${current_scenario_saved}
+#      set_active_scenarios ${all_active_scenario_saved}
+
+}
+write_sdc -nosplit ${RESULTS_DIR}/${DCRM_FINAL_SDC_OUTPUT_FILE}
+1
+write_sdf ${RESULTS_DIR}/${DCRM_DCT_FINAL_SDF_OUTPUT_FILE}
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/u1538580/Adv_VLSI/Lab_2/synthesis/results/mult.mapped.sdf'. (WT-3)
+Information: Updating design information... (UID-85)
+1
+write_parasitics -output ${RESULTS_DIR}/${DCRM_DCT_FINAL_SPEF_OUTPUT_FILE}
+Information: Writing parasitics to file '/home/u1538580/Adv_VLSI/Lab_2/synthesis/results/mult.mapped.spef'. (WP-3)
+1
+# If SAIF is used, write out SAIF name mapping file for PrimeTime-PX
+if {[file exists ${DESIGN_NAME}.saif]} {
+    saif_map -type ptpx -write_map ${RESULTS_DIR}/${DESIGN_NAME}.mapped.SAIF.namemap
+}
+#################################################################################
+# Generate Final Reports
+#################################################################################
+set_host_options -max_cores 8
+1
+update_timing
+Information: Updating design information... (UID-85)
+1
+parallel_execute [list \
+		      "report_qor > ${REPORTS_DIR}/${DCRM_FINAL_QOR_REPORT}" \
+		      "report_timing -transition_time -nets -attributes -nosplit > ${REPORTS_DIR}/${DCRM_FINAL_TIMING_REPORT}" \
+		      "report_area -nosplit > ${REPORTS_DIR}/${DCRM_FINAL_AREA_REPORT}" \
+		      "report_power -nosplit > ${REPORTS_DIR}/${DCRM_FINAL_POWER_REPORT}" \
+		      "report_saif -hierarchy -rtl_saif > ${REPORTS_DIR}/${DESIGN_NAME}.mapped.saif" \
+		      "report_clock_gating -nosplit > ${REPORTS_DIR}/${DCRM_FINAL_CLOCK_GATING_REPORT}" \
+		      "report_self_gating  -nosplit > ${REPORTS_DIR}/${DCRM_FINAL_SELF_GATING_REPORT}" \
+		      "report_area -designware  > ${REPORTS_DIR}/${DCRM_FINAL_DESIGNWARE_AREA_REPORT}" \
+		      "report_resources -hierarchy > ${REPORTS_DIR}/${DCRM_FINAL_RESOURCES_REPORT}" \
+		      "report_threshold_voltage_group -nosplit > ${REPORTS_DIR}/${DCRM_THRESHOLD_VOLTAGE_GROUP_REPORT}" \
+		      "report_constraint -all_violators -verbose -sig 3 > $DESIGN_NAME.dcopt.constraints" \
+		      "report_timing -path end  -delay max -max_paths 10 -nworst 10 -sig 3 > $DESIGN_NAME.dcopt.paths" \
+		      "report_timing -path end  -delay min -max_paths 10 -nworst 10 -sig 3 > $DESIGN_NAME.dcopt.paths.min" \
+		      "report_timing -path full -delay max -max_paths 10 -nworst 10 -sig 3 > $DESIGN_NAME.dcopt.fullpaths" \
+		      "report_timing -path full -delay min -max_paths 10 -nworst 10 -sig 3 > $DESIGN_NAME.dcopt.fullpaths.min" \
+		     ]
+Information: Running parallel report using a maximum of 8 cores. (RPT-100)
+
+
+1
+### k7: reports in log file to help Makefile scripting:
+report_timing -attributes
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue Mar 18 18:07:27 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                    Incr       Path      Attributes
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U640/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U631/Y (AOI21X0P5A12TR)                 0.025      0.211 r
+  clock_r_REG273_S1/D (DFFQX0P5A12TR)     0.000      0.211 r
+  data arrival time                                  0.211
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG273_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  --------------------------------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.211
+  --------------------------------------------------------------------------------
+  slack (MET)                                        0.506
+
+
+  Startpoint: clock_r_REG336_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[30] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                   Incr       Path      Attributes
+  -----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG336_S2/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG336_S2/Q (DFFQX0P5A12TR)                    0.175      0.175 r
+  U796/Y (INVX0P5A12TR)                                  0.052      0.228 f
+  U329/Y (NOR2X0P5A12TR)                                 0.087      0.314 r
+  U355/Y (AND2X0P5A12TR)                                 0.083      0.397 r
+  RESULT[30] (out)                                       0.000      0.397 r
+  data arrival time                                                 0.397
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  -----------------------------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.397
+  -----------------------------------------------------------------------------------------------
+  slack (MET)                                                       0.251
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                   Incr       Path      Attributes
+  -----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.553 f
+  U1225/S (ADDFX1A12TR)                                  0.083      0.636 r
+  U1223/S (ADDFX1A12TR)                                  0.075      0.711 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.711 f
+  data arrival time                                                 0.711
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  -----------------------------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.711
+  -----------------------------------------------------------------------------------------------
+  slack (MET)                                                       0.000
+
+
+1
+#report_dont_touch
+report_constraints
+ 
+****************************************
+Report : constraint
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue Mar 18 18:07:27 2025
+****************************************
+
+
+                                                   Weighted
+    Group (max_delay/setup)      Cost     Weight     Cost
+    -----------------------------------------------------
+    FEEDTHROUGH                 0.000     1.000     0.000
+    REGIN                       0.000     1.000     0.000
+    REGOUT                      0.000     1.000     0.000
+    clock                       0.000     1.000     0.000
+    default                     0.000     1.000     0.000
+    -----------------------------------------------------
+    max_delay/setup                                 0.000
+
+                              Total Neg  Critical
+    Group (critical_range)      Slack    Endpoints   Cost
+    -----------------------------------------------------
+    FEEDTHROUGH                 0.000         0     0.000
+    REGIN                       0.000         0     0.000
+    REGOUT                      0.000         0     0.000
+    clock                       0.000         0     0.000
+    default                     0.000         0     0.000
+    -----------------------------------------------------
+    critical_range                                  0.000
+
+                                                   Weighted
+    Group (min_delay/hold)       Cost     Weight     Cost
+    -----------------------------------------------------
+    FEEDTHROUGH                 0.000     1.000     0.000
+    REGIN (no fix_hold)         0.000     1.000     0.000
+    REGOUT (no fix_hold)        0.000     1.000     0.000
+    clock (no fix_hold)         0.000     1.000     0.000
+    default                     0.000     1.000     0.000
+    -----------------------------------------------------
+    min_delay/hold                                  0.000
+    Constraint                                     Slack
+    ----------------------------------------------------
+    max_leakage_power                             -0.033  (VIOLATED)
+
+
+    Constraint                                       Cost
+    -----------------------------------------------------
+    multiport_net                                   0.000 (MET)
+    max_transition                                  0.000 (MET)
+    max_fanout                                      0.000 (MET)
+    max_capacitance                                 0.000 (MET)
+    max_delay/setup                                 0.000 (MET)
+    sequential_clock_pulse_width                    0.000 (MET)
+    critical_range                                  0.000 (MET)
+    min_period                                      0.000 (MET)
+    max_leakage_power                               0.033 (VIOLATED)
+
+
+1
+# Create a QoR snapshot of timing, physical, constraints, clock, power data, and routing on 
+# active scenarios and stores it in the location  specified  by  the icc_snapshot_storage_location 
+# variable. 
+if {[shell_is_in_topographical_mode]} {
+    set icc_snapshot_storage_location ${REPORTS_DIR}/${DCRM_DCT_FINAL_QOR_SNAPSHOT_FOLDER}
+    create_qor_snapshot -name ${DCRM_DCT_FINAL_QOR_SNAPSHOT_REPORT} > ${REPORTS_DIR}/${DCRM_DCT_FINAL_QOR_SNAPSHOT_REPORT}
+
+}
+# Uncomment the next line to report all the multibit registers and the banking ratio in the design
+# redirect ${REPORTS_DIR}/${DCRM_MULTIBIT_BANKING_REPORT} {report_multibit_banking -nosplit }
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    redirect ${REPORTS_DIR}/${DCRM_MULTIBIT_BANKING_REPORT} {report_multibit_banking -nosplit }
+}
+# Use SAIF file for power analysis
+# set current_scenario_saved [current_scenario]
+# foreach scenario [all_active_scenarios] {
+#   current_scenario ${scenario}
+#   read_saif -auto_map_names -input ${DESIGN_NAME}.${scenario}.saif -instance < DESIGN_INSTANCE > -verbose
+# }
+# current_scenario ${current_scenario_saved}
+# report_power -scenarios [all_active_scenarios] -nosplit > ${REPORTS_DIR}/${DCRM_FINAL_POWER_REPORT}
+# Uncomment the next line to reports the number, area, and  percentage  of cells 
+# for each threshold voltage group in the design.
+# report_threshold_voltage_group -nosplit > ${REPORTS_DIR}/${DCRM_THRESHOLD_VOLTAGE_GROUP_REPORT}
+if { (![shell_is_in_exploration_mode] && [shell_is_in_topographical_mode]) || ([shell_is_in_exploration_mode] && $de_enable_physical_flow) } {
+    # report_congestion (topographical mode only) uses zroute for estimating and reporting 
+    # routing related congestion which improves the congestion correlation with IC Compiler.
+    # Design Compiler Topographical supports create_route_guide command to be consistent with IC
+    # Compiler after topographical mode synthesis.
+    # Those commands require a license for Design Compiler Graphical.
+
+    report_congestion > ${REPORTS_DIR}/${DCRM_DCT_FINAL_CONGESTION_REPORT}
+
+    # Use the following to generate and write out a congestion map from batch mode
+    # This requires a GUI session to be temporarily opened and closed so a valid DISPLAY
+    # must be set in your UNIX environment.
+
+######### don't pop up gui!
+#      if {[info exists env(DISPLAY)]} {
+#  	gui_start
+#  
+#  	# Create a layout window
+#  	set MyLayout [gui_create_window -type LayoutWindow]
+#  
+#  	# Build congestion map in case report_congestion was not previously run
+#  	report_congestion -build_map
+#  
+#  	# Display congestion map in layout window
+#  	gui_show_map -map "Global Route Congestion" -show true
+#  
+#  	# Zoom full to display complete floorplan
+#  	gui_zoom -window [gui_get_current_window -view] -full
+#  
+#  	# Write the congestion map out to an image file
+#  	# You can specify the output image type with -format png | xpm | jpg | bmp
+#  
+#  	# The following saves only the congestion map without the legends
+#  	gui_write_window_image -format png -file ${REPORTS_DIR}/${DCRM_DCT_FINAL_CONGESTION_MAP_OUTPUT_FILE}
+#  
+#  	# The following saves the entire congestion map layout window with the legends
+#  	gui_write_window_image -window ${MyLayout} -format png -file ${REPORTS_DIR}/${DCRM_DCT_FINAL_CONGESTION_MAP_WINDOW_OUTPUT_FILE}
+#  
+#  	gui_stop
+#      } else {
+#  	puts "Information: The DISPLAY environment variable is not set. Congestion map generation has been skipped."
+#      }
+}
+#################################################################################
+# Write out Milkyway Design for Top-Down Flow
+#
+# This should be the last step in the script
+#################################################################################
+if {[shell_is_in_topographical_mode]} {
+    # write_milkyway uses mw_design_library variable from dc_setup.tcl
+    write_milkyway -overwrite -output ${DCRM_FINAL_MW_CEL_NAME}
+}
+### Report data (From Merwin):
+#set power_cg_flatten true;
+#ungroup -all -flatten
+#report_reference -nosplit -hier > ${DESIGN_NAME}.dcopt.cell_profile.rpt
+#report_timing -nosplit -max_paths 100 -nets -input_pins -transition_time -capacitance -significant_digits 4 -attributes -delay_type max > ${DESIGN_NAME}.dcopt.100_timing_paths.rpt
+exit
+
+Memory usage for this session 496 Mbytes.
+Memory usage for this session including child processes 762 Mbytes.
+CPU usage for this session 53 seconds ( 0.01 hours ).
+Elapsed time for this session 53 seconds ( 0.01 hours ).
+
+Thank you...

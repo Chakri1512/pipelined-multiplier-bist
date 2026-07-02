@@ -1,0 +1,1531 @@
+*SPEF "IEEE 1481-1999"
+*DESIGN "validate"
+*DATE "Sat May 10 16:51:46 2025"
+*VENDOR "SYNOPSYS INC"
+*PROGRAM "Synopsys Design Compiler cmos"
+*VERSION "S-2021.06-SP5"
+*DESIGN_FLOW "SYNTHESIS"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER []
+*T_UNIT 1.0 NS
+*C_UNIT 1.0 PF
+*R_UNIT 1.0 KOHM
+*L_UNIT 1.0 HENRY
+
+*PORTS
+
+clk I *L 0.000e+00 *S 5.466e-02 4.065e-02 *D INVX1A12TR 
+reset I *L 0.000e+00 *S 3.498e-02 2.586e-02 *D INVX1A12TR 
+result\[31\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[30\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[29\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[28\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[27\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[26\] I *L 0.000e+00 *S 2.888e-03 1.496e-03 *D INVX1A12TR 
+result\[25\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[24\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[23\] I *L 0.000e+00 *S 2.300e-03 1.192e-03 *D INVX1A12TR 
+result\[22\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[21\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[20\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[19\] I *L 0.000e+00 *S 2.300e-03 1.192e-03 *D INVX1A12TR 
+result\[18\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[17\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[16\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[15\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[14\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[13\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[12\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[11\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[10\] I *L 0.000e+00 *S 2.888e-03 1.496e-03 *D INVX1A12TR 
+result\[9\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[8\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[7\] I *L 0.000e+00 *S 2.300e-03 1.192e-03 *D INVX1A12TR 
+result\[6\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[5\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[4\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[3\] I *L 0.000e+00 *S 2.300e-03 1.192e-03 *D INVX1A12TR 
+result\[2\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[1\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+result\[0\] I *L 0.000e+00 *S 2.700e-03 1.399e-03 *D INVX1A12TR 
+fail O *L 9.269e-03 *S 3.423e-02 3.091e-02 
+signature\[31\] O *L 9.269e-03 *S 6.090e-02 4.655e-02 
+signature\[30\] O *L 9.269e-03 *S 4.247e-02 3.285e-02 
+signature\[29\] O *L 9.269e-03 *S 4.183e-02 3.237e-02 
+signature\[28\] O *L 9.269e-03 *S 4.238e-02 3.278e-02 
+signature\[27\] O *L 9.269e-03 *S 4.183e-02 3.237e-02 
+signature\[26\] O *L 9.269e-03 *S 4.234e-02 3.275e-02 
+signature\[25\] O *L 9.269e-03 *S 3.893e-02 3.022e-02 
+signature\[24\] O *L 9.269e-03 *S 4.216e-02 3.262e-02 
+signature\[23\] O *L 9.269e-03 *S 4.180e-02 3.235e-02 
+signature\[22\] O *L 9.269e-03 *S 3.970e-02 3.079e-02 
+signature\[21\] O *L 9.269e-03 *S 4.180e-02 3.235e-02 
+signature\[20\] O *L 9.269e-03 *S 4.247e-02 3.285e-02 
+signature\[19\] O *L 9.269e-03 *S 4.180e-02 3.235e-02 
+signature\[18\] O *L 9.269e-03 *S 3.937e-02 3.055e-02 
+signature\[17\] O *L 9.269e-03 *S 4.247e-02 3.285e-02 
+signature\[16\] O *L 9.269e-03 *S 4.234e-02 3.275e-02 
+signature\[15\] O *L 9.269e-03 *S 6.170e-02 4.714e-02 
+signature\[14\] O *L 9.269e-03 *S 4.216e-02 3.262e-02 
+signature\[13\] O *L 9.269e-03 *S 4.258e-02 3.292e-02 
+signature\[12\] O *L 9.269e-03 *S 4.215e-02 3.261e-02 
+signature\[11\] O *L 9.269e-03 *S 4.183e-02 3.237e-02 
+signature\[10\] O *L 9.269e-03 *S 4.247e-02 3.285e-02 
+signature\[9\] O *L 9.269e-03 *S 3.869e-02 3.004e-02 
+signature\[8\] O *L 9.269e-03 *S 4.180e-02 3.235e-02 
+signature\[7\] O *L 9.269e-03 *S 4.238e-02 3.278e-02 
+signature\[6\] O *L 9.269e-03 *S 3.955e-02 3.068e-02 
+signature\[5\] O *L 9.269e-03 *S 4.215e-02 3.260e-02 
+signature\[4\] O *L 9.269e-03 *S 4.238e-02 3.278e-02 
+signature\[3\] O *L 9.269e-03 *S 4.215e-02 3.260e-02 
+signature\[2\] O *L 9.269e-03 *S 3.955e-02 3.068e-02 
+signature\[1\] O *L 9.269e-03 *S 4.258e-02 3.292e-02 
+signature\[0\] O *L 9.269e-03 *S 4.215e-02 3.261e-02 
+
+*R_NET clk 3.697e-02
+*DRIVER clk
+*CELL INVX1A12TR
+*C2_R1_C1 1.848e-02 0.000e+00 1.848e-02 
+*LOADS
+*RC sa_lower/lfsr_reg_9_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_15_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_11_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_12_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_4_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_7_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_2_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_13_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_14_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_0_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_6_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_1_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_10_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_8_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_5_:CK 0.000e+00
+*RC sa_lower/lfsr_reg_3_:CK 0.000e+00
+*RC bist_done_reg:CK 0.000e+00
+*RC bist_counter_reg_2_:CK 0.000e+00
+*RC bist_counter_reg_0_:CK 0.000e+00
+*RC bist_counter_reg_1_:CK 0.000e+00
+*RC bist_counter_reg_7_:CK 0.000e+00
+*RC fail_reg:CK 0.000e+00
+*RC bist_counter_reg_3_:CK 0.000e+00
+*RC bist_counter_reg_4_:CK 0.000e+00
+*RC bist_counter_reg_5_:CK 0.000e+00
+*RC bist_counter_reg_6_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_8_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_15_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_0_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_9_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_12_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_14_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_4_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_1_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_7_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_10_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_5_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_13_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_3_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_11_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_6_:CK 0.000e+00
+*RC sa_upper/lfsr_reg_2_:CK 0.000e+00
+*END
+
+*R_NET reset 2.342e-02
+*DRIVER reset
+*CELL INVX1A12TR
+*C2_R1_C1 1.171e-02 0.000e+00 1.171e-02 
+*LOADS
+*RC sa_lower/U19:A 0.000e+00
+*RC bist_done_reg:R 0.000e+00
+*RC bist_counter_reg_2_:R 0.000e+00
+*RC bist_counter_reg_0_:R 0.000e+00
+*RC bist_counter_reg_1_:R 0.000e+00
+*RC bist_counter_reg_7_:R 0.000e+00
+*RC fail_reg:R 0.000e+00
+*RC bist_counter_reg_3_:R 0.000e+00
+*RC bist_counter_reg_4_:R 0.000e+00
+*RC bist_counter_reg_5_:R 0.000e+00
+*RC bist_counter_reg_6_:R 0.000e+00
+*RC sa_upper/U19:A 0.000e+00
+*END
+
+*R_NET result\[31\] 1.412e-03
+*DRIVER result\[31\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U8:B 0.000e+00
+*END
+
+*R_NET result\[30\] 1.412e-03
+*DRIVER result\[30\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U9:B 0.000e+00
+*END
+
+*R_NET result\[29\] 1.412e-03
+*DRIVER result\[29\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U15:B 0.000e+00
+*END
+
+*R_NET result\[28\] 1.412e-03
+*DRIVER result\[28\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U7:B 0.000e+00
+*END
+
+*R_NET result\[27\] 1.412e-03
+*DRIVER result\[27\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U16:B 0.000e+00
+*END
+
+*R_NET result\[26\] 1.510e-03
+*DRIVER result\[26\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.550e-04 0.000e+00 7.550e-04 
+*LOADS
+*RC sa_upper/U3:B 0.000e+00
+*END
+
+*R_NET result\[25\] 1.412e-03
+*DRIVER result\[25\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U6:B 0.000e+00
+*END
+
+*R_NET result\[24\] 1.412e-03
+*DRIVER result\[24\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U4:B 0.000e+00
+*END
+
+*R_NET result\[23\] 1.203e-03
+*DRIVER result\[23\]
+*CELL INVX1A12TR
+*C2_R1_C1 6.015e-04 0.000e+00 6.015e-04 
+*LOADS
+*RC sa_upper/U12:C 0.000e+00
+*END
+
+*R_NET result\[22\] 1.412e-03
+*DRIVER result\[22\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U17:B 0.000e+00
+*END
+
+*R_NET result\[21\] 1.412e-03
+*DRIVER result\[21\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U13:B 0.000e+00
+*END
+
+*R_NET result\[20\] 1.412e-03
+*DRIVER result\[20\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U10:B 0.000e+00
+*END
+
+*R_NET result\[19\] 1.203e-03
+*DRIVER result\[19\]
+*CELL INVX1A12TR
+*C2_R1_C1 6.015e-04 0.000e+00 6.015e-04 
+*LOADS
+*RC sa_upper/U14:C 0.000e+00
+*END
+
+*R_NET result\[18\] 1.412e-03
+*DRIVER result\[18\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U18:B 0.000e+00
+*END
+
+*R_NET result\[17\] 1.412e-03
+*DRIVER result\[17\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U11:B 0.000e+00
+*END
+
+*R_NET result\[16\] 1.412e-03
+*DRIVER result\[16\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_upper/U5:B 0.000e+00
+*END
+
+*R_NET result\[15\] 1.412e-03
+*DRIVER result\[15\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U7:B 0.000e+00
+*END
+
+*R_NET result\[14\] 1.412e-03
+*DRIVER result\[14\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U10:B 0.000e+00
+*END
+
+*R_NET result\[13\] 1.412e-03
+*DRIVER result\[13\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U9:B 0.000e+00
+*END
+
+*R_NET result\[12\] 1.412e-03
+*DRIVER result\[12\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U4:B 0.000e+00
+*END
+
+*R_NET result\[11\] 1.412e-03
+*DRIVER result\[11\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U18:B 0.000e+00
+*END
+
+*R_NET result\[10\] 1.510e-03
+*DRIVER result\[10\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.550e-04 0.000e+00 7.550e-04 
+*LOADS
+*RC sa_lower/U14:B 0.000e+00
+*END
+
+*R_NET result\[9\] 1.412e-03
+*DRIVER result\[9\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U12:B 0.000e+00
+*END
+
+*R_NET result\[8\] 1.412e-03
+*DRIVER result\[8\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U15:B 0.000e+00
+*END
+
+*R_NET result\[7\] 1.203e-03
+*DRIVER result\[7\]
+*CELL INVX1A12TR
+*C2_R1_C1 6.015e-04 0.000e+00 6.015e-04 
+*LOADS
+*RC sa_lower/U6:C 0.000e+00
+*END
+
+*R_NET result\[6\] 1.412e-03
+*DRIVER result\[6\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U3:B 0.000e+00
+*END
+
+*R_NET result\[5\] 1.412e-03
+*DRIVER result\[5\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U16:B 0.000e+00
+*END
+
+*R_NET result\[4\] 1.412e-03
+*DRIVER result\[4\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U5:B 0.000e+00
+*END
+
+*R_NET result\[3\] 1.203e-03
+*DRIVER result\[3\]
+*CELL INVX1A12TR
+*C2_R1_C1 6.015e-04 0.000e+00 6.015e-04 
+*LOADS
+*RC sa_lower/U17:C 0.000e+00
+*END
+
+*R_NET result\[2\] 1.412e-03
+*DRIVER result\[2\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U8:B 0.000e+00
+*END
+
+*R_NET result\[1\] 1.412e-03
+*DRIVER result\[1\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U13:B 0.000e+00
+*END
+
+*R_NET result\[0\] 1.412e-03
+*DRIVER result\[0\]
+*CELL INVX1A12TR
+*C2_R1_C1 7.060e-04 0.000e+00 7.060e-04 
+*LOADS
+*RC sa_lower/U11:B 0.000e+00
+*END
+
+*R_NET fail 1.029e-02
+*DRIVER fail_reg:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 5.145e-03 0.000e+00 5.145e-03 
+*LOADS
+*RC fail 0.000e+00
+*RC U33:B0N 0.000e+00
+*END
+
+*R_NET signature\[31\] 1.929e-02
+*DRIVER sa_upper/lfsr_reg_15_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 9.643e-03 0.000e+00 9.643e-03 
+*LOADS
+*RC sa_upper/U3:A 0.000e+00
+*RC sa_upper/U5:A 0.000e+00
+*RC sa_upper/U12:A 0.000e+00
+*RC sa_upper/U14:A 0.000e+00
+*RC signature\[31\] 0.000e+00
+*RC U67:B 0.000e+00
+*END
+
+*R_NET signature\[30\] 1.306e-02
+*DRIVER sa_upper/lfsr_reg_14_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.529e-03 0.000e+00 6.529e-03 
+*LOADS
+*RC sa_upper/U8:A 0.000e+00
+*RC signature\[30\] 0.000e+00
+*RC U67:A 0.000e+00
+*END
+
+*R_NET signature\[29\] 1.284e-02
+*DRIVER sa_upper/lfsr_reg_13_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.421e-03 0.000e+00 6.421e-03 
+*LOADS
+*RC sa_upper/U9:A 0.000e+00
+*RC signature\[29\] 0.000e+00
+*RC U73:B 0.000e+00
+*END
+
+*R_NET signature\[28\] 1.303e-02
+*DRIVER sa_upper/lfsr_reg_12_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.514e-03 0.000e+00 6.514e-03 
+*LOADS
+*RC sa_upper/U15:A 0.000e+00
+*RC signature\[28\] 0.000e+00
+*RC U44:D 0.000e+00
+*END
+
+*R_NET signature\[27\] 1.284e-02
+*DRIVER sa_upper/lfsr_reg_11_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.421e-03 0.000e+00 6.421e-03 
+*LOADS
+*RC sa_upper/U7:A 0.000e+00
+*RC signature\[27\] 0.000e+00
+*RC U71:B 0.000e+00
+*END
+
+*R_NET signature\[26\] 1.302e-02
+*DRIVER sa_upper/lfsr_reg_10_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.508e-03 0.000e+00 6.508e-03 
+*LOADS
+*RC sa_upper/U16:A 0.000e+00
+*RC signature\[26\] 0.000e+00
+*RC U35:C 0.000e+00
+*END
+
+*R_NET signature\[25\] 1.187e-02
+*DRIVER sa_upper/lfsr_reg_9_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 5.936e-03 0.000e+00 5.936e-03 
+*LOADS
+*RC sa_upper/U3:C 0.000e+00
+*RC signature\[25\] 0.000e+00
+*RC U35:B 0.000e+00
+*END
+
+*R_NET signature\[24\] 1.295e-02
+*DRIVER sa_upper/lfsr_reg_8_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.477e-03 0.000e+00 6.477e-03 
+*LOADS
+*RC sa_upper/U6:A 0.000e+00
+*RC signature\[24\] 0.000e+00
+*RC U35:A 0.000e+00
+*END
+
+*R_NET signature\[23\] 1.283e-02
+*DRIVER sa_upper/lfsr_reg_7_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.416e-03 0.000e+00 6.416e-03 
+*LOADS
+*RC sa_upper/U4:A 0.000e+00
+*RC signature\[23\] 0.000e+00
+*RC U74:B 0.000e+00
+*END
+
+*R_NET signature\[22\] 1.213e-02
+*DRIVER sa_upper/lfsr_reg_6_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.065e-03 0.000e+00 6.065e-03 
+*LOADS
+*RC sa_upper/U12:B 0.000e+00
+*RC signature\[22\] 0.000e+00
+*RC U74:A 0.000e+00
+*END
+
+*R_NET signature\[21\] 1.283e-02
+*DRIVER sa_upper/lfsr_reg_5_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.416e-03 0.000e+00 6.416e-03 
+*LOADS
+*RC sa_upper/U17:A 0.000e+00
+*RC signature\[21\] 0.000e+00
+*RC U72:B 0.000e+00
+*END
+
+*R_NET signature\[20\] 1.306e-02
+*DRIVER sa_upper/lfsr_reg_4_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.529e-03 0.000e+00 6.529e-03 
+*LOADS
+*RC sa_upper/U13:A 0.000e+00
+*RC signature\[20\] 0.000e+00
+*RC U72:A 0.000e+00
+*END
+
+*R_NET signature\[19\] 1.283e-02
+*DRIVER sa_upper/lfsr_reg_3_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.416e-03 0.000e+00 6.416e-03 
+*LOADS
+*RC sa_upper/U10:A 0.000e+00
+*RC signature\[19\] 0.000e+00
+*RC U69:B 0.000e+00
+*END
+
+*R_NET signature\[18\] 1.202e-02
+*DRIVER sa_upper/lfsr_reg_2_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.010e-03 0.000e+00 6.010e-03 
+*LOADS
+*RC sa_upper/U14:B 0.000e+00
+*RC signature\[18\] 0.000e+00
+*RC U71:A 0.000e+00
+*END
+
+*R_NET signature\[17\] 1.306e-02
+*DRIVER sa_upper/lfsr_reg_1_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.529e-03 0.000e+00 6.529e-03 
+*LOADS
+*RC sa_upper/U18:A 0.000e+00
+*RC signature\[17\] 0.000e+00
+*RC U68:A 0.000e+00
+*END
+
+*R_NET signature\[16\] 1.302e-02
+*DRIVER sa_upper/lfsr_reg_0_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.508e-03 0.000e+00 6.508e-03 
+*LOADS
+*RC sa_upper/U11:A 0.000e+00
+*RC signature\[16\] 0.000e+00
+*RC U44:C 0.000e+00
+*END
+
+*R_NET signature\[15\] 1.956e-02
+*DRIVER sa_lower/lfsr_reg_15_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 9.781e-03 0.000e+00 9.781e-03 
+*LOADS
+*RC sa_lower/U6:A 0.000e+00
+*RC sa_lower/U11:A 0.000e+00
+*RC sa_lower/U14:A 0.000e+00
+*RC sa_lower/U17:A 0.000e+00
+*RC signature\[15\] 0.000e+00
+*RC U44:B 0.000e+00
+*END
+
+*R_NET signature\[14\] 1.295e-02
+*DRIVER sa_lower/lfsr_reg_14_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.477e-03 0.000e+00 6.477e-03 
+*LOADS
+*RC sa_lower/U7:A 0.000e+00
+*RC signature\[14\] 0.000e+00
+*RC U44:A 0.000e+00
+*END
+
+*R_NET signature\[13\] 1.309e-02
+*DRIVER sa_lower/lfsr_reg_13_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.546e-03 0.000e+00 6.546e-03 
+*LOADS
+*RC sa_lower/U10:A 0.000e+00
+*RC signature\[13\] 0.000e+00
+*RC U37:B 0.000e+00
+*END
+
+*R_NET signature\[12\] 1.295e-02
+*DRIVER sa_lower/lfsr_reg_12_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.475e-03 0.000e+00 6.475e-03 
+*LOADS
+*RC sa_lower/U9:A 0.000e+00
+*RC signature\[12\] 0.000e+00
+*RC U37:A 0.000e+00
+*END
+
+*R_NET signature\[11\] 1.284e-02
+*DRIVER sa_lower/lfsr_reg_11_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.421e-03 0.000e+00 6.421e-03 
+*LOADS
+*RC sa_lower/U4:A 0.000e+00
+*RC signature\[11\] 0.000e+00
+*RC U66:B 0.000e+00
+*END
+
+*R_NET signature\[10\] 1.306e-02
+*DRIVER sa_lower/lfsr_reg_10_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.529e-03 0.000e+00 6.529e-03 
+*LOADS
+*RC sa_lower/U18:A 0.000e+00
+*RC signature\[10\] 0.000e+00
+*RC U69:A 0.000e+00
+*END
+
+*R_NET signature\[9\] 1.179e-02
+*DRIVER sa_lower/lfsr_reg_9_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 5.896e-03 0.000e+00 5.896e-03 
+*LOADS
+*RC sa_lower/U14:C 0.000e+00
+*RC signature\[9\] 0.000e+00
+*RC U36:D 0.000e+00
+*END
+
+*R_NET signature\[8\] 1.283e-02
+*DRIVER sa_lower/lfsr_reg_8_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.416e-03 0.000e+00 6.416e-03 
+*LOADS
+*RC sa_lower/U12:A 0.000e+00
+*RC signature\[8\] 0.000e+00
+*RC U68:B 0.000e+00
+*END
+
+*R_NET signature\[7\] 1.303e-02
+*DRIVER sa_lower/lfsr_reg_7_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.513e-03 0.000e+00 6.513e-03 
+*LOADS
+*RC sa_lower/U15:A 0.000e+00
+*RC signature\[7\] 0.000e+00
+*RC U37:D 0.000e+00
+*END
+
+*R_NET signature\[6\] 1.208e-02
+*DRIVER sa_lower/lfsr_reg_6_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.039e-03 0.000e+00 6.039e-03 
+*LOADS
+*RC sa_lower/U6:B 0.000e+00
+*RC signature\[6\] 0.000e+00
+*RC U37:C 0.000e+00
+*END
+
+*R_NET signature\[5\] 1.295e-02
+*DRIVER sa_lower/lfsr_reg_5_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.475e-03 0.000e+00 6.475e-03 
+*LOADS
+*RC sa_lower/U3:A 0.000e+00
+*RC signature\[5\] 0.000e+00
+*RC U66:A 0.000e+00
+*END
+
+*R_NET signature\[4\] 1.303e-02
+*DRIVER sa_lower/lfsr_reg_4_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.514e-03 0.000e+00 6.514e-03 
+*LOADS
+*RC sa_lower/U16:A 0.000e+00
+*RC signature\[4\] 0.000e+00
+*RC U35:D 0.000e+00
+*END
+
+*R_NET signature\[3\] 1.295e-02
+*DRIVER sa_lower/lfsr_reg_3_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.475e-03 0.000e+00 6.475e-03 
+*LOADS
+*RC sa_lower/U5:A 0.000e+00
+*RC signature\[3\] 0.000e+00
+*RC U73:A 0.000e+00
+*END
+
+*R_NET signature\[2\] 1.208e-02
+*DRIVER sa_lower/lfsr_reg_2_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.039e-03 0.000e+00 6.039e-03 
+*LOADS
+*RC sa_lower/U17:B 0.000e+00
+*RC signature\[2\] 0.000e+00
+*RC U36:C 0.000e+00
+*END
+
+*R_NET signature\[1\] 1.309e-02
+*DRIVER sa_lower/lfsr_reg_1_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.546e-03 0.000e+00 6.546e-03 
+*LOADS
+*RC sa_lower/U8:A 0.000e+00
+*RC signature\[1\] 0.000e+00
+*RC U36:B 0.000e+00
+*END
+
+*R_NET signature\[0\] 1.295e-02
+*DRIVER sa_lower/lfsr_reg_0_:Q
+*CELL DFFSQX0P5A12TR
+*C2_R1_C1 6.475e-03 0.000e+00 6.475e-03 
+*LOADS
+*RC sa_lower/U13:A 0.000e+00
+*RC signature\[0\] 0.000e+00
+*RC U36:A 0.000e+00
+*END
+
+*R_NET bist_counter\[7\] 4.309e-03
+*DRIVER bist_counter_reg_7_:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 2.154e-03 0.000e+00 2.154e-03 
+*LOADS
+*RC U77:A 0.000e+00
+*RC U39:B 0.000e+00
+*RC U60:B 0.000e+00
+*END
+
+*R_NET bist_counter\[6\] 5.542e-03
+*DRIVER bist_counter_reg_6_:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 2.771e-03 0.000e+00 2.771e-03 
+*LOADS
+*RC U54:A 0.000e+00
+*RC U60:C 0.000e+00
+*RC U76:B 0.000e+00
+*END
+
+*R_NET bist_counter\[5\] 5.282e-03
+*DRIVER bist_counter_reg_5_:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 2.641e-03 0.000e+00 2.641e-03 
+*LOADS
+*RC U48:B 0.000e+00
+*RC U42:B 0.000e+00
+*RC U52:A 0.000e+00
+*RC U60:D 0.000e+00
+*END
+
+*R_NET bist_counter\[4\] 5.512e-03
+*DRIVER bist_counter_reg_4_:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 2.756e-03 0.000e+00 2.756e-03 
+*LOADS
+*RC U32:B 0.000e+00
+*RC U59:A 0.000e+00
+*RC U65:B 0.000e+00
+*END
+
+*R_NET bist_counter\[3\] 5.193e-03
+*DRIVER bist_counter_reg_3_:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 2.597e-03 0.000e+00 2.597e-03 
+*LOADS
+*RC U50:B 0.000e+00
+*RC U59:B 0.000e+00
+*RC U61:A 0.000e+00
+*RC U62:B 0.000e+00
+*END
+
+*R_NET bist_counter\[2\] 3.742e-03
+*DRIVER bist_counter_reg_2_:Q
+*CELL DFFRPQX1A12TR
+*C2_R1_C1 1.871e-03 0.000e+00 1.871e-03 
+*LOADS
+*RC U49:A 0.000e+00
+*RC U58:B 0.000e+00
+*RC U59:C 0.000e+00
+*END
+
+*R_NET bist_counter\[1\] 5.053e-03
+*DRIVER bist_counter_reg_1_:Q
+*CELL DFFRPQX1A12TR
+*C2_R1_C1 2.527e-03 0.000e+00 2.527e-03 
+*LOADS
+*RC U56:A 0.000e+00
+*RC U40:A 0.000e+00
+*RC U59:D 0.000e+00
+*RC U64:A 0.000e+00
+*END
+
+*R_NET bist_counter\[0\] 6.539e-03
+*DRIVER bist_counter_reg_0_:Q
+*CELL DFFRPQX1A12TR
+*C2_R1_C1 3.270e-03 0.000e+00 3.270e-03 
+*LOADS
+*RC U63:A 0.000e+00
+*RC U40:B 0.000e+00
+*RC U45:B 0.000e+00
+*RC U57:B0 0.000e+00
+*RC U60:A 0.000e+00
+*END
+
+*R_NET bist_done 1.344e-02
+*DRIVER bist_done_reg:Q
+*CELL DFFRPQX0P5A12TR
+*C2_R1_C1 6.721e-03 0.000e+00 6.721e-03 
+*LOADS
+*RC U77:B 0.000e+00
+*RC U43:A 0.000e+00
+*RC U52:B 0.000e+00
+*RC U54:B 0.000e+00
+*RC U57:A0 0.000e+00
+*RC U58:S0 0.000e+00
+*RC U62:S0 0.000e+00
+*RC U65:S0 0.000e+00
+*END
+
+*R_NET n3 1.499e-03
+*DRIVER U64:Y
+*CELL MXT2X0P5A12TR
+*C2_R1_C1 7.495e-04 0.000e+00 7.495e-04 
+*LOADS
+*RC bist_counter_reg_1_:D 0.000e+00
+*END
+
+*R_NET n4 1.499e-03
+*DRIVER U58:Y
+*CELL MXT2X0P5A12TR
+*C2_R1_C1 7.495e-04 0.000e+00 7.495e-04 
+*LOADS
+*RC bist_counter_reg_2_:D 0.000e+00
+*END
+
+*R_NET n5 1.061e-03
+*DRIVER U62:Y
+*CELL MXT2X0P5A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC bist_counter_reg_3_:D 0.000e+00
+*END
+
+*R_NET n6 1.061e-03
+*DRIVER U65:Y
+*CELL MXT2X0P5A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC bist_counter_reg_4_:D 0.000e+00
+*END
+
+*R_NET n7 1.061e-03
+*DRIVER U53:Y
+*CELL AO21BX0P5A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC bist_counter_reg_5_:D 0.000e+00
+*END
+
+*R_NET n8 1.061e-03
+*DRIVER U55:Y
+*CELL AO21BX0P5A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC bist_counter_reg_6_:D 0.000e+00
+*END
+
+*R_NET n9 1.061e-03
+*DRIVER U38:Y
+*CELL AO1B2X1A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC bist_counter_reg_7_:D 0.000e+00
+*END
+
+*R_NET n10 1.499e-03
+*DRIVER U57:Y
+*CELL AOI22X0P5A12TR
+*C2_R1_C1 7.495e-04 0.000e+00 7.495e-04 
+*LOADS
+*RC bist_counter_reg_0_:D 0.000e+00
+*END
+
+*R_NET n27 1.061e-03
+*DRIVER U33:Y
+*CELL OAI21BX0P7A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC fail_reg:D 0.000e+00
+*END
+
+*R_NET n28 1.061e-03
+*DRIVER U34:Y
+*CELL OAI21X0P7A12TR
+*C2_R1_C1 5.305e-04 0.000e+00 5.305e-04 
+*LOADS
+*RC bist_done_reg:D 0.000e+00
+*END
+
+*R_NET n31 1.483e-03
+*DRIVER U52:Y
+*CELL NAND2X0P5BA12TR
+*C2_R1_C1 7.415e-04 0.000e+00 7.415e-04 
+*LOADS
+*RC U53:B0N 0.000e+00
+*END
+
+*R_NET n32 9.960e-04
+*DRIVER U48:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 4.980e-04 0.000e+00 4.980e-04 
+*LOADS
+*RC U53:A0 0.000e+00
+*END
+
+*R_NET n33 3.798e-03
+*DRIVER U32:CO
+*CELL ADDHX1A12TR
+*C2_R1_C1 1.899e-03 0.000e+00 1.899e-03 
+*LOADS
+*RC U48:A 0.000e+00
+*RC U42:A 0.000e+00
+*END
+
+*R_NET n34 1.483e-03
+*DRIVER U54:Y
+*CELL NAND2X0P5BA12TR
+*C2_R1_C1 7.415e-04 0.000e+00 7.415e-04 
+*LOADS
+*RC U55:B0N 0.000e+00
+*END
+
+*R_NET n35 9.960e-04
+*DRIVER U76:S
+*CELL ADDHX1A12TR
+*C2_R1_C1 4.980e-04 0.000e+00 4.980e-04 
+*LOADS
+*RC U55:A0 0.000e+00
+*END
+
+*R_NET n36 1.438e-03
+*DRIVER U63:Y
+*CELL INVX0P5BA12TR
+*C2_R1_C1 7.190e-04 0.000e+00 7.190e-04 
+*LOADS
+*RC U57:A1 0.000e+00
+*END
+
+*R_NET n37 3.671e-03
+*DRIVER U49:Y
+*CELL INVX0P6BA12TR
+*C2_R1_C1 1.836e-03 0.000e+00 1.836e-03 
+*LOADS
+*RC U41:B 0.000e+00
+*RC U46:B 0.000e+00
+*END
+
+*R_NET n38 4.857e-03
+*DRIVER U40:Y
+*CELL NAND2X0P5BA12TR
+*C2_R1_C1 2.428e-03 0.000e+00 2.428e-03 
+*LOADS
+*RC U41:A 0.000e+00
+*RC U46:A 0.000e+00
+*END
+
+*R_NET n39 1.356e-03
+*DRIVER U46:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 6.780e-04 0.000e+00 6.780e-04 
+*LOADS
+*RC U58:A 0.000e+00
+*END
+
+*R_NET n40 1.737e-03
+*DRIVER U60:Y
+*CELL NAND4X0P5MA12TR
+*C2_R1_C1 8.685e-04 0.000e+00 8.685e-04 
+*LOADS
+*RC U34:A1 0.000e+00
+*END
+
+*R_NET n41 1.841e-03
+*DRIVER U59:Y
+*CELL NAND4X0P5MA12TR
+*C2_R1_C1 9.205e-04 0.000e+00 9.205e-04 
+*LOADS
+*RC U34:A0 0.000e+00
+*END
+
+*R_NET n42 1.411e-03
+*DRIVER U61:Y
+*CELL INVX0P6BA12TR
+*C2_R1_C1 7.055e-04 0.000e+00 7.055e-04 
+*LOADS
+*RC U47:B 0.000e+00
+*END
+
+*R_NET n43 3.925e-03
+*DRIVER U41:Y
+*CELL NOR2X1A12TR
+*C2_R1_C1 1.962e-03 0.000e+00 1.962e-03 
+*LOADS
+*RC U47:A 0.000e+00
+*RC U50:A 0.000e+00
+*END
+
+*R_NET n44 1.356e-03
+*DRIVER U47:Y
+*CELL XNOR2X0P5A12TR
+*C2_R1_C1 6.780e-04 0.000e+00 6.780e-04 
+*LOADS
+*RC U62:A 0.000e+00
+*END
+
+*R_NET n45 2.566e-03
+*DRIVER U56:Y
+*CELL INVX0P5BA12TR
+*C2_R1_C1 1.283e-03 0.000e+00 1.283e-03 
+*LOADS
+*RC U45:A 0.000e+00
+*END
+
+*R_NET n46 1.293e-03
+*DRIVER U45:Y
+*CELL XNOR2X0P5A12TR
+*C2_R1_C1 6.465e-04 0.000e+00 6.465e-04 
+*LOADS
+*RC U64:B 0.000e+00
+*END
+
+*R_NET n47 2.611e-03
+*DRIVER U50:Y
+*CELL AND2X1A12TR
+*C2_R1_C1 1.306e-03 0.000e+00 1.306e-03 
+*LOADS
+*RC U32:A 0.000e+00
+*END
+
+*R_NET n48 1.356e-03
+*DRIVER U32:S
+*CELL ADDHX1A12TR
+*C2_R1_C1 6.780e-04 0.000e+00 6.780e-04 
+*LOADS
+*RC U65:A 0.000e+00
+*END
+
+*R_NET n49 1.159e-03
+*DRIVER U36:Y
+*CELL OR4X0P7A12TR
+*C2_R1_C1 5.795e-04 0.000e+00 5.795e-04 
+*LOADS
+*RC U67:C 0.000e+00
+*END
+
+*R_NET n50 1.159e-03
+*DRIVER U37:Y
+*CELL OR4X0P7A12TR
+*C2_R1_C1 5.795e-04 0.000e+00 5.795e-04 
+*LOADS
+*RC U69:C 0.000e+00
+*END
+
+*R_NET n51 1.030e-03
+*DRIVER U69:Y
+*CELL NOR3X0P5MA12TR
+*C2_R1_C1 5.150e-04 0.000e+00 5.150e-04 
+*LOADS
+*RC U70:D 0.000e+00
+*END
+
+*R_NET n52 1.036e-03
+*DRIVER U68:Y
+*CELL NOR3X0P5MA12TR
+*C2_R1_C1 5.180e-04 0.000e+00 5.180e-04 
+*LOADS
+*RC U70:C 0.000e+00
+*END
+
+*R_NET n53 1.065e-03
+*DRIVER U67:Y
+*CELL NOR3X0P5MA12TR
+*C2_R1_C1 5.325e-04 0.000e+00 5.325e-04 
+*LOADS
+*RC U70:B 0.000e+00
+*END
+
+*R_NET n54 1.131e-03
+*DRIVER U66:Y
+*CELL NOR2X0P5MA12TR
+*C2_R1_C1 5.655e-04 0.000e+00 5.655e-04 
+*LOADS
+*RC U70:A 0.000e+00
+*END
+
+*R_NET n55 1.159e-03
+*DRIVER U44:Y
+*CELL OR4X0P5A12TR
+*C2_R1_C1 5.795e-04 0.000e+00 5.795e-04 
+*LOADS
+*RC U72:C 0.000e+00
+*END
+
+*R_NET n56 1.159e-03
+*DRIVER U35:Y
+*CELL OR4X0P5A12TR
+*C2_R1_C1 5.795e-04 0.000e+00 5.795e-04 
+*LOADS
+*RC U74:C 0.000e+00
+*END
+
+*R_NET n57 1.030e-03
+*DRIVER U74:Y
+*CELL NOR3X0P5MA12TR
+*C2_R1_C1 5.150e-04 0.000e+00 5.150e-04 
+*LOADS
+*RC U75:D 0.000e+00
+*END
+
+*R_NET n58 1.036e-03
+*DRIVER U73:Y
+*CELL NOR2X0P5MA12TR
+*C2_R1_C1 5.180e-04 0.000e+00 5.180e-04 
+*LOADS
+*RC U75:C 0.000e+00
+*END
+
+*R_NET n59 1.065e-03
+*DRIVER U72:Y
+*CELL NOR3X0P5MA12TR
+*C2_R1_C1 5.325e-04 0.000e+00 5.325e-04 
+*LOADS
+*RC U75:B 0.000e+00
+*END
+
+*R_NET n60 1.131e-03
+*DRIVER U71:Y
+*CELL NOR2X0P5MA12TR
+*C2_R1_C1 5.655e-04 0.000e+00 5.655e-04 
+*LOADS
+*RC U75:A 0.000e+00
+*END
+
+*R_NET n61 1.734e-03
+*DRIVER U75:Y
+*CELL NAND4X0P5MA12TR
+*C2_R1_C1 8.670e-04 0.000e+00 8.670e-04 
+*LOADS
+*RC U33:A1 0.000e+00
+*END
+
+*R_NET n62 1.897e-03
+*DRIVER U70:Y
+*CELL NAND4X0P5MA12TR
+*C2_R1_C1 9.485e-04 0.000e+00 9.485e-04 
+*LOADS
+*RC U33:A0 0.000e+00
+*END
+
+*R_NET n63 2.611e-03
+*DRIVER U42:Y
+*CELL AND2X1A12TR
+*C2_R1_C1 1.306e-03 0.000e+00 1.306e-03 
+*LOADS
+*RC U76:A 0.000e+00
+*END
+
+*R_NET n64 3.072e-03
+*DRIVER U76:CO
+*CELL ADDHX1A12TR
+*C2_R1_C1 1.536e-03 0.000e+00 1.536e-03 
+*LOADS
+*RC U39:A 0.000e+00
+*END
+
+*R_NET n65 2.283e-03
+*DRIVER U77:Y
+*CELL NAND2X0P5MA12TR
+*C2_R1_C1 1.141e-03 0.000e+00 1.141e-03 
+*LOADS
+*RC U38:A0N 0.000e+00
+*END
+
+*R_NET n66 9.935e-03
+*DRIVER U43:Y
+*CELL INVX0P6BA12TR
+*C2_R1_C1 4.967e-03 0.000e+00 4.967e-03 
+*LOADS
+*RC U34:B0 0.000e+00
+*RC U38:B1 0.000e+00
+*RC U53:A1 0.000e+00
+*RC U55:A1 0.000e+00
+*RC U57:B1 0.000e+00
+*RC U64:S0 0.000e+00
+*RC U68:C 0.000e+00
+*END
+
+*R_NET n67 1.324e-03
+*DRIVER U39:Y
+*CELL XOR2X0P7A12TR
+*C2_R1_C1 6.620e-04 0.000e+00 6.620e-04 
+*LOADS
+*RC U38:B0 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[15\] 1.095e-03
+*DRIVER sa_upper/U8:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_15_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[14\] 1.095e-03
+*DRIVER sa_upper/U9:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_14_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[13\] 1.095e-03
+*DRIVER sa_upper/U15:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_13_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[12\] 1.095e-03
+*DRIVER sa_upper/U7:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_12_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[11\] 1.095e-03
+*DRIVER sa_upper/U16:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_11_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[10\] 1.095e-03
+*DRIVER sa_upper/U3:Y
+*CELL XOR3X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_10_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[9\] 1.095e-03
+*DRIVER sa_upper/U6:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_9_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[8\] 1.095e-03
+*DRIVER sa_upper/U4:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_8_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[7\] 1.095e-03
+*DRIVER sa_upper/U12:Y
+*CELL XOR3X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_7_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[6\] 1.095e-03
+*DRIVER sa_upper/U17:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_6_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[5\] 1.095e-03
+*DRIVER sa_upper/U13:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_5_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[4\] 1.095e-03
+*DRIVER sa_upper/U10:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_4_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[3\] 1.095e-03
+*DRIVER sa_upper/U14:Y
+*CELL XOR3X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_3_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[2\] 1.095e-03
+*DRIVER sa_upper/U18:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_2_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[1\] 1.095e-03
+*DRIVER sa_upper/U11:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_1_:D 0.000e+00
+*END
+
+*R_NET sa_upper/lfsr_next\[0\] 1.095e-03
+*DRIVER sa_upper/U5:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_upper/lfsr_reg_0_:D 0.000e+00
+*END
+
+*R_NET sa_upper/n1 2.419e-02
+*DRIVER sa_upper/U19:Y
+*CELL INVX0P5BA12TR
+*C2_R1_C1 1.210e-02 0.000e+00 1.210e-02 
+*LOADS
+*RC sa_upper/lfsr_reg_8_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_15_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_0_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_9_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_12_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_14_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_4_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_1_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_7_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_10_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_5_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_13_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_3_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_11_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_6_:SN 0.000e+00
+*RC sa_upper/lfsr_reg_2_:SN 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[15\] 1.095e-03
+*DRIVER sa_lower/U7:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_15_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[14\] 1.095e-03
+*DRIVER sa_lower/U10:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_14_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[13\] 1.095e-03
+*DRIVER sa_lower/U9:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_13_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[12\] 1.095e-03
+*DRIVER sa_lower/U4:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_12_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[11\] 1.095e-03
+*DRIVER sa_lower/U18:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_11_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[10\] 1.095e-03
+*DRIVER sa_lower/U14:Y
+*CELL XOR3X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_10_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[9\] 1.095e-03
+*DRIVER sa_lower/U12:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_9_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[8\] 1.095e-03
+*DRIVER sa_lower/U15:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_8_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[7\] 1.095e-03
+*DRIVER sa_lower/U6:Y
+*CELL XOR3X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_7_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[6\] 1.095e-03
+*DRIVER sa_lower/U3:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_6_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[5\] 1.095e-03
+*DRIVER sa_lower/U16:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_5_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[4\] 1.095e-03
+*DRIVER sa_lower/U5:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_4_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[3\] 1.095e-03
+*DRIVER sa_lower/U17:Y
+*CELL XOR3X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_3_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[2\] 1.095e-03
+*DRIVER sa_lower/U8:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_2_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[1\] 1.095e-03
+*DRIVER sa_lower/U13:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_1_:D 0.000e+00
+*END
+
+*R_NET sa_lower/lfsr_next\[0\] 1.095e-03
+*DRIVER sa_lower/U11:Y
+*CELL XOR2X0P5A12TR
+*C2_R1_C1 5.475e-04 0.000e+00 5.475e-04 
+*LOADS
+*RC sa_lower/lfsr_reg_0_:D 0.000e+00
+*END
+
+*R_NET sa_lower/n2 2.419e-02
+*DRIVER sa_lower/U19:Y
+*CELL INVX0P5BA12TR
+*C2_R1_C1 1.210e-02 0.000e+00 1.210e-02 
+*LOADS
+*RC sa_lower/lfsr_reg_9_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_15_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_11_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_12_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_4_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_7_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_2_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_13_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_14_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_0_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_6_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_1_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_10_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_8_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_5_:SN 0.000e+00
+*RC sa_lower/lfsr_reg_3_:SN 0.000e+00
+*END

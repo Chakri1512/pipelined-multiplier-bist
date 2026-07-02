@@ -1,0 +1,46 @@
+Warning: The "-increment" option is obsolete and will be removed in the upcoming release.Please update your scripts or they will fail! (PARA-113)
+Information: Derived library resistance unit is 1.000000 Kohm (Time unit is 1 ns, and Capacitance unit is 1.000000 pF). (DES-028)
+Information: Attempting to read the parasitic file to auto-determine location transformation factors. (PARA-067)
+
+****************************************
+Report : read_parasitics /home/u1538580/Adv_VLSI/Lab_3/synthesis/results/mult.mapped.spef
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 23:30:11 2025
+****************************************
+
+        0 error(s)
+        Format is SPEF
+        Annotated nets                   :         2586
+        Annotated capacitances           :            0
+        Annotated resistances            :            0
+        Reduced coupling capacitances    :            0
+        Annotated PI models              :         2586
+        Annotated Elmore delays          :         5759
+
+
+Executing command 'report_annotated_parasitics':
+****************************************
+Report : annotated_parasitics
+	-internal_nets
+	-boundary_nets
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 23:30:11 2025
+****************************************
+
+                    |         |         |         |   RC    | Coupled |   Not   |
+Net Type            |  Total  | Lumped  |  RC pi  | network | network |Annotated|
+--------------------+---------+---------+---------+---------+---------+---------+
+Internal nets       |         |         |         |         |         |         |
+  - Pin to pin nets |    2520 |       0 |    2520 |       0 |       0 |       0 |
+  - Driverless nets |       0 |       0 |       0 |       0 |       0 |       0 |
+  - Loadless nets   |       0 |       0 |       0 |       0 |       0 |       0 |
+--------------------+---------+---------+---------+---------+---------+---------+
+Boundary/port nets  |         |         |         |         |         |         |
+  - Pin to pin nets |      66 |       0 |      66 |       0 |       0 |       0 |
+  - Driverless nets |       0 |       0 |       0 |       0 |       0 |       0 |
+  - Loadless nets   |       0 |       0 |       0 |       0 |       0 |       0 |
+--------------------+---------+---------+---------+---------+---------+---------+
+                    |    2586 |       0 |    2586 |       0 |       0 |       0 |
+

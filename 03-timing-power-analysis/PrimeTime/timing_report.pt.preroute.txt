@@ -1,0 +1,73 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-max_paths 1
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 21:35:33 2025
+****************************************
+
+
+  Startpoint: clock_r_REG627_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG609_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG627_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG627_S1/Q (DFFQX1A12TR)                      0.082 *    0.082 f
+  U75/Y (AOI222X1A12TR)                                  0.078 *    0.160 r
+  U377/Y (OAI222X0P7A12TR)                               0.064 *    0.224 f
+  U1891/Y (INVX0P6BA12TR)                                0.030 *    0.254 r
+  U1510/Y (XNOR3X0P5A12TR)                               0.106 *    0.360 f
+  clock_r_REG609_S2/D (DFFQX0P5A12TR)                    0.000 *    0.360 f
+  data arrival time                                                 0.360
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG609_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.040 *    0.359
+  data required time                                                0.359
+  ------------------------------------------------------------------------------
+  data required time                                                0.359
+  data arrival time                                                -0.360
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+1
+****************************************
+Report : disable_timing
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 21:35:33 2025
+****************************************
+
+Flags :     c  case-analysis
+            C  Conditional arc
+            d  default conditional arc
+            f  false net-arc
+            l  loop breaking
+            L  db inherited loop breaking
+	    m  mode
+            p  propagated constant
+            u  user-defined
+            U  User-defined library arcs
+
+Cell or Port                From    To      Sense           Flag  Reason
+--------------------------------------------------------------------------------
+clock_r_REG525_S1           CK      D       hold_clk_rise   p     D = 0
+clock_r_REG525_S1           CK      D       setup_clk_rise  p     D = 0
+clock_r_REG524_S1           CK      D       hold_clk_rise   p     D = 0
+clock_r_REG524_S1           CK      D       setup_clk_rise  p     D = 0
+
+1

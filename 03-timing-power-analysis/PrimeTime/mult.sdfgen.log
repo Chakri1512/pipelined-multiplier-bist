@@ -1,0 +1,403 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_3/PrimeTime
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+###############################################################
+# This generates an sdf for given corners.
+###############################################################
+# syn-pt -f prelayout-sdf-gen.tcl | tee mult.sdfgen.log
+### This is the script for optimizing the verilog
+# Setup control variables:
+set power_enable_analysis TRUE
+Information: Checked out license 'PrimePower' (PT-019)
+TRUE
+## averaged or time_based
+set power_analysis_mode time_based
+time_based
+#set timing_pocvm_enable_analysis TRUE
+echo "Previous delay_cal_waveform_analysis_mode $delay_calc_waveform_analysis_mode"
+Previous delay_cal_waveform_analysis_mode disabled
+set_app_var delay_calc_waveform_analysis_mode full_design
+Information: Checked out license 'PrimeTime-SI' (PT-019)
+full_design
+set_app_var si_enable_analysis true
+true
+set_app_var read_parasitics_load_locations true
+true
+#set_app_var delay_calc_enhanced_ccsn_waveform_analysis true
+############# take out for now...
+#set_app_var timing_pocvm_corner_sigma $::env(FP_SIGMA_CORNER)
+#set_app_var timing_pocvm_report_sigma $::env(FP_SIGMA_CORNER)
+### This seems to be undefined
+###set_app_var timiming_pocvm_use_normalized_reporting false
+#set RELOAD_SCRIPT "reload-postlayout"
+#----------------------------------------------------------------------#
+#                        DESIGN DEFINITION                             #
+#----------------------------------------------------------------------#
+set design_name  mult
+mult
+set extension    mapped
+mapped
+set synth_dir    "../synthesis/results"
+../synthesis/results
+set sim_dir      "../simulation"
+../simulation
+set output_load   0.009269
+0.009269
+set output_delay  0.178
+0.178
+set clk_period    0.410
+0.410
+set duty_cycle    0.50
+0.50
+set clk_port      "CLK"
+CLK
+set clk_name      "clock"
+clock
+set clk_phase     [expr $clk_period * $duty_cycle]
+0.205
+set pt_res_dir "results"
+results
+file mkdir $pt_res_dir
+set fast_corner ff_1p21v_m40c
+ff_1p21v_m40c
+set slow_corner ss_0p8v_125c
+ss_0p8v_125c
+############## technology files #########################
+### can include multiple .db files in string.
+set driving_cell   "INVX1A12TR"
+INVX1A12TR
+set load_pin       "A"
+A
+set wire_load_mod  "cmos10sf_wl5"
+cmos10sf_wl5
+set lib_dir   "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+## Artisan 65nm:
+set lib_name      "scadv12_cmos10sf_rvt"
+scadv12_cmos10sf_rvt
+set lib_name_fast ${lib_name}_${fast_corner}
+scadv12_cmos10sf_rvt_ff_1p21v_m40c
+set lib_name_slow ${lib_name}_${slow_corner}
+scadv12_cmos10sf_rvt_ss_0p8v_125c
+set lib_db_fast   ${lib_name_fast}.db
+scadv12_cmos10sf_rvt_ff_1p21v_m40c.db
+set lib_db_slow   ${lib_name_slow}.db
+scadv12_cmos10sf_rvt_ss_0p8v_125c.db
+############# custom library files #############################
+#set custom_cells ../lib/custom-cells.v
+#set custom_seq   ../lib/custom-sequentials.v
+################################################
+#            DC configuration variables
+# Milkyway related variables
+set mw_design_library $design_name.mw
+mult.mw
+#set mw_power_net   VDD
+#set mw_ground_net  VSS
+######## ARTISAN 65nm
+set mw_logic1_net  VDD
+VDD
+set mw_logic0_net  VSS
+VSS
+set mw_power_port  VDD
+VDD
+set mw_ground_port VSS
+VSS
+######## IBM 180nm
+#set mw_logic1_net  VDD!
+#set mw_logic0_net  GND!
+#set mw_power_port  VDD
+#set mw_ground_port GND!
+##set mw_tech_file /.../milkyway/tcbn90ghphvt_130a/techfiles/tsmcn90_7lm_6x6.tf
+##set mw_reference_library [list /../milkyway/tcbn90ghphvt_130a /../milkyway/tcbn90ghplvt_130a]
+# db and cache configuration
+set cache_read  {}
+set cache_write {}
+set allow_newer_db_files       true
+true
+set write_compressed_db_files  true
+true
+set sh_source_uses_search_path true
+true
+#################################################
+#----------------------------------------------------------------------#
+#                             DESIGN SETUP                             #
+#----------------------------------------------------------------------#
+set search_path [concat  . $synth_dir $lib_dir $search_path]
+. ../synthesis/results /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+set search_path "$search_path ${synopsys_root}/libraries/syn"
+. ../synthesis/results /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys /uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/libraries/syn
+set search_path "$search_path ${synopsys_root}/dw/sim_ver"
+. ../synthesis/results /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys /uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/libraries/syn /uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/dw/sim_ver
+################################################################
+set_message_info -id CMD-041  -limit 2  ;# Defining new tcl variable
+1
+set_message_info -id DES-002  -limit 10 ;# Cannot find pin in design
+1
+set_message_info -id DBR-020  -limit 10 ;# Renaming of scalar net
+1
+set_message_info -id PARA-006 -limit 10 ;# RC annotation for net missing on pin X
+1
+set_message_info -id PARA-044 -limit 10 ;# Invalid capacitor no net X, node not found
+1
+set_message_info -id PTE-014  -limit 10 ;# No pin to pin timing arc
+1
+set_message_info -id RC-203   -limit 3  ;# No CCS model for accurate waveform analysis
+1
+set_message_info -id SDF-011  -limit 10 ;# Can't find instance so SDF delay ignored
+1
+set_message_info -id SDF-012  -limit 10 ;# Library cell not used in design
+1
+set_message_info -id SDF-036  -limit 10 ;# Sum of setup and hold is negative
+1
+set_message_info -id UITE-130 -limit 10 ;# Creating clock on internal pin
+1
+set_message_info -id UITE-217 -limit 2  ;# forcing pin to be a timing endpoint
+1
+set report_default_significant_digits 3
+3
+#checkpoint setup
+### Set up for fast corner:
+# DC library definitions
+set local_link_library [list ]
+set target_library $lib_db_fast
+scadv12_cmos10sf_rvt_ff_1p21v_m40c.db
+#set target_library $lib_dir/$lib_db
+set synthetic_library "dw_foundation.sldb"
+dw_foundation.sldb
+set link_library [concat * $lib_db_fast $synthetic_library]
+* scadv12_cmos10sf_rvt_ff_1p21v_m40c.db dw_foundation.sldb
+#set link_library [concat * $lib_dir/$lib_db $synthetic_library]
+if [info exists lib_pdb] {
+    set physical_library $lib_pdb
+} else {
+    set physical_library [list ]
+}
+set symbol_library [list ]
+# ------------------------------------------------------------
+# Read in Design
+# ------------------------------------------------------------
+# Read in netlist
+read_file -f verilog ${synth_dir}/${design_name}.${extension}.v
+1
+# Define top level in the hierarchy
+current_design $design_name
+Information: current_design won't return any data before link (DES-071)
+# Combine verilog and db files and identify any errors.
+link_design
+Loading db file '/uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/libraries/syn/dw_foundation.sldb'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p21v_m40c.db'
+Loading verilog file '/home/u1538580/Adv_VLSI/Lab_3/synthesis/results/mult.mapped.v'
+Linking design mult...
+Information: 717 (79.49%) library cells are unused in library scadv12_cmos10sf_rvt_ff_1p21v_m40c..... (LNK-045)
+Information: 370 (100.00%) library cells are unused in library dw_foundation.sldb..... (LNK-045)
+Information: total 1087 library cells are unused (LNK-046)
+Design 'mult' was successfully linked.
+Information: There are 2590 leaf cells, ports, hiers and 2586 nets in the design (LNK-047)
+1
+# Read in sdc and sdf files
+#read_sdc ${synth_dir}/${design_name}.${extension}.sdc
+#read_sdf ${synth_dir}/${design_name}.${extension}.sdf
+## Read in ocvm files:
+## - not for 65nm
+current_design $design_name
+{"mult"}
+### Read in parasitic information
+read_parasitics -verbose -increment -format SPEF ${synth_dir}/${design_name}.${extension}.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+set_operating_conditions -library ${lib_name_fast} -analysis_type single ${fast_corner}
+Information: Issuing set_operating_conditions for setting analysis mode on_chip_variation. (PTE-037)
+set_operating_conditions -analysis_type on_chip_variation  -library [get_libs {scadv12_cmos10sf_rvt_ff_1p21v_m40c.db:scadv12_cmos10sf_rvt_ff_1p21v_m40c}]  -min ff_1p21v_m40c  -max ff_1p21v_m40c 
+1
+## Information required from sdc file:
+set_load $output_load [all_outputs]
+1
+set_driving_cell -lib_cell $driving_cell [all_inputs] 
+1
+create_clock -name $clk_name -period $clk_period -waveform "0 $clk_phase" [get_port $clk_port]
+1
+set_output_delay -clock [get_clocks $clk_name] -max $output_delay [all_outputs]
+1
+check_timing
+Information: Advanced waveform propagation is enabled. (PT-040)
+Information: Setting rc_cache_min_max_rise_fall_ceff to TRUE. (XTALK-015)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Building multi voltage information for entire design. (MV-022)
+Information: Signal integrity analysis is enabled but the design has no signal integrity data. (XTALK-011)
+Warning: Timing arc clock_r_REG580_S1/CK->Q (RISING) does not have CCS timing model for accurate waveform analysis. (RC-203)
+Warning: Timing arc clock_r_REG698_S1/CK->Q (RISING) does not have CCS timing model for accurate waveform analysis. (RC-203)
+Warning: Timing arc clock_r_REG580_S1/CK->Q (RISING) does not have CCS timing model for accurate waveform analysis. (RC-203)
+Note - message 'RC-203' limit (3) exceeded.  Remainder will be suppressed.
+Information: Starting crosstalk aware timing iteration 1. (XTALK-001)
+Information: Number of nets evaluated in the previous iteration: 2586. (XTALK-105)
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+Information: Checking 'voltage_level'.
+check_timing succeeded.
+1
+update_timing -full
+Information: Invalidating logical update. (PTE-139)
+Information: Abandoning fast timing updates. Forced full update. (PTE-018)
+Information: Advanced waveform propagation is enabled. (PT-040)
+Information: Building multi voltage information for entire design. (MV-022)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Signal integrity analysis is enabled but the design has no signal integrity data. (XTALK-011)
+Information: Starting crosstalk aware timing iteration 1. (XTALK-001)
+Information: Number of nets evaluated in the previous iteration: 2586. (XTALK-105)
+1
+write_sdf -sig 4 $pt_res_dir/${design_name}.${extension}.${fast_corner}.pt.sdf
+1
+# ------------------------------------------------------------
+### Now do slow corner:
+# ------------------------------------------------------------
+# Reset the design:
+reset_design
+Information: Invalidating logical update. (PTE-139)
+Information: Abandoning fast timing updates. Forced full update. (PTE-018)
+Information: Issuing set_operating_conditions for setting analysis mode on_chip_variation. (PTE-037)
+set_operating_conditions -analysis_type on_chip_variation  -library [get_libs {scadv12_cmos10sf_rvt_ff_1p21v_m40c.db:scadv12_cmos10sf_rvt_ff_1p21v_m40c}] 
+1
+remove_design -all
+Removing design 'mult'...
+1
+### Set up for slow corner:
+# DC library definitions
+set target_library $lib_db_slow
+scadv12_cmos10sf_rvt_ss_0p8v_125c.db
+#set target_library $lib_dir/$lib_db
+set synthetic_library "dw_foundation.sldb"
+dw_foundation.sldb
+set link_library [concat * $lib_db_slow $synthetic_library]
+* scadv12_cmos10sf_rvt_ss_0p8v_125c.db dw_foundation.sldb
+#set link_library [concat * $lib_dir/$lib_db $synthetic_library]
+# ------------------------------------------------------------
+# Read in Design
+# ------------------------------------------------------------
+# Read in netlist
+read_file -f verilog ${synth_dir}/${design_name}.${extension}.v
+1
+# Define top level in the hierarchy
+current_design $design_name
+Information: current_design won't return any data before link (DES-071)
+# Combine verilog and db files and identify any errors.
+link_design
+Loading verilog file '/home/u1538580/Adv_VLSI/Lab_3/synthesis/results/mult.mapped.v'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p8v_125c.db'
+Linking design mult...
+Information: 902 (100.00%) library cells are unused in library scadv12_cmos10sf_rvt_ff_1p21v_m40c..... (LNK-045)
+Information: 370 (100.00%) library cells are unused in library dw_foundation.sldb..... (LNK-045)
+Information: 717 (79.49%) library cells are unused in library scadv12_cmos10sf_rvt_ss_0p8v_125c..... (LNK-045)
+Information: total 1989 library cells are unused (LNK-046)
+Design 'mult' was successfully linked.
+Information: There are 2590 leaf cells, ports, hiers and 2586 nets in the design (LNK-047)
+1
+# Read in sdc and sdf files
+#read_sdc ${synth_dir}/${design_name}.${extension}.sdc
+#read_sdf ${synth_dir}/${design_name}.${extension}.sdf
+## Read in ocvm files:
+## - not for 65nm
+current_design $design_name
+{"mult"}
+### Read in parasitic information
+read_parasitics -verbose -increment -format SPEF ${synth_dir}/${design_name}.${extension}.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+set_operating_conditions -library ${lib_name_slow} -analysis_type single ${slow_corner}
+Information: Issuing set_operating_conditions for setting analysis mode on_chip_variation. (PTE-037)
+set_operating_conditions -analysis_type on_chip_variation  -library [get_libs {scadv12_cmos10sf_rvt_ss_0p8v_125c.db:scadv12_cmos10sf_rvt_ss_0p8v_125c}]  -min ss_0p8v_125c  -max ss_0p8v_125c 
+1
+## Information required from sdc file:
+set_load $output_load [all_outputs]
+1
+set_driving_cell -lib_cell $driving_cell [all_inputs] 
+1
+create_clock -name $clk_name -period $clk_period -waveform "0 $clk_phase" [get_port $clk_port]
+1
+set_output_delay -clock [get_clocks $clk_name] -max $output_delay [all_outputs]
+1
+check_timing
+Information: Advanced waveform propagation is enabled. (PT-040)
+Information: Building multi voltage information for entire design. (MV-022)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Signal integrity analysis is enabled but the design has no signal integrity data. (XTALK-011)
+Information: Starting crosstalk aware timing iteration 1. (XTALK-001)
+Information: Number of nets evaluated in the previous iteration: 2586. (XTALK-105)
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+Information: Checking 'voltage_level'.
+check_timing succeeded.
+1
+update_timing -full
+Information: Invalidating logical update. (PTE-139)
+Information: Abandoning fast timing updates. Forced full update. (PTE-018)
+Information: Advanced waveform propagation is enabled. (PT-040)
+Information: Building multi voltage information for entire design. (MV-022)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Signal integrity analysis is enabled but the design has no signal integrity data. (XTALK-011)
+Information: Starting crosstalk aware timing iteration 1. (XTALK-001)
+Information: Number of nets evaluated in the previous iteration: 2586. (XTALK-105)
+1
+write_sdf -sig 4 $pt_res_dir/${design_name}.${extension}.${slow_corner}.pt.sdf
+1
+exit
+Information: Defining new variable 'lib_db_fast'. (CMD-041)
+Information: Defining new variable 'synth_dir'. (CMD-041)
+Note - message 'CMD-041' limit (2) exceeded.  Remainder will be suppressed.
+Suppressed Messages Summary:
+Id          Severity      Occurrences   Suppressed
+-------------------------------------------------------------------------------
+RC-203      Warning             80168        80165
+CMD-041     Information            36           34
+Total 2 types of messages are suppressed
+
+Timing updates: 4 (2 implicit, 2 explicit) (0 incremental, 4 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 3036.10 MB
+CPU usage for this session: 8 seconds 
+Elapsed time for this session: 7 seconds
+Diagnostics summary: 1 error, 7 warnings, 47 informationals
+
+Thank you for using pt_shell!

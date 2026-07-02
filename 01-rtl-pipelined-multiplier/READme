@@ -1,0 +1,170 @@
+                                            Lab - 1
+
+1. Introduction
+This lab focuses on designing, validating, and synthesizing a pipelined function unit that computes the function:
+
+result = a^2 - a * b
+
+The design takes two 16-bit signed inputs (A and B) and produces a 32-bit signed output (RESULT). The circuit is implemented using 4 pipeline stages to improve performance. The project involves several steps, including:
+
+- Writing behavioral Verilog code for the design.
+- Simulating the design using ModelSim.
+- Validating against a provided C++ golden model.
+- Synthesizing the design using Synopsys Design Compiler.
+- Evaluating performance in terms of area, power, and timing.
+
+2. Directory Structure
+The project is organized into the following directories:
+
+synthesis/          
+    The visible files in the `synthesis` directory are:
+
+command.log 
+default.svf
+mult.cstr.tcl  
+mult.dcopt.csh 
+mult.dcopt.ddc 
+mult.dcopt.log 
+mult.dcopt.out 
+mult.dcopt.paths  
+mult.dcopt.sdc
+mult.dcopt.svf  
+mult.dcopt.tcl 
+mult.dcopt.v 
+mult.dcopt.vsdc 
+mult.rtlopt.csh
+mult.rtlopt.ddc  
+mult.rtlopt.log  
+mult.rtlopt.out  
+mult.rtlopt.sdc  
+mult.rtlopt.svf  
+mult.rtlopt.tcl 
+mult.spef  
+mult.v  
+namingrules.dc
+
+verification/       
+    goldenmodel.cpp     
+    goldenmodelsimple.cpp 
+
+simulation/         
+    mult.do 
+    transcript
+    vsim.wlf              
+
+results/            
+    mult.dcopt.area       
+    mult.dcopt.power      
+    mult.dcopt.constraints 
+    mult.dcopt.fullpaths  
+    simulation_waveform named as lab 1.png
+
+Makefile            
+README.txt          
+
+3. Steps to Run the Project
+
+Step 1: Compilation of the C++ Golden Model
+cd verification
+g++ -o goldenmodel goldenmodel.cpp
+./goldenmodel > goldenresult.txt
+
+Step 2: RTL Design in Verilog
+Implement the behavioral Verilog design in mult.v.
+
+Step 3: Simulation with ModelSim
+cd simulation
+vlog ../synthesis/mult.v mult_tb.v
+vsim -c -do mult.do
+modelsim
+
+Step 4: Synthesis using Synopsys Design Compiler
+cd synthesis
+./mult.rtlopt.csh
+./mult.dcopt.csh
+
+Step 5: Validation Against Golden Model
+diff goldenresult.txt verilog_result.txt
+
+4. Makefile Targets
+
+make clean      # Remove temporary files
+make c-compile  # Compile the golden model
+make syn        # Run synthesis process
+make sim        # Run simulation
+make validate   # Compare golden and Verilog results
+make all        # Execute all the above steps sequentially
+
+5. Design Details
+
+Verilog Module Interface (mult.v)
+
+module mult (
+    input wire CLK,
+    input wire RESET,
+    input wire signed [15:0] A,
+    input wire signed [15:0] B,
+    output reg signed [31:0] RESULT
+);
+
+Pipeline Stages:
+1. Compute A^2  
+2. Compute A * B  
+3. Perform subtraction A^2 - A * B  
+4. Store the result in the output register
+
+6. Expected Results
+Expected output from golden model:
+
+A = 01101000, B = 10101010, RESULT = 0000000000000000
+A = 00111101, B = 10010100, RESULT = 0000000000000000
+A = 00000111, B = 10011101, RESULT = 0000100110101010
+
+7. Troubleshooting
+
+Permission Denied Errors: Ensure correct access to the synthesis tools and library paths.
+Mismatch in Simulation: Check pipeline registers and synchronization in mult.v.
+Synthesis Errors: Ensure proper setup of .synopsys_dc.setup and library paths.
+Negative Slack in Timing Reports: Adjust pipeline balancing and retiming settings in TCL scripts.
+
+8. Problems Encountered
+Permission Denied Errors:
+
+Error: "Permission denied for ./mult.rtlopt.csh"
+Solution: Run chmod +x *.csh to make scripts executable
+
+Library Path Errors:
+
+Error: "Could not find technology library 'art_lib'"
+Solution: Ensure correct access to the synthesis tools and library paths in .cshrc file
+
+Missing File Errors:
+
+Error: "No such file or directory: goldenresult.txt"
+Solution: Make sure to run the golden model compilation first
+
+Synthesis Errors:
+
+Error: "Target library not defined"
+Solution: Ensure proper setup of .synopsys_dc.setup and library paths
+
+Timing Violations:
+
+Warning: "Timing constraint violated; negative slack: -0.35ns"
+Solution: Adjust pipeline balancing and retiming settings in TCL scripts
+
+Simulation Mismatches:
+
+Error: "Output doesn't match golden model"
+Solution: Check pipeline registers and synchronization in mult.v
+
+
+9. Deliverables
+
+README.txt – This documentation file.
+Makefile – Automation script.
+Verilog Files: mult.v, mult_tb.v.
+C++ Golden Model: goldenmodel.cpp.
+Synthesis Reports: Area, power, timing.
+Waveform Screenshot: Validating simulation.
+Comparison Results: Showing matching outputs.

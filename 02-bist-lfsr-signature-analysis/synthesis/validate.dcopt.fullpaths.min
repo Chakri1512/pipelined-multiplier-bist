@@ -1,0 +1,902 @@
+report_timing -path full -delay min -max_paths 10 -nworst 10 -sig 3 
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -nworst 10
+        -max_paths 10
+Design : validate
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:51:42 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+  Startpoint: result[5] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_5_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[5] (in)                                         0.003      0.103 r
+  sa_lower/in[5] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U8/Y (XOR2X0P5A12TR)                          0.021      0.124 f
+  sa_lower/lfsr_reg_5_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_5_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[11] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_11_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[11] (in)                                        0.003      0.103 r
+  sa_lower/in[11] (sa16_validate_0)                      0.000      0.103 r
+  sa_lower/U17/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_11_/D (DFFSQX0P5A12TR)               0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_11_/CK (DFFSQX0P5A12TR)              0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[8] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_8_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[8] (in)                                         0.003      0.103 r
+  sa_lower/in[8] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U9/Y (XOR2X0P5A12TR)                          0.021      0.124 f
+  sa_lower/lfsr_reg_8_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_8_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[1] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_1_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[1] (in)                                         0.003      0.103 r
+  sa_lower/in[1] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U10/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_1_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_1_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[6] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_6_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[6] (in)                                         0.003      0.103 r
+  sa_lower/in[6] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U12/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_6_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_6_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[9] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_9_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[9] (in)                                         0.003      0.103 r
+  sa_lower/in[9] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U14/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_9_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_9_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[0] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_0_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[0] (in)                                         0.003      0.103 r
+  sa_lower/in[0] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U7/Y (XOR2X0P5A12TR)                          0.021      0.124 f
+  sa_lower/lfsr_reg_0_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_0_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[2] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_2_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[2] (in)                                         0.003      0.103 r
+  sa_lower/in[2] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U15/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_2_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_2_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[4] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_4_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[4] (in)                                         0.003      0.103 r
+  sa_lower/in[4] (sa16_validate_0)                       0.000      0.103 r
+  sa_lower/U13/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_4_/D (DFFSQX0P5A12TR)                0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_4_/CK (DFFSQX0P5A12TR)               0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: result[12] (input port clocked by clock)
+  Endpoint: sa_lower/lfsr_reg_12_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  result[12] (in)                                        0.003      0.103 r
+  sa_lower/in[12] (sa16_validate_0)                      0.000      0.103 r
+  sa_lower/U11/Y (XOR2X0P5A12TR)                         0.021      0.124 f
+  sa_lower/lfsr_reg_12_/D (DFFSQX0P5A12TR)               0.000      0.124 f
+  data arrival time                                                 0.124
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  sa_lower/lfsr_reg_12_/CK (DFFSQX0P5A12TR)              0.000      0.132 r
+  library hold time                                      0.004      0.136
+  data required time                                                0.136
+  --------------------------------------------------------------------------
+  data required time                                                0.136
+  data arrival time                                                -0.124
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.012
+
+
+  Startpoint: fail_reg (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: fail (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  fail_reg/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  fail_reg/Q (DFFRPQX0P5A12TR)            0.123      0.123 r
+  fail (out)                              0.000      0.123 r
+  data arrival time                                  0.123
+
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  clock uncertainty                       0.132      0.132
+  output external delay                  -0.100      0.032
+  data required time                                 0.032
+  -----------------------------------------------------------
+  data required time                                 0.032
+  data arrival time                                 -0.123
+  -----------------------------------------------------------
+  slack (MET)                                        0.091
+
+
+  Startpoint: fail_reg (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: fail (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  fail_reg/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  fail_reg/Q (DFFRPQX0P5A12TR)            0.127      0.127 f
+  fail (out)                              0.000      0.127 f
+  data arrival time                                  0.127
+
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  clock uncertainty                       0.132      0.132
+  output external delay                  -0.100      0.032
+  data required time                                 0.032
+  -----------------------------------------------------------
+  data required time                                 0.032
+  data arrival time                                 -0.127
+  -----------------------------------------------------------
+  slack (MET)                                        0.095
+
+
+  Startpoint: sa_lower/lfsr_reg_9_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[9]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_lower/lfsr_reg_9_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_lower/lfsr_reg_9_/Q (DFFSQX0P5A12TR)                0.132      0.132 f
+  sa_lower/out[9] (sa16_validate_0)                      0.000      0.132 f
+  signature[9] (out)                                     0.000      0.132 f
+  data arrival time                                                 0.132
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.132
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.100
+
+
+  Startpoint: sa_upper/lfsr_reg_9_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[25]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_upper/lfsr_reg_9_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_upper/lfsr_reg_9_/Q (DFFSQX0P5A12TR)                0.132      0.132 f
+  sa_upper/out[9] (sa16_validate_1)                      0.000      0.132 f
+  signature[25] (out)                                    0.000      0.132 f
+  data arrival time                                                 0.132
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.132
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.101
+
+
+  Startpoint: sa_upper/lfsr_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[18]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_upper/lfsr_reg_2_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_upper/lfsr_reg_2_/Q (DFFSQX0P5A12TR)                0.133      0.133 f
+  sa_upper/out[2] (sa16_validate_1)                      0.000      0.133 f
+  signature[18] (out)                                    0.000      0.133 f
+  data arrival time                                                 0.133
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.133
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.101
+
+
+  Startpoint: sa_lower/lfsr_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[6]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_lower/lfsr_reg_6_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_lower/lfsr_reg_6_/Q (DFFSQX0P5A12TR)                0.133      0.133 f
+  sa_lower/out[6] (sa16_validate_0)                      0.000      0.133 f
+  signature[6] (out)                                     0.000      0.133 f
+  data arrival time                                                 0.133
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.133
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.101
+
+
+  Startpoint: sa_lower/lfsr_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[2]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_lower/lfsr_reg_2_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_lower/lfsr_reg_2_/Q (DFFSQX0P5A12TR)                0.133      0.133 f
+  sa_lower/out[2] (sa16_validate_0)                      0.000      0.133 f
+  signature[2] (out)                                     0.000      0.133 f
+  data arrival time                                                 0.133
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.133
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.101
+
+
+  Startpoint: sa_upper/lfsr_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[22]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_upper/lfsr_reg_6_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_upper/lfsr_reg_6_/Q (DFFSQX0P5A12TR)                0.133      0.133 f
+  sa_upper/out[6] (sa16_validate_1)                      0.000      0.133 f
+  signature[22] (out)                                    0.000      0.133 f
+  data arrival time                                                 0.133
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.133
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.101
+
+
+  Startpoint: sa_upper/lfsr_reg_5_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[21]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_upper/lfsr_reg_5_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_upper/lfsr_reg_5_/Q (DFFSQX0P5A12TR)                0.135      0.135 f
+  sa_upper/out[5] (sa16_validate_1)                      0.000      0.135 f
+  signature[21] (out)                                    0.000      0.135 f
+  data arrival time                                                 0.135
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.135
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.103
+
+
+  Startpoint: sa_upper/lfsr_reg_3_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: signature[19]
+            (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  sa_upper/lfsr_reg_3_/CK (DFFSQX0P5A12TR)               0.000      0.000 r
+  sa_upper/lfsr_reg_3_/Q (DFFSQX0P5A12TR)                0.135      0.135 f
+  sa_upper/out[3] (sa16_validate_1)                      0.000      0.135 f
+  signature[19] (out)                                    0.000      0.135 f
+  data arrival time                                                 0.135
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  output external delay                                 -0.100      0.032
+  data required time                                                0.032
+  --------------------------------------------------------------------------
+  data required time                                                0.032
+  data arrival time                                                -0.135
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.103
+
+
+  Startpoint: bist_counter_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_7_/Q (DFFRPQX0P5A12TR)                0.104      0.104 r
+  U68/Y (XNOR2X0P5A12TR)                                 0.016      0.121 f
+  bist_counter_reg_7_/D (DFFRPQX0P5A12TR)                0.000      0.121 f
+  data arrival time                                                 0.121
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.121
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.007
+
+
+  Startpoint: bist_counter_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_7_/Q (DFFRPQX0P5A12TR)                0.104      0.104 r
+  U68/Y (XNOR2X0P5A12TR)                                 0.026      0.130 r
+  bist_counter_reg_7_/D (DFFRPQX0P5A12TR)                0.000      0.130 r
+  data arrival time                                                 0.130
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.007      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.130
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.005
+
+
+  Startpoint: bist_done_reg
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_0_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_done_reg/CK (DFFRPQX0P5A12TR)                     0.000      0.000 r
+  bist_done_reg/Q (DFFRPQX0P5A12TR)                      0.109      0.109 r
+  U34/Y (AOI21X0P5A12TR)                                 0.028      0.136 f
+  bist_counter_reg_0_/D (DFFRPQX0P5A12TR)                0.000      0.136 f
+  data arrival time                                                 0.136
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_0_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.136
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.008
+
+
+  Startpoint: bist_counter_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_7_/Q (DFFRPQX0P5A12TR)                0.113      0.113 f
+  U68/Y (XNOR2X0P5A12TR)                                 0.022      0.135 r
+  bist_counter_reg_7_/D (DFFRPQX0P5A12TR)                0.000      0.135 r
+  data arrival time                                                 0.135
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.007      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.135
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.010
+
+
+  Startpoint: bist_counter_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_7_/Q (DFFRPQX0P5A12TR)                0.113      0.113 f
+  U68/Y (XNOR2X0P5A12TR)                                 0.027      0.140 f
+  bist_counter_reg_7_/D (DFFRPQX0P5A12TR)                0.000      0.140 f
+  data arrival time                                                 0.140
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_7_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.140
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.012
+
+
+  Startpoint: bist_counter_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_2_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_2_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_2_/Q (DFFRPQX0P5A12TR)                0.098      0.098 r
+  U39/Y (AOI2XB1X0P5A12TR)                               0.042      0.140 r
+  bist_counter_reg_2_/D (DFFRPQX0P5A12TR)                0.000      0.140 r
+  data arrival time                                                 0.140
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_2_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.006      0.126
+  data required time                                                0.126
+  --------------------------------------------------------------------------
+  data required time                                                0.126
+  data arrival time                                                -0.140
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.014
+
+
+  Startpoint: bist_counter_reg_1_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_1_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_1_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_1_/Q (DFFRPQX0P5A12TR)                0.102      0.102 r
+  U47/Y (OA21X0P5A12TR)                                  0.038      0.141 r
+  bist_counter_reg_1_/D (DFFRPQX0P5A12TR)                0.000      0.141 r
+  data arrival time                                                 0.141
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_1_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.005      0.126
+  data required time                                                0.126
+  --------------------------------------------------------------------------
+  data required time                                                0.126
+  data arrival time                                                -0.141
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.014
+
+
+  Startpoint: bist_counter_reg_3_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_3_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_3_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_3_/Q (DFFRPQX0P5A12TR)                0.103      0.103 r
+  U65/Y (OA21X0P5A12TR)                                  0.038      0.141 r
+  bist_counter_reg_3_/D (DFFRPQX0P5A12TR)                0.000      0.141 r
+  data arrival time                                                 0.141
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_3_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.005      0.126
+  data required time                                                0.126
+  --------------------------------------------------------------------------
+  data required time                                                0.126
+  data arrival time                                                -0.141
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.014
+
+
+  Startpoint: bist_counter_reg_4_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_4_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_4_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_4_/Q (DFFRPQX0P5A12TR)                0.098      0.098 r
+  U43/Y (AOI2XB1X0P5A12TR)                               0.042      0.140 r
+  bist_counter_reg_4_/D (DFFRPQX0P5A12TR)                0.000      0.140 r
+  data arrival time                                                 0.140
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_4_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.007      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.140
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.015
+
+
+  Startpoint: bist_counter_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: bist_counter_reg_6_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  bist_counter_reg_6_/CK (DFFRPQX0P5A12TR)               0.000      0.000 r
+  bist_counter_reg_6_/Q (DFFRPQX0P5A12TR)                0.103      0.103 r
+  U67/Y (OA21X0P5A12TR)                                  0.040      0.142 r
+  bist_counter_reg_6_/D (DFFRPQX0P5A12TR)                0.000      0.142 r
+  data arrival time                                                 0.142
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  bist_counter_reg_6_/CK (DFFRPQX0P5A12TR)               0.000      0.132 r
+  library hold time                                     -0.006      0.126
+  data required time                                                0.126
+  --------------------------------------------------------------------------
+  data required time                                                0.126
+  data arrival time                                                -0.142
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.016
+
+
+
+

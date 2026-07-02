@@ -1,0 +1,1824 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+### This is the script for optimizing the verilog
+#----------------------------------------------------------------------#
+#                        DESIGN DEFINITION                             #
+#----------------------------------------------------------------------#
+set design_name  mult
+mult
+set design_dir   "."
+.
+### EDIT $design_name.cstr.tcl for timing and other constraints!
+############## technology files #########################
+### can include multiple .db files in string.
+### Utah
+#set lib_name  "UofU_Digital_v1_2"
+#set lib_db    "UofU_Digital_v1_2.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/UofU_Digital_v1_2/"
+### set lib_pdb   physical db defs
+## UWashington 130nm:
+#set lib_name  "static184cg_1.5V_25C"
+#set lib_db    "static184cg_1.5V_25C.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/cg_lib13_v096/"
+##set lib_pdb   physical db defs
+## Artisan 130nm:
+#set lib_name  "typical"
+#set lib_db    "typical.db"
+#set lib_dir   "/uusoc/facility/cad_common/IBM/Artisan/8RF-1.2v/aci/sc-x/synopsys/"
+#set lib_pdb   "ibm13svt_8lm_2thick_3rf.pdb"
+## Artisan 65nm:
+set lib_name  "scadv12_cmos10sf_rvt_tt_1p0v_25c"
+scadv12_cmos10sf_rvt_tt_1p0v_25c
+set lib_db    "scadv12_cmos10sf_rvt_tt_1p0v_25c.db"
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set lib_dir   "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+##set lib_pdb
+############# custom library files #############################
+#set custom_cells ../lib/custom-cells.v
+#set custom_seq   ../lib/custom-sequentials.v
+################################################
+#            DC configuration variables
+# Milkyway related variables
+set mw_design_library $design_name.mw
+mult.mw
+#set mw_power_net   VDD
+#set mw_ground_net  VSS
+set mw_logic1_net  VDD
+VDD
+set mw_logic0_net  VSS
+VSS
+set mw_power_port  VDD
+VDD
+set mw_ground_port VSS
+VSS
+##set mw_tech_file /.../milkyway/tcbn90ghphvt_130a/techfiles/tsmcn90_7lm_6x6.tf
+##set mw_reference_library [list /../milkyway/tcbn90ghphvt_130a /../milkyway/tcbn90ghplvt_130a]
+# db and cache configuration
+set cache_read  {}
+Information: Variable 'cache_read' is obsolete and is being ignored. (INFO-100)
+set cache_write {}
+Information: Variable 'cache_write' is obsolete and is being ignored. (INFO-100)
+set allow_newer_db_files       true
+true
+set write_compressed_db_files  true
+true
+set sh_source_uses_search_path true
+true
+#################################################
+# Define checkpoint function
+proc checkpoint {name} {
+  echo "CPU-$name: [cputime -self -child]"
+  echo "MEM-$name: [mem]"
+  echo "CLK-$name: [clock seconds]"
+}
+#----------------------------------------------------------------------#
+#                             DESIGN SETUP                             #
+#----------------------------------------------------------------------#
+set search_path [concat  . $design_dir $lib_dir $search_path]
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+set search_path "$search_path ${synopsys_root}/libraries/syn"
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn
+set search_path "$search_path ${synopsys_root}/dw/sim_ver"
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+################################################################
+# DC library definitions
+set local_link_library [list ]
+set target_library $lib_db
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set synthetic_library "dw_foundation.sldb"
+dw_foundation.sldb
+set link_library [concat * $lib_db $synthetic_library]
+* scadv12_cmos10sf_rvt_tt_1p0v_25c.db dw_foundation.sldb
+if [info exists lib_pdb] {
+    set physical_library $lib_pdb
+} else {
+    set physical_library [list ]
+}
+set symbol_library [list ]
+################################################################
+if [info exists dc_shell_mode] {
+    set suppress_errors "$suppress_errors TRANS-1 TIM-111 TIM-164 OPT-109 UID-101 TIM-134 DDB-74"
+}
+ TRANS-1 TIM-111 TIM-164 OPT-109 UID-101 TIM-134 DDB-74
+checkpoint setup
+CPU-setup: 1
+MEM-setup: 66608
+CLK-setup: 1738567439
+#----------------------------------------------------------------------#
+#                        READ DB FROM RTLOPT                           #
+#----------------------------------------------------------------------#
+read_file -format ddc $design_name.rtlopt.ddc
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/gtech.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/standard.sldb'
+  Loading link library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'
+  Loading link library 'gtech'
+Reading ddc file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.ddc'.
+Loaded 1 design.
+Current design is 'mult'.
+mult
+checkpoint read
+CPU-read: 2
+MEM-read: 235112
+CLK-read: 1738567440
+current_design $design_name
+Current design is 'mult'.
+{mult}
+link
+
+  Linking design 'mult'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  mult                        /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.ddc
+  scadv12_cmos10sf_rvt_tt_1p0v_25c (library) /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+  dw_foundation.sldb (library) /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb
+
+1
+checkpoint link
+CPU-link: 2
+MEM-link: 235112
+CLK-link: 1738567440
+#----------------------------------------------------------------------#
+#                           READ CONSTRAINTS                           #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+#set formality_link_debug true
+set svf_file_records_change_names_changes true
+true
+set enable_dw_datapath_in_svf true
+true
+#set enable_ununiquify_in_svf true
+set hlo_write_svf_info true
+true
+set synlib_fmlink_output_verilog true
+true
+set enable_constant_propagation_in_svf true
+true
+set_svf $design_name.dcopt.svf
+1
+set_vsdc $design_name.dcopt.vsdc
+1
+current_design  $design_name
+Current design is 'mult'.
+{mult}
+source $design_name.cstr.tcl
+Current design is 'mult'.
+Using operating conditions 'tt_1p0v_25c' found in library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'.
+Error: extra positional option 'clock' (CMD-012)
+Warning: overriding result from previous dont_touch_network command on object CLK. (UID-1329)
+###source $design_name.tcl
+checkpoint cstr
+CPU-cstr: 2
+MEM-cstr: 235112
+CLK-cstr: 1738567440
+#----------------------------------------------------------------------#
+#                                COMPILE                               #
+#----------------------------------------------------------------------#
+#current_design $design_name
+#set ungroup_record_report_info true
+list_designs -show_file
+
+/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.ddc
+mult (*)
+1
+current_design $design_name
+Current design is 'mult'.
+{mult}
+echo "Start: [cputime -self -child]"
+Start: 2
+## Do retiming?
+set_balance_registers true
+1
+check_design
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5
+Date:        Mon Feb  3 00:24:00 2025
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               1
+    Cells do not drive (LINT-1)                                     1
+--------------------------------------------------------------------------------
+
+Warning: In design 'mult', cell 'B_2' does not drive any nets. (LINT-1)
+1
+## compile design
+compile -area_effort high -map_effort high -gate_clock
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | S-2021.06-DWBB_202106.5 |     *     |
+| Licensed DW Building Blocks        | S-2021.06-DWBB_202106.5 |     *     |
+============================================================================
+
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 172            |
+| Number of User Hierarchies                              | 0              |
+| Sequential Cell Count                                   | 160            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+Information: Retiming is enabled. SVF file must be used for formal verification. (OPT-1210)
+
+Information: There are 1 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Performing clock-gating with positive edge logic: 'integrated' and negative edge logic: 'or'. (PWR-1047)
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'mult'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'mult_DW01_sub_0'
+  Mapping 'mult_DW_mult_tc_0'
+  Mapping 'mult_DW_mult_tc_1'
+Information: Skipping clock gating on design mult_DW01_sub_0, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design mult_DW_mult_tc_0, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design mult_DW_mult_tc_1, since there are no registers. (PWR-806)
+Information: Performing clock-gating on design mult. (PWR-730)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+Information: Checking pipeline property of design mult. (RTDC-137)
+Information: design mult is not a pipeline. (RTDC-139)
+Information: Checkpoint guidance is generated in the .svf file. (INFO-122)
+  Retiming mult (top)
+Information: Added key list 'DesignWare' to design 'mult'. (DDB-72)
+  Preferred flip-flop is DFFQX1A12TR with setup = 0.02
+
+  Beginning minimum period retiming ...
+  ... minimum period retiming done.
+  Beginning final register move ...
+  ... final register move done.
+  Lower bound estimate = 0.62
+  Critical path length = 0.62
+  Clock correction = 0.50 (clock-to-Q delay = 0.48, setup = 0.02, uncertainty = 0.00)
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:03   10046.4      0.00       0.0       0.0                                0.00  
+    0:00:03   10046.4      0.00       0.0       0.0                                0.00  
+    0:00:03   10046.4      0.00       0.0       0.0                                0.00  
+    0:00:03   10046.4      0.00       0.0       0.0                                0.00  
+    0:00:03   10046.4      0.00       0.0       0.0                                0.00  
+    0:00:04    7815.6      0.00       0.0       0.0                                0.00  
+    0:00:04    7813.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7813.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7813.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7780.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7736.4      0.00       0.0       0.0                                0.00  
+    0:00:04    7756.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7752.6      0.00       0.0       0.0                                0.00  
+    0:00:04    7750.2      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+    0:00:04    7747.8      0.00       0.0       0.0                                0.00  
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+1
+#compile -area_effort high -power_effort high
+#compile -area_effort high -power_effort high -map_effort medium -ungroup_all
+#compile -area_effort high -power_effort high -map_effort high -ungroup_all -verify_effort high
+## guarantee naming consistency
+source namingrules.dc
+
+Design          Type    Object                  New Name
+--------------------------------------------------------------------------------
+mult            cell    sub_32/U2_1             sub_32_U2_1
+mult            cell    sub_32/U2_2             sub_32_U2_2
+mult            cell    sub_32/U2_3             sub_32_U2_3
+mult            cell    sub_32/U2_4             sub_32_U2_4
+mult            cell    sub_32/U2_5             sub_32_U2_5
+mult            cell    sub_32/U2_6             sub_32_U2_6
+mult            cell    sub_32/U2_7             sub_32_U2_7
+mult            cell    sub_32/U2_8             sub_32_U2_8
+mult            cell    sub_32/U2_9             sub_32_U2_9
+mult            cell    sub_32/U2_10            sub_32_U2_10
+mult            cell    sub_32/U2_11            sub_32_U2_11
+mult            cell    sub_32/U2_12            sub_32_U2_12
+mult            cell    sub_32/U2_13            sub_32_U2_13
+mult            cell    sub_32/U2_14            sub_32_U2_14
+mult            cell    sub_32/U2_15            sub_32_U2_15
+mult            cell    sub_32/U2_16            sub_32_U2_16
+mult            cell    sub_32/U2_17            sub_32_U2_17
+mult            cell    sub_32/U2_18            sub_32_U2_18
+mult            cell    sub_32/U2_19            sub_32_U2_19
+mult            cell    sub_32/U2_20            sub_32_U2_20
+mult            cell    sub_32/U2_21            sub_32_U2_21
+mult            cell    sub_32/U2_22            sub_32_U2_22
+mult            cell    sub_32/U2_23            sub_32_U2_23
+mult            cell    sub_32/U2_24            sub_32_U2_24
+mult            cell    sub_32/U2_25            sub_32_U2_25
+mult            cell    sub_32/U2_26            sub_32_U2_26
+mult            cell    sub_32/U2_27            sub_32_U2_27
+mult            cell    sub_32/U2_28            sub_32_U2_28
+mult            cell    sub_32/U2_29            sub_32_U2_29
+mult            cell    sub_32/U2_30            sub_32_U2_30
+mult            cell    mult_26/U122            mult_26_U122
+mult            cell    mult_26/U121            mult_26_U121
+mult            cell    mult_26/U120            mult_26_U120
+mult            cell    mult_26/U119            mult_26_U119
+mult            cell    mult_26/U118            mult_26_U118
+mult            cell    mult_26/U117            mult_26_U117
+mult            cell    mult_26/U116            mult_26_U116
+mult            cell    mult_26/U115            mult_26_U115
+mult            cell    mult_26/U114            mult_26_U114
+mult            cell    mult_26/U113            mult_26_U113
+mult            cell    mult_26/U112            mult_26_U112
+mult            cell    mult_26/U111            mult_26_U111
+mult            cell    mult_26/U110            mult_26_U110
+mult            cell    mult_26/U109            mult_26_U109
+mult            cell    mult_26/U108            mult_26_U108
+mult            cell    mult_26/U107            mult_26_U107
+mult            cell    mult_26/U106            mult_26_U106
+mult            cell    mult_26/U105            mult_26_U105
+mult            cell    mult_26/U104            mult_26_U104
+mult            cell    mult_26/U103            mult_26_U103
+mult            cell    mult_26/U102            mult_26_U102
+mult            cell    mult_26/U101            mult_26_U101
+mult            cell    mult_26/U100            mult_26_U100
+mult            cell    mult_26/U99             mult_26_U99
+mult            cell    mult_26/U98             mult_26_U98
+mult            cell    mult_26/U97             mult_26_U97
+mult            cell    mult_26/U96             mult_26_U96
+mult            cell    mult_26/U95             mult_26_U95
+mult            cell    mult_26/U94             mult_26_U94
+mult            cell    mult_26/U93             mult_26_U93
+mult            cell    mult_26/U92             mult_26_U92
+mult            cell    mult_26/U91             mult_26_U91
+mult            cell    mult_26/U90             mult_26_U90
+mult            cell    mult_26/U89             mult_26_U89
+mult            cell    mult_26/U88             mult_26_U88
+mult            cell    mult_26/U87             mult_26_U87
+mult            cell    mult_26/U86             mult_26_U86
+mult            cell    mult_26/U85             mult_26_U85
+mult            cell    mult_26/U84             mult_26_U84
+mult            cell    mult_26/U83             mult_26_U83
+mult            cell    mult_26/U82             mult_26_U82
+mult            cell    mult_26/U81             mult_26_U81
+mult            cell    mult_26/U78             mult_26_U78
+mult            cell    mult_26/U77             mult_26_U77
+mult            cell    mult_26/U76             mult_26_U76
+mult            cell    mult_26/U75             mult_26_U75
+mult            cell    mult_26/U74             mult_26_U74
+mult            cell    mult_26/U73             mult_26_U73
+mult            cell    mult_26/U72             mult_26_U72
+mult            cell    mult_26/U71             mult_26_U71
+mult            cell    mult_26/U70             mult_26_U70
+mult            cell    mult_26/U69             mult_26_U69
+mult            cell    mult_26/U68             mult_26_U68
+mult            cell    mult_26/U67             mult_26_U67
+mult            cell    mult_26/U66             mult_26_U66
+mult            cell    mult_26/U65             mult_26_U65
+mult            cell    mult_26/U64             mult_26_U64
+mult            cell    mult_26/U63             mult_26_U63
+mult            cell    mult_26/U62             mult_26_U62
+mult            cell    mult_26/U61             mult_26_U61
+mult            cell    mult_26/U60             mult_26_U60
+mult            cell    mult_26/U59             mult_26_U59
+mult            cell    mult_26/U58             mult_26_U58
+mult            cell    mult_26/U57             mult_26_U57
+mult            cell    mult_26/U56             mult_26_U56
+mult            cell    mult_26/U55             mult_26_U55
+mult            cell    mult_26/U54             mult_26_U54
+mult            cell    mult_26/U53             mult_26_U53
+mult            cell    mult_26/U52             mult_26_U52
+mult            cell    mult_26/U51             mult_26_U51
+mult            cell    mult_26/U50             mult_26_U50
+mult            cell    mult_26/U49             mult_26_U49
+mult            cell    mult_26/U48             mult_26_U48
+mult            cell    mult_26/U47             mult_26_U47
+mult            cell    mult_26/U46             mult_26_U46
+mult            cell    mult_26/U45             mult_26_U45
+mult            cell    mult_26/U44             mult_26_U44
+mult            cell    mult_26/U43             mult_26_U43
+mult            cell    mult_26/U42             mult_26_U42
+mult            cell    mult_26/U41             mult_26_U41
+mult            cell    mult_26/U40             mult_26_U40
+mult            cell    mult_26/U39             mult_26_U39
+mult            cell    mult_26/U38             mult_26_U38
+mult            cell    mult_26/U37             mult_26_U37
+mult            cell    mult_26/U36             mult_26_U36
+mult            cell    mult_26/U35             mult_26_U35
+mult            cell    mult_26/U34             mult_26_U34
+mult            cell    mult_26/U33             mult_26_U33
+mult            cell    mult_26/U32             mult_26_U32
+mult            cell    mult_26/U31             mult_26_U31
+mult            cell    mult_26/U30             mult_26_U30
+mult            cell    mult_26/U29             mult_26_U29
+mult            cell    mult_26/U28             mult_26_U28
+mult            cell    mult_26/U27             mult_26_U27
+mult            cell    mult_26/U26             mult_26_U26
+mult            cell    mult_26/U25             mult_26_U25
+mult            cell    mult_26/U24             mult_26_U24
+mult            cell    mult_26/U23             mult_26_U23
+mult            cell    mult_26/U22             mult_26_U22
+mult            cell    mult_26/U21             mult_26_U21
+mult            cell    mult_26/U20             mult_26_U20
+mult            cell    mult_26/U19             mult_26_U19
+mult            cell    mult_26/U18             mult_26_U18
+mult            cell    mult_26/U17             mult_26_U17
+mult            cell    mult_26/U16             mult_26_U16
+mult            cell    mult_26/U15             mult_26_U15
+mult            cell    mult_26/U14             mult_26_U14
+mult            cell    mult_26/U13             mult_26_U13
+mult            cell    mult_26/U12             mult_26_U12
+mult            cell    mult_26/U11             mult_26_U11
+mult            cell    mult_26/U10             mult_26_U10
+mult            cell    mult_26/U9              mult_26_U9
+mult            cell    mult_26/U8              mult_26_U8
+mult            cell    mult_26/U7              mult_26_U7
+mult            cell    mult_26/U6              mult_26_U6
+mult            cell    mult_26/U5              mult_26_U5
+mult            cell    mult_26/U4              mult_26_U4
+mult            cell    mult_26/U3              mult_26_U3
+mult            cell    mult_26/U2              mult_26_U2
+mult            cell    mult_29/U187            mult_29_U187
+mult            cell    mult_29/U186            mult_29_U186
+mult            cell    mult_29/U185            mult_29_U185
+mult            cell    mult_29/U184            mult_29_U184
+mult            cell    mult_29/U183            mult_29_U183
+mult            cell    mult_29/U182            mult_29_U182
+mult            cell    mult_29/U181            mult_29_U181
+mult            cell    mult_29/U180            mult_29_U180
+mult            cell    mult_29/U179            mult_29_U179
+mult            cell    mult_29/U178            mult_29_U178
+mult            cell    mult_29/U177            mult_29_U177
+mult            cell    mult_29/U176            mult_29_U176
+mult            cell    mult_29/U175            mult_29_U175
+mult            cell    mult_29/U174            mult_29_U174
+mult            cell    mult_29/U173            mult_29_U173
+mult            cell    mult_29/U172            mult_29_U172
+mult            cell    mult_29/U171            mult_29_U171
+mult            cell    mult_29/U170            mult_29_U170
+mult            cell    mult_29/U169            mult_29_U169
+mult            cell    mult_29/U168            mult_29_U168
+mult            cell    mult_29/U167            mult_29_U167
+mult            cell    mult_29/U166            mult_29_U166
+mult            cell    mult_29/U165            mult_29_U165
+mult            cell    mult_29/U164            mult_29_U164
+mult            cell    mult_29/U163            mult_29_U163
+mult            cell    mult_29/U162            mult_29_U162
+mult            cell    mult_29/U161            mult_29_U161
+mult            cell    mult_29/U160            mult_29_U160
+mult            cell    mult_29/U159            mult_29_U159
+mult            cell    mult_29/U158            mult_29_U158
+mult            cell    mult_29/U157            mult_29_U157
+mult            cell    mult_29/U156            mult_29_U156
+mult            cell    mult_29/U155            mult_29_U155
+mult            cell    mult_29/U154            mult_29_U154
+mult            cell    mult_29/U153            mult_29_U153
+mult            cell    mult_29/U152            mult_29_U152
+mult            cell    mult_29/U151            mult_29_U151
+mult            cell    mult_29/U150            mult_29_U150
+mult            cell    mult_29/U149            mult_29_U149
+mult            cell    mult_29/U148            mult_29_U148
+mult            cell    mult_29/U147            mult_29_U147
+mult            cell    mult_29/U146            mult_29_U146
+mult            cell    mult_29/U145            mult_29_U145
+mult            cell    mult_29/U144            mult_29_U144
+mult            cell    mult_29/U143            mult_29_U143
+mult            cell    mult_29/U142            mult_29_U142
+mult            cell    mult_29/U141            mult_29_U141
+mult            cell    mult_29/U140            mult_29_U140
+mult            cell    mult_29/U139            mult_29_U139
+mult            cell    mult_29/U136            mult_29_U136
+mult            cell    mult_29/U135            mult_29_U135
+mult            cell    mult_29/U134            mult_29_U134
+mult            cell    mult_29/U133            mult_29_U133
+mult            cell    mult_29/U132            mult_29_U132
+mult            cell    mult_29/U131            mult_29_U131
+mult            cell    mult_29/U129            mult_29_U129
+mult            cell    mult_29/U128            mult_29_U128
+mult            cell    mult_29/U127            mult_29_U127
+mult            cell    mult_29/U126            mult_29_U126
+mult            cell    mult_29/U125            mult_29_U125
+mult            cell    mult_29/U124            mult_29_U124
+mult            cell    mult_29/U123            mult_29_U123
+mult            cell    mult_29/U122            mult_29_U122
+mult            cell    mult_29/U121            mult_29_U121
+mult            cell    mult_29/U120            mult_29_U120
+mult            cell    mult_29/U119            mult_29_U119
+mult            cell    mult_29/U118            mult_29_U118
+mult            cell    mult_29/U116            mult_29_U116
+mult            cell    mult_29/U115            mult_29_U115
+mult            cell    mult_29/U114            mult_29_U114
+mult            cell    mult_29/U113            mult_29_U113
+mult            cell    mult_29/U112            mult_29_U112
+mult            cell    mult_29/U111            mult_29_U111
+mult            cell    mult_29/U110            mult_29_U110
+mult            cell    mult_29/U109            mult_29_U109
+mult            cell    mult_29/U108            mult_29_U108
+mult            cell    mult_29/U107            mult_29_U107
+mult            cell    mult_29/U105            mult_29_U105
+mult            cell    mult_29/U104            mult_29_U104
+mult            cell    mult_29/U103            mult_29_U103
+mult            cell    mult_29/U102            mult_29_U102
+mult            cell    mult_29/U101            mult_29_U101
+mult            cell    mult_29/U100            mult_29_U100
+mult            cell    mult_29/U99             mult_29_U99
+mult            cell    mult_29/U98             mult_29_U98
+mult            cell    mult_29/U96             mult_29_U96
+mult            cell    mult_29/U95             mult_29_U95
+mult            cell    mult_29/U94             mult_29_U94
+mult            cell    mult_29/U93             mult_29_U93
+mult            cell    mult_29/U92             mult_29_U92
+mult            cell    mult_29/U91             mult_29_U91
+mult            cell    mult_29/U89             mult_29_U89
+mult            cell    mult_29/U88             mult_29_U88
+mult            cell    mult_29/U87             mult_29_U87
+mult            cell    mult_29/U86             mult_29_U86
+mult            cell    mult_29/U84             mult_29_U84
+mult            cell    mult_29/U83             mult_29_U83
+mult            cell    mult_29/U81             mult_29_U81
+mult            cell    mult_29/U80             mult_29_U80
+mult            cell    mult_29/U79             mult_29_U79
+mult            cell    mult_29/U78             mult_29_U78
+mult            cell    mult_29/U77             mult_29_U77
+mult            cell    mult_29/U76             mult_29_U76
+mult            cell    mult_29/U75             mult_29_U75
+mult            cell    mult_29/U74             mult_29_U74
+mult            cell    mult_29/U73             mult_29_U73
+mult            cell    mult_29/U72             mult_29_U72
+mult            cell    mult_29/U71             mult_29_U71
+mult            cell    mult_29/U70             mult_29_U70
+mult            cell    mult_29/U69             mult_29_U69
+mult            cell    mult_29/U68             mult_29_U68
+mult            cell    mult_29/U67             mult_29_U67
+mult            cell    mult_29/U66             mult_29_U66
+mult            cell    mult_29/U65             mult_29_U65
+mult            cell    mult_29/U64             mult_29_U64
+mult            cell    mult_29/U63             mult_29_U63
+mult            cell    mult_29/U62             mult_29_U62
+mult            cell    mult_29/U61             mult_29_U61
+mult            cell    mult_29/U60             mult_29_U60
+mult            cell    mult_29/U59             mult_29_U59
+mult            cell    mult_29/U58             mult_29_U58
+mult            cell    mult_29/U57             mult_29_U57
+mult            cell    mult_29/U56             mult_29_U56
+mult            cell    mult_29/U55             mult_29_U55
+mult            cell    mult_29/U54             mult_29_U54
+mult            cell    mult_29/U53             mult_29_U53
+mult            cell    mult_29/U52             mult_29_U52
+mult            cell    sub_32/U2_31            sub_32_U2_31
+mult            net     sub_32/carry            sub_32_carry
+mult            net     sub_32/carry[31]        sub_32_carry[31]
+mult            net     sub_32/carry[30]        sub_32_carry[30]
+mult            net     sub_32/carry[29]        sub_32_carry[29]
+mult            net     sub_32/carry[28]        sub_32_carry[28]
+mult            net     sub_32/carry[27]        sub_32_carry[27]
+mult            net     sub_32/carry[26]        sub_32_carry[26]
+mult            net     sub_32/carry[25]        sub_32_carry[25]
+mult            net     sub_32/carry[24]        sub_32_carry[24]
+mult            net     sub_32/carry[23]        sub_32_carry[23]
+mult            net     sub_32/carry[22]        sub_32_carry[22]
+mult            net     sub_32/carry[21]        sub_32_carry[21]
+mult            net     sub_32/carry[20]        sub_32_carry[20]
+mult            net     sub_32/carry[19]        sub_32_carry[19]
+mult            net     sub_32/carry[18]        sub_32_carry[18]
+mult            net     sub_32/carry[17]        sub_32_carry[17]
+mult            net     sub_32/carry[16]        sub_32_carry[16]
+mult            net     sub_32/carry[15]        sub_32_carry[15]
+mult            net     sub_32/carry[14]        sub_32_carry[14]
+mult            net     sub_32/carry[13]        sub_32_carry[13]
+mult            net     sub_32/carry[12]        sub_32_carry[12]
+mult            net     sub_32/carry[11]        sub_32_carry[11]
+mult            net     sub_32/carry[10]        sub_32_carry[10]
+mult            net     sub_32/carry[9]         sub_32_carry[9]
+mult            net     sub_32/carry[8]         sub_32_carry[8]
+mult            net     sub_32/carry[7]         sub_32_carry[7]
+mult            net     sub_32/carry[6]         sub_32_carry[6]
+mult            net     sub_32/carry[5]         sub_32_carry[5]
+mult            net     sub_32/carry[4]         sub_32_carry[4]
+mult            net     sub_32/carry[3]         sub_32_carry[3]
+mult            net     sub_32/carry[2]         sub_32_carry[2]
+mult            net     sub_32/carry[1]         sub_32_carry[1]
+mult            net     mult_26/n331            mult_26_n331
+mult            net     mult_26/n330            mult_26_n330
+mult            net     mult_26/n329            mult_26_n329
+mult            net     mult_26/n328            mult_26_n328
+mult            net     mult_26/n327            mult_26_n327
+mult            net     mult_26/n326            mult_26_n326
+mult            net     mult_26/n325            mult_26_n325
+mult            net     mult_26/n324            mult_26_n324
+mult            net     mult_26/n323            mult_26_n323
+mult            net     mult_26/n322            mult_26_n322
+mult            net     mult_26/n321            mult_26_n321
+mult            net     mult_26/n320            mult_26_n320
+mult            net     mult_26/n319            mult_26_n319
+mult            net     mult_26/n318            mult_26_n318
+mult            net     mult_26/n317            mult_26_n317
+mult            net     mult_26/n316            mult_26_n316
+mult            net     mult_26/n315            mult_26_n315
+mult            net     mult_26/n314            mult_26_n314
+mult            net     mult_26/n313            mult_26_n313
+mult            net     mult_26/n312            mult_26_n312
+mult            net     mult_26/n311            mult_26_n311
+mult            net     mult_26/n310            mult_26_n310
+mult            net     mult_26/n309            mult_26_n309
+mult            net     mult_26/n308            mult_26_n308
+mult            net     mult_26/n307            mult_26_n307
+mult            net     mult_26/n306            mult_26_n306
+mult            net     mult_26/n305            mult_26_n305
+mult            net     mult_26/n304            mult_26_n304
+mult            net     mult_26/n303            mult_26_n303
+mult            net     mult_26/n302            mult_26_n302
+mult            net     mult_26/n301            mult_26_n301
+mult            net     mult_26/n300            mult_26_n300
+mult            net     mult_26/n299            mult_26_n299
+mult            net     mult_26/n298            mult_26_n298
+mult            net     mult_26/n297            mult_26_n297
+mult            net     mult_26/n295            mult_26_n295
+mult            net     mult_26/n294            mult_26_n294
+mult            net     mult_26/n293            mult_26_n293
+mult            net     mult_26/n292            mult_26_n292
+mult            net     mult_26/n291            mult_26_n291
+mult            net     mult_26/n290            mult_26_n290
+mult            net     mult_26/n289            mult_26_n289
+mult            net     mult_26/n288            mult_26_n288
+mult            net     mult_26/n287            mult_26_n287
+mult            net     mult_26/n286            mult_26_n286
+mult            net     mult_26/n285            mult_26_n285
+mult            net     mult_26/n284            mult_26_n284
+mult            net     mult_26/n283            mult_26_n283
+mult            net     mult_26/n282            mult_26_n282
+mult            net     mult_26/n281            mult_26_n281
+mult            net     mult_26/n280            mult_26_n280
+mult            net     mult_26/n279            mult_26_n279
+mult            net     mult_26/n278            mult_26_n278
+mult            net     mult_26/n277            mult_26_n277
+mult            net     mult_26/n276            mult_26_n276
+mult            net     mult_26/n275            mult_26_n275
+mult            net     mult_26/n274            mult_26_n274
+mult            net     mult_26/n273            mult_26_n273
+mult            net     mult_26/n272            mult_26_n272
+mult            net     mult_26/n271            mult_26_n271
+mult            net     mult_26/n270            mult_26_n270
+mult            net     mult_26/n269            mult_26_n269
+mult            net     mult_26/n268            mult_26_n268
+mult            net     mult_26/n267            mult_26_n267
+mult            net     mult_26/n266            mult_26_n266
+mult            net     mult_26/n265            mult_26_n265
+mult            net     mult_26/n264            mult_26_n264
+mult            net     mult_26/n263            mult_26_n263
+mult            net     mult_26/n262            mult_26_n262
+mult            net     mult_26/n261            mult_26_n261
+mult            net     mult_26/n260            mult_26_n260
+mult            net     mult_26/n259            mult_26_n259
+mult            net     mult_26/n258            mult_26_n258
+mult            net     mult_26/n257            mult_26_n257
+mult            net     mult_26/n256            mult_26_n256
+mult            net     mult_26/n255            mult_26_n255
+mult            net     mult_26/n254            mult_26_n254
+mult            net     mult_26/n253            mult_26_n253
+mult            net     mult_26/n252            mult_26_n252
+mult            net     mult_26/n251            mult_26_n251
+mult            net     mult_26/n250            mult_26_n250
+mult            net     mult_26/n249            mult_26_n249
+mult            net     mult_26/n248            mult_26_n248
+mult            net     mult_26/n247            mult_26_n247
+mult            net     mult_26/n246            mult_26_n246
+mult            net     mult_26/n245            mult_26_n245
+mult            net     mult_26/n244            mult_26_n244
+mult            net     mult_26/n243            mult_26_n243
+mult            net     mult_26/n242            mult_26_n242
+mult            net     mult_26/n241            mult_26_n241
+mult            net     mult_26/n240            mult_26_n240
+mult            net     mult_26/n239            mult_26_n239
+mult            net     mult_26/n238            mult_26_n238
+mult            net     mult_26/n237            mult_26_n237
+mult            net     mult_26/n236            mult_26_n236
+mult            net     mult_26/n235            mult_26_n235
+mult            net     mult_26/n234            mult_26_n234
+mult            net     mult_26/n233            mult_26_n233
+mult            net     mult_26/n232            mult_26_n232
+mult            net     mult_26/n231            mult_26_n231
+mult            net     mult_26/n230            mult_26_n230
+mult            net     mult_26/n229            mult_26_n229
+mult            net     mult_26/n228            mult_26_n228
+mult            net     mult_26/n227            mult_26_n227
+mult            net     mult_26/n226            mult_26_n226
+mult            net     mult_26/n225            mult_26_n225
+mult            net     mult_26/n224            mult_26_n224
+mult            net     mult_26/n223            mult_26_n223
+mult            net     mult_26/n222            mult_26_n222
+mult            net     mult_26/n221            mult_26_n221
+mult            net     mult_26/n220            mult_26_n220
+mult            net     mult_26/n219            mult_26_n219
+mult            net     mult_26/n218            mult_26_n218
+mult            net     mult_26/n217            mult_26_n217
+mult            net     mult_26/n216            mult_26_n216
+mult            net     mult_26/n215            mult_26_n215
+mult            net     mult_26/n214            mult_26_n214
+mult            net     mult_26/n213            mult_26_n213
+mult            net     mult_26/n212            mult_26_n212
+mult            net     mult_26/n211            mult_26_n211
+mult            net     mult_26/n210            mult_26_n210
+mult            net     mult_26/n209            mult_26_n209
+mult            net     mult_26/n208            mult_26_n208
+mult            net     mult_26/n207            mult_26_n207
+mult            net     mult_26/n206            mult_26_n206
+mult            net     mult_26/n205            mult_26_n205
+mult            net     mult_26/n204            mult_26_n204
+mult            net     mult_26/n203            mult_26_n203
+mult            net     mult_26/n202            mult_26_n202
+mult            net     mult_26/n201            mult_26_n201
+mult            net     mult_26/n200            mult_26_n200
+mult            net     mult_26/n199            mult_26_n199
+mult            net     mult_26/n198            mult_26_n198
+mult            net     mult_26/n197            mult_26_n197
+mult            net     mult_26/n196            mult_26_n196
+mult            net     mult_26/n195            mult_26_n195
+mult            net     mult_26/n194            mult_26_n194
+mult            net     mult_26/n193            mult_26_n193
+mult            net     mult_26/n192            mult_26_n192
+mult            net     mult_26/n191            mult_26_n191
+mult            net     mult_26/n190            mult_26_n190
+mult            net     mult_26/n189            mult_26_n189
+mult            net     mult_26/n188            mult_26_n188
+mult            net     mult_26/n187            mult_26_n187
+mult            net     mult_26/n186            mult_26_n186
+mult            net     mult_26/n185            mult_26_n185
+mult            net     mult_26/n184            mult_26_n184
+mult            net     mult_26/n183            mult_26_n183
+mult            net     mult_26/n182            mult_26_n182
+mult            net     mult_26/n181            mult_26_n181
+mult            net     mult_26/n180            mult_26_n180
+mult            net     mult_26/n179            mult_26_n179
+mult            net     mult_26/n178            mult_26_n178
+mult            net     mult_26/n177            mult_26_n177
+mult            net     mult_26/n176            mult_26_n176
+mult            net     mult_26/n175            mult_26_n175
+mult            net     mult_26/n174            mult_26_n174
+mult            net     mult_26/n173            mult_26_n173
+mult            net     mult_26/n172            mult_26_n172
+mult            net     mult_26/n171            mult_26_n171
+mult            net     mult_26/n170            mult_26_n170
+mult            net     mult_26/n169            mult_26_n169
+mult            net     mult_26/n168            mult_26_n168
+mult            net     mult_26/n167            mult_26_n167
+mult            net     mult_26/n166            mult_26_n166
+mult            net     mult_26/n165            mult_26_n165
+mult            net     mult_26/n164            mult_26_n164
+mult            net     mult_26/n163            mult_26_n163
+mult            net     mult_26/n162            mult_26_n162
+mult            net     mult_26/n161            mult_26_n161
+mult            net     mult_26/n160            mult_26_n160
+mult            net     mult_26/n159            mult_26_n159
+mult            net     mult_26/n158            mult_26_n158
+mult            net     mult_26/n157            mult_26_n157
+mult            net     mult_26/n156            mult_26_n156
+mult            net     mult_26/n155            mult_26_n155
+mult            net     mult_26/n154            mult_26_n154
+mult            net     mult_26/n153            mult_26_n153
+mult            net     mult_26/n152            mult_26_n152
+mult            net     mult_26/n151            mult_26_n151
+mult            net     mult_26/n150            mult_26_n150
+mult            net     mult_26/n149            mult_26_n149
+mult            net     mult_26/n148            mult_26_n148
+mult            net     mult_26/n147            mult_26_n147
+mult            net     mult_26/n146            mult_26_n146
+mult            net     mult_26/n145            mult_26_n145
+mult            net     mult_26/n144            mult_26_n144
+mult            net     mult_26/n143            mult_26_n143
+mult            net     mult_26/n142            mult_26_n142
+mult            net     mult_26/n141            mult_26_n141
+mult            net     mult_26/n140            mult_26_n140
+mult            net     mult_26/n139            mult_26_n139
+mult            net     mult_26/n138            mult_26_n138
+mult            net     mult_26/n137            mult_26_n137
+mult            net     mult_26/n136            mult_26_n136
+mult            net     mult_26/n135            mult_26_n135
+mult            net     mult_26/n134            mult_26_n134
+mult            net     mult_26/n133            mult_26_n133
+mult            net     mult_26/n132            mult_26_n132
+mult            net     mult_26/n131            mult_26_n131
+mult            net     mult_26/n130            mult_26_n130
+mult            net     mult_26/n129            mult_26_n129
+mult            net     mult_26/n128            mult_26_n128
+mult            net     mult_26/n127            mult_26_n127
+mult            net     mult_26/n125            mult_26_n125
+mult            net     mult_26/n124            mult_26_n124
+mult            net     mult_26/n123            mult_26_n123
+mult            net     mult_26/n122            mult_26_n122
+mult            net     mult_26/n121            mult_26_n121
+mult            net     mult_26/n120            mult_26_n120
+mult            net     mult_26/n119            mult_26_n119
+mult            net     mult_26/n118            mult_26_n118
+mult            net     mult_26/n117            mult_26_n117
+mult            net     mult_26/n116            mult_26_n116
+mult            net     mult_26/n115            mult_26_n115
+mult            net     mult_26/n114            mult_26_n114
+mult            net     mult_26/n113            mult_26_n113
+mult            net     mult_26/n112            mult_26_n112
+mult            net     mult_26/n111            mult_26_n111
+mult            net     mult_26/n110            mult_26_n110
+mult            net     mult_26/n109            mult_26_n109
+mult            net     mult_26/n108            mult_26_n108
+mult            net     mult_26/n107            mult_26_n107
+mult            net     mult_26/n106            mult_26_n106
+mult            net     mult_26/n105            mult_26_n105
+mult            net     mult_26/n104            mult_26_n104
+mult            net     mult_26/n103            mult_26_n103
+mult            net     mult_26/n102            mult_26_n102
+mult            net     mult_26/n101            mult_26_n101
+mult            net     mult_26/n100            mult_26_n100
+mult            net     mult_26/n99             mult_26_n99
+mult            net     mult_26/n98             mult_26_n98
+mult            net     mult_26/n97             mult_26_n97
+mult            net     mult_26/n96             mult_26_n96
+mult            net     mult_26/n95             mult_26_n95
+mult            net     mult_26/n94             mult_26_n94
+mult            net     mult_26/n93             mult_26_n93
+mult            net     mult_26/n92             mult_26_n92
+mult            net     mult_26/n91             mult_26_n91
+mult            net     mult_26/n90             mult_26_n90
+mult            net     mult_26/n89             mult_26_n89
+mult            net     mult_26/n88             mult_26_n88
+mult            net     mult_26/n87             mult_26_n87
+mult            net     mult_26/n86             mult_26_n86
+mult            net     mult_26/n85             mult_26_n85
+mult            net     mult_26/n84             mult_26_n84
+mult            net     mult_26/n83             mult_26_n83
+mult            net     mult_26/n82             mult_26_n82
+mult            net     mult_26/n81             mult_26_n81
+mult            net     mult_26/n80             mult_26_n80
+mult            net     mult_26/n79             mult_26_n79
+mult            net     mult_26/n78             mult_26_n78
+mult            net     mult_26/n77             mult_26_n77
+mult            net     mult_26/n76             mult_26_n76
+mult            net     mult_26/n75             mult_26_n75
+mult            net     mult_26/n74             mult_26_n74
+mult            net     mult_26/n73             mult_26_n73
+mult            net     mult_26/n72             mult_26_n72
+mult            net     mult_26/n71             mult_26_n71
+mult            net     mult_26/n70             mult_26_n70
+mult            net     mult_26/n69             mult_26_n69
+mult            net     mult_26/n68             mult_26_n68
+mult            net     mult_26/n67             mult_26_n67
+mult            net     mult_26/n66             mult_26_n66
+mult            net     mult_26/n65             mult_26_n65
+mult            net     mult_26/n64             mult_26_n64
+mult            net     mult_26/n63             mult_26_n63
+mult            net     mult_26/n62             mult_26_n62
+mult            net     mult_26/n61             mult_26_n61
+mult            net     mult_26/n60             mult_26_n60
+mult            net     mult_26/n59             mult_26_n59
+mult            net     mult_26/n58             mult_26_n58
+mult            net     mult_26/n57             mult_26_n57
+mult            net     mult_26/n56             mult_26_n56
+mult            net     mult_26/n55             mult_26_n55
+mult            net     mult_26/n54             mult_26_n54
+mult            net     mult_26/n53             mult_26_n53
+mult            net     mult_26/n52             mult_26_n52
+mult            net     mult_26/n51             mult_26_n51
+mult            net     mult_26/n50             mult_26_n50
+mult            net     mult_26/n49             mult_26_n49
+mult            net     mult_26/n48             mult_26_n48
+mult            net     mult_26/n47             mult_26_n47
+mult            net     mult_26/n46             mult_26_n46
+mult            net     mult_26/n45             mult_26_n45
+mult            net     mult_26/n44             mult_26_n44
+mult            net     mult_26/n43             mult_26_n43
+mult            net     mult_26/n42             mult_26_n42
+mult            net     mult_26/n41             mult_26_n41
+mult            net     mult_26/n40             mult_26_n40
+mult            net     mult_26/n39             mult_26_n39
+mult            net     mult_26/n38             mult_26_n38
+mult            net     mult_26/n37             mult_26_n37
+mult            net     mult_26/n36             mult_26_n36
+mult            net     mult_26/n35             mult_26_n35
+mult            net     mult_26/n34             mult_26_n34
+mult            net     mult_26/n33             mult_26_n33
+mult            net     mult_26/n32             mult_26_n32
+mult            net     mult_26/n31             mult_26_n31
+mult            net     mult_26/n30             mult_26_n30
+mult            net     mult_26/n29             mult_26_n29
+mult            net     mult_26/n28             mult_26_n28
+mult            net     mult_26/n27             mult_26_n27
+mult            net     mult_26/n26             mult_26_n26
+mult            net     mult_26/n25             mult_26_n25
+mult            net     mult_26/n24             mult_26_n24
+mult            net     mult_26/n23             mult_26_n23
+mult            net     mult_26/n22             mult_26_n22
+mult            net     mult_26/n21             mult_26_n21
+mult            net     mult_26/n20             mult_26_n20
+mult            net     mult_26/n19             mult_26_n19
+mult            net     mult_26/n18             mult_26_n18
+mult            net     mult_26/n17             mult_26_n17
+mult            net     mult_26/n16             mult_26_n16
+mult            net     mult_26/n15             mult_26_n15
+mult            net     mult_26/n14             mult_26_n14
+mult            net     mult_26/n13             mult_26_n13
+mult            net     mult_26/n12             mult_26_n12
+mult            net     mult_26/n11             mult_26_n11
+mult            net     mult_26/n10             mult_26_n10
+mult            net     mult_26/n9              mult_26_n9
+mult            net     mult_26/n8              mult_26_n8
+mult            net     mult_26/n7              mult_26_n7
+mult            net     mult_26/n6              mult_26_n6
+mult            net     mult_26/n5              mult_26_n5
+mult            net     mult_26/n4              mult_26_n4
+mult            net     mult_26/n3              mult_26_n3
+mult            net     mult_26/n2              mult_26_n2
+mult            net     mult_26/n1              mult_26_n1
+mult            net     mult_29/n426            mult_29_n426
+mult            net     mult_29/n425            mult_29_n425
+mult            net     mult_29/n424            mult_29_n424
+mult            net     mult_29/n423            mult_29_n423
+mult            net     mult_29/n422            mult_29_n422
+mult            net     mult_29/n421            mult_29_n421
+mult            net     mult_29/n420            mult_29_n420
+mult            net     mult_29/n419            mult_29_n419
+mult            net     mult_29/n418            mult_29_n418
+mult            net     mult_29/n417            mult_29_n417
+mult            net     mult_29/n416            mult_29_n416
+mult            net     mult_29/n415            mult_29_n415
+mult            net     mult_29/n414            mult_29_n414
+mult            net     mult_29/n413            mult_29_n413
+mult            net     mult_29/n412            mult_29_n412
+mult            net     mult_29/n411            mult_29_n411
+mult            net     mult_29/n410            mult_29_n410
+mult            net     mult_29/n409            mult_29_n409
+mult            net     mult_29/n408            mult_29_n408
+mult            net     mult_29/n407            mult_29_n407
+mult            net     mult_29/n406            mult_29_n406
+mult            net     mult_29/n405            mult_29_n405
+mult            net     mult_29/n404            mult_29_n404
+mult            net     mult_29/n403            mult_29_n403
+mult            net     mult_29/n402            mult_29_n402
+mult            net     mult_29/n401            mult_29_n401
+mult            net     mult_29/n400            mult_29_n400
+mult            net     mult_29/n399            mult_29_n399
+mult            net     mult_29/n398            mult_29_n398
+mult            net     mult_29/n397            mult_29_n397
+mult            net     mult_29/n396            mult_29_n396
+mult            net     mult_29/n395            mult_29_n395
+mult            net     mult_29/n394            mult_29_n394
+mult            net     mult_29/n393            mult_29_n393
+mult            net     mult_29/n392            mult_29_n392
+mult            net     mult_29/n391            mult_29_n391
+mult            net     mult_29/n390            mult_29_n390
+mult            net     mult_29/n389            mult_29_n389
+mult            net     mult_29/n388            mult_29_n388
+mult            net     mult_29/n387            mult_29_n387
+mult            net     mult_29/n386            mult_29_n386
+mult            net     mult_29/n385            mult_29_n385
+mult            net     mult_29/n384            mult_29_n384
+mult            net     mult_29/n383            mult_29_n383
+mult            net     mult_29/n382            mult_29_n382
+mult            net     mult_29/n381            mult_29_n381
+mult            net     mult_29/n380            mult_29_n380
+mult            net     mult_29/n379            mult_29_n379
+mult            net     mult_29/n378            mult_29_n378
+mult            net     mult_29/n377            mult_29_n377
+mult            net     mult_29/n376            mult_29_n376
+mult            net     mult_29/n375            mult_29_n375
+mult            net     mult_29/n374            mult_29_n374
+mult            net     mult_29/n373            mult_29_n373
+mult            net     mult_29/n372            mult_29_n372
+mult            net     mult_29/n371            mult_29_n371
+mult            net     mult_29/n370            mult_29_n370
+mult            net     mult_29/n369            mult_29_n369
+mult            net     mult_29/n367            mult_29_n367
+mult            net     mult_29/n366            mult_29_n366
+mult            net     mult_29/n365            mult_29_n365
+mult            net     mult_29/n364            mult_29_n364
+mult            net     mult_29/n363            mult_29_n363
+mult            net     mult_29/n362            mult_29_n362
+mult            net     mult_29/n361            mult_29_n361
+mult            net     mult_29/n360            mult_29_n360
+mult            net     mult_29/n359            mult_29_n359
+mult            net     mult_29/n358            mult_29_n358
+mult            net     mult_29/n357            mult_29_n357
+mult            net     mult_29/n356            mult_29_n356
+mult            net     mult_29/n355            mult_29_n355
+mult            net     mult_29/n354            mult_29_n354
+mult            net     mult_29/n353            mult_29_n353
+mult            net     mult_29/n352            mult_29_n352
+mult            net     mult_29/n351            mult_29_n351
+mult            net     mult_29/n350            mult_29_n350
+mult            net     mult_29/n349            mult_29_n349
+mult            net     mult_29/n348            mult_29_n348
+mult            net     mult_29/n347            mult_29_n347
+mult            net     mult_29/n346            mult_29_n346
+mult            net     mult_29/n345            mult_29_n345
+mult            net     mult_29/n344            mult_29_n344
+mult            net     mult_29/n343            mult_29_n343
+mult            net     mult_29/n342            mult_29_n342
+mult            net     mult_29/n341            mult_29_n341
+mult            net     mult_29/n340            mult_29_n340
+mult            net     mult_29/n339            mult_29_n339
+mult            net     mult_29/n338            mult_29_n338
+mult            net     mult_29/n337            mult_29_n337
+mult            net     mult_29/n336            mult_29_n336
+mult            net     mult_29/n335            mult_29_n335
+mult            net     mult_29/n334            mult_29_n334
+mult            net     mult_29/n333            mult_29_n333
+mult            net     mult_29/n332            mult_29_n332
+mult            net     mult_29/n331            mult_29_n331
+mult            net     mult_29/n330            mult_29_n330
+mult            net     mult_29/n329            mult_29_n329
+mult            net     mult_29/n328            mult_29_n328
+mult            net     mult_29/n327            mult_29_n327
+mult            net     mult_29/n325            mult_29_n325
+mult            net     mult_29/n324            mult_29_n324
+mult            net     mult_29/n323            mult_29_n323
+mult            net     mult_29/n322            mult_29_n322
+mult            net     mult_29/n321            mult_29_n321
+mult            net     mult_29/n320            mult_29_n320
+mult            net     mult_29/n319            mult_29_n319
+mult            net     mult_29/n318            mult_29_n318
+mult            net     mult_29/n317            mult_29_n317
+mult            net     mult_29/n316            mult_29_n316
+mult            net     mult_29/n315            mult_29_n315
+mult            net     mult_29/n314            mult_29_n314
+mult            net     mult_29/n313            mult_29_n313
+mult            net     mult_29/n312            mult_29_n312
+mult            net     mult_29/n311            mult_29_n311
+mult            net     mult_29/n310            mult_29_n310
+mult            net     mult_29/n309            mult_29_n309
+mult            net     mult_29/n308            mult_29_n308
+mult            net     mult_29/n307            mult_29_n307
+mult            net     mult_29/n306            mult_29_n306
+mult            net     mult_29/n305            mult_29_n305
+mult            net     mult_29/n304            mult_29_n304
+mult            net     mult_29/n303            mult_29_n303
+mult            net     mult_29/n302            mult_29_n302
+mult            net     mult_29/n301            mult_29_n301
+mult            net     mult_29/n300            mult_29_n300
+mult            net     mult_29/n299            mult_29_n299
+mult            net     mult_29/n298            mult_29_n298
+mult            net     mult_29/n297            mult_29_n297
+mult            net     mult_29/n296            mult_29_n296
+mult            net     mult_29/n295            mult_29_n295
+mult            net     mult_29/n294            mult_29_n294
+mult            net     mult_29/n293            mult_29_n293
+mult            net     mult_29/n292            mult_29_n292
+mult            net     mult_29/n291            mult_29_n291
+mult            net     mult_29/n290            mult_29_n290
+mult            net     mult_29/n289            mult_29_n289
+mult            net     mult_29/n288            mult_29_n288
+mult            net     mult_29/n287            mult_29_n287
+mult            net     mult_29/n286            mult_29_n286
+mult            net     mult_29/n285            mult_29_n285
+mult            net     mult_29/n284            mult_29_n284
+mult            net     mult_29/n283            mult_29_n283
+mult            net     mult_29/n282            mult_29_n282
+mult            net     mult_29/n281            mult_29_n281
+mult            net     mult_29/n280            mult_29_n280
+mult            net     mult_29/n279            mult_29_n279
+mult            net     mult_29/n278            mult_29_n278
+mult            net     mult_29/n277            mult_29_n277
+mult            net     mult_29/n276            mult_29_n276
+mult            net     mult_29/n275            mult_29_n275
+mult            net     mult_29/n274            mult_29_n274
+mult            net     mult_29/n273            mult_29_n273
+mult            net     mult_29/n272            mult_29_n272
+mult            net     mult_29/n271            mult_29_n271
+mult            net     mult_29/n270            mult_29_n270
+mult            net     mult_29/n269            mult_29_n269
+mult            net     mult_29/n268            mult_29_n268
+mult            net     mult_29/n267            mult_29_n267
+mult            net     mult_29/n266            mult_29_n266
+mult            net     mult_29/n265            mult_29_n265
+mult            net     mult_29/n264            mult_29_n264
+mult            net     mult_29/n263            mult_29_n263
+mult            net     mult_29/n262            mult_29_n262
+mult            net     mult_29/n261            mult_29_n261
+mult            net     mult_29/n260            mult_29_n260
+mult            net     mult_29/n259            mult_29_n259
+mult            net     mult_29/n258            mult_29_n258
+mult            net     mult_29/n257            mult_29_n257
+mult            net     mult_29/n256            mult_29_n256
+mult            net     mult_29/n255            mult_29_n255
+mult            net     mult_29/n254            mult_29_n254
+mult            net     mult_29/n253            mult_29_n253
+mult            net     mult_29/n252            mult_29_n252
+mult            net     mult_29/n251            mult_29_n251
+mult            net     mult_29/n250            mult_29_n250
+mult            net     mult_29/n249            mult_29_n249
+mult            net     mult_29/n248            mult_29_n248
+mult            net     mult_29/n247            mult_29_n247
+mult            net     mult_29/n246            mult_29_n246
+mult            net     mult_29/n245            mult_29_n245
+mult            net     mult_29/n244            mult_29_n244
+mult            net     mult_29/n243            mult_29_n243
+mult            net     mult_29/n242            mult_29_n242
+mult            net     mult_29/n241            mult_29_n241
+mult            net     mult_29/n240            mult_29_n240
+mult            net     mult_29/n239            mult_29_n239
+mult            net     mult_29/n238            mult_29_n238
+mult            net     mult_29/n237            mult_29_n237
+mult            net     mult_29/n236            mult_29_n236
+mult            net     mult_29/n235            mult_29_n235
+mult            net     mult_29/n234            mult_29_n234
+mult            net     mult_29/n233            mult_29_n233
+mult            net     mult_29/n232            mult_29_n232
+mult            net     mult_29/n231            mult_29_n231
+mult            net     mult_29/n230            mult_29_n230
+mult            net     mult_29/n229            mult_29_n229
+mult            net     mult_29/n228            mult_29_n228
+mult            net     mult_29/n227            mult_29_n227
+mult            net     mult_29/n226            mult_29_n226
+mult            net     mult_29/n225            mult_29_n225
+mult            net     mult_29/n224            mult_29_n224
+mult            net     mult_29/n223            mult_29_n223
+mult            net     mult_29/n222            mult_29_n222
+mult            net     mult_29/n221            mult_29_n221
+mult            net     mult_29/n220            mult_29_n220
+mult            net     mult_29/n219            mult_29_n219
+mult            net     mult_29/n218            mult_29_n218
+mult            net     mult_29/n217            mult_29_n217
+mult            net     mult_29/n216            mult_29_n216
+mult            net     mult_29/n215            mult_29_n215
+mult            net     mult_29/n214            mult_29_n214
+mult            net     mult_29/n213            mult_29_n213
+mult            net     mult_29/n212            mult_29_n212
+mult            net     mult_29/n211            mult_29_n211
+mult            net     mult_29/n210            mult_29_n210
+mult            net     mult_29/n209            mult_29_n209
+mult            net     mult_29/n208            mult_29_n208
+mult            net     mult_29/n207            mult_29_n207
+mult            net     mult_29/n206            mult_29_n206
+mult            net     mult_29/n205            mult_29_n205
+mult            net     mult_29/n204            mult_29_n204
+mult            net     mult_29/n203            mult_29_n203
+mult            net     mult_29/n202            mult_29_n202
+mult            net     mult_29/n201            mult_29_n201
+mult            net     mult_29/n200            mult_29_n200
+mult            net     mult_29/n199            mult_29_n199
+mult            net     mult_29/n198            mult_29_n198
+mult            net     mult_29/n197            mult_29_n197
+mult            net     mult_29/n196            mult_29_n196
+mult            net     mult_29/n195            mult_29_n195
+mult            net     mult_29/n194            mult_29_n194
+mult            net     mult_29/n193            mult_29_n193
+mult            net     mult_29/n192            mult_29_n192
+mult            net     mult_29/n191            mult_29_n191
+mult            net     mult_29/n190            mult_29_n190
+mult            net     mult_29/n189            mult_29_n189
+mult            net     mult_29/n188            mult_29_n188
+mult            net     mult_29/n187            mult_29_n187
+mult            net     mult_29/n186            mult_29_n186
+mult            net     mult_29/n185            mult_29_n185
+mult            net     mult_29/n184            mult_29_n184
+mult            net     mult_29/n183            mult_29_n183
+mult            net     mult_29/n182            mult_29_n182
+mult            net     mult_29/n181            mult_29_n181
+mult            net     mult_29/n180            mult_29_n180
+mult            net     mult_29/n179            mult_29_n179
+mult            net     mult_29/n177            mult_29_n177
+mult            net     mult_29/n176            mult_29_n176
+mult            net     mult_29/n175            mult_29_n175
+mult            net     mult_29/n174            mult_29_n174
+mult            net     mult_29/n173            mult_29_n173
+mult            net     mult_29/n172            mult_29_n172
+mult            net     mult_29/n171            mult_29_n171
+mult            net     mult_29/n170            mult_29_n170
+mult            net     mult_29/n169            mult_29_n169
+mult            net     mult_29/n168            mult_29_n168
+mult            net     mult_29/n167            mult_29_n167
+mult            net     mult_29/n166            mult_29_n166
+mult            net     mult_29/n165            mult_29_n165
+mult            net     mult_29/n164            mult_29_n164
+mult            net     mult_29/n163            mult_29_n163
+mult            net     mult_29/n162            mult_29_n162
+mult            net     mult_29/n161            mult_29_n161
+mult            net     mult_29/n160            mult_29_n160
+mult            net     mult_29/n159            mult_29_n159
+mult            net     mult_29/n158            mult_29_n158
+mult            net     mult_29/n157            mult_29_n157
+mult            net     mult_29/n156            mult_29_n156
+mult            net     mult_29/n155            mult_29_n155
+mult            net     mult_29/n154            mult_29_n154
+mult            net     mult_29/n153            mult_29_n153
+mult            net     mult_29/n151            mult_29_n151
+mult            net     mult_29/n150            mult_29_n150
+mult            net     mult_29/n149            mult_29_n149
+mult            net     mult_29/n148            mult_29_n148
+mult            net     mult_29/n147            mult_29_n147
+mult            net     mult_29/n146            mult_29_n146
+mult            net     mult_29/n145            mult_29_n145
+mult            net     mult_29/n144            mult_29_n144
+mult            net     mult_29/n143            mult_29_n143
+mult            net     mult_29/n142            mult_29_n142
+mult            net     mult_29/n141            mult_29_n141
+mult            net     mult_29/n140            mult_29_n140
+mult            net     mult_29/n139            mult_29_n139
+mult            net     mult_29/n138            mult_29_n138
+mult            net     mult_29/n137            mult_29_n137
+mult            net     mult_29/n136            mult_29_n136
+mult            net     mult_29/n135            mult_29_n135
+mult            net     mult_29/n134            mult_29_n134
+mult            net     mult_29/n133            mult_29_n133
+mult            net     mult_29/n132            mult_29_n132
+mult            net     mult_29/n131            mult_29_n131
+mult            net     mult_29/n129            mult_29_n129
+mult            net     mult_29/n128            mult_29_n128
+mult            net     mult_29/n127            mult_29_n127
+mult            net     mult_29/n126            mult_29_n126
+mult            net     mult_29/n125            mult_29_n125
+mult            net     mult_29/n124            mult_29_n124
+mult            net     mult_29/n123            mult_29_n123
+mult            net     mult_29/n122            mult_29_n122
+mult            net     mult_29/n121            mult_29_n121
+mult            net     mult_29/n120            mult_29_n120
+mult            net     mult_29/n119            mult_29_n119
+mult            net     mult_29/n118            mult_29_n118
+mult            net     mult_29/n117            mult_29_n117
+mult            net     mult_29/n116            mult_29_n116
+mult            net     mult_29/n115            mult_29_n115
+mult            net     mult_29/n114            mult_29_n114
+mult            net     mult_29/n113            mult_29_n113
+mult            net     mult_29/n111            mult_29_n111
+mult            net     mult_29/n110            mult_29_n110
+mult            net     mult_29/n109            mult_29_n109
+mult            net     mult_29/n108            mult_29_n108
+mult            net     mult_29/n107            mult_29_n107
+mult            net     mult_29/n106            mult_29_n106
+mult            net     mult_29/n105            mult_29_n105
+mult            net     mult_29/n104            mult_29_n104
+mult            net     mult_29/n103            mult_29_n103
+mult            net     mult_29/n102            mult_29_n102
+mult            net     mult_29/n101            mult_29_n101
+mult            net     mult_29/n100            mult_29_n100
+mult            net     mult_29/n99             mult_29_n99
+mult            net     mult_29/n97             mult_29_n97
+mult            net     mult_29/n96             mult_29_n96
+mult            net     mult_29/n95             mult_29_n95
+mult            net     mult_29/n94             mult_29_n94
+mult            net     mult_29/n93             mult_29_n93
+mult            net     mult_29/n92             mult_29_n92
+mult            net     mult_29/n91             mult_29_n91
+mult            net     mult_29/n90             mult_29_n90
+mult            net     mult_29/n89             mult_29_n89
+mult            net     mult_29/n87             mult_29_n87
+mult            net     mult_29/n86             mult_29_n86
+mult            net     mult_29/n85             mult_29_n85
+mult            net     mult_29/n84             mult_29_n84
+mult            net     mult_29/n83             mult_29_n83
+mult            net     mult_29/n81             mult_29_n81
+mult            net     mult_29/n80             mult_29_n80
+mult            net     mult_29/n79             mult_29_n79
+mult            net     mult_29/n78             mult_29_n78
+mult            net     mult_29/n77             mult_29_n77
+mult            net     mult_29/n76             mult_29_n76
+mult            net     mult_29/n75             mult_29_n75
+mult            net     mult_29/n74             mult_29_n74
+mult            net     mult_29/n73             mult_29_n73
+mult            net     mult_29/n72             mult_29_n72
+mult            net     mult_29/n71             mult_29_n71
+mult            net     mult_29/n70             mult_29_n70
+mult            net     mult_29/n69             mult_29_n69
+mult            net     mult_29/n68             mult_29_n68
+mult            net     mult_29/n67             mult_29_n67
+mult            net     mult_29/n66             mult_29_n66
+mult            net     mult_29/n65             mult_29_n65
+mult            net     mult_29/n64             mult_29_n64
+mult            net     mult_29/n63             mult_29_n63
+mult            net     mult_29/n62             mult_29_n62
+mult            net     mult_29/n61             mult_29_n61
+mult            net     mult_29/n60             mult_29_n60
+mult            net     mult_29/n59             mult_29_n59
+mult            net     mult_29/n58             mult_29_n58
+mult            net     mult_29/n57             mult_29_n57
+mult            net     mult_29/n56             mult_29_n56
+mult            net     mult_29/n55             mult_29_n55
+mult            net     mult_29/n54             mult_29_n54
+mult            net     mult_29/n53             mult_29_n53
+mult            net     mult_29/n52             mult_29_n52
+mult            net     mult_29/n51             mult_29_n51
+mult            net     n5                      n5100
+mult            net     n6                      n660
+mult            net     n7                      n710
+mult            net     n8                      n810
+mult            net     n9                      n990
+mult            net     n10                     n1000
+mult            net     n11                     n1100
+mult            net     n12                     n1200
+mult            net     n13                     n1300
+mult            net     n14                     n1400
+mult            net     n15                     n1500
+mult            net     n16                     n1600
+mult            net     n17                     n1700
+mult            net     n18                     n1800
+mult            net     n19                     n1900
+mult            net     n20                     n2000
+mult            net     n21                     n2100
+mult            net     n22                     n2200
+mult            net     n23                     n2300
+mult            net     n24                     n2400
+mult            net     n25                     n2500
+mult            net     n26                     n2600
+mult            net     n27                     n2700
+mult            net     n28                     n2800
+mult            net     n29                     n2900
+mult            net     n30                     n3000
+mult            net     n31                     n3100
+mult            net     n32                     n3200
+mult            net     n33                     n3300
+mult            net     n34                     n340
+mult            net     n35                     n350
+mult            net     n36                     n3600
+mult            net     n37                     n3700
+mult            net     n38                     n3800
+mult            net     n39                     n3900
+mult            net     n40                     n4000
+mult            net     n41                     n4100
+mult            net     n42                     n4200
+mult            net     n43                     n4300
+mult            net     n44                     n4400
+mult            net     n45                     n4500
+mult            net     n46                     n4600
+mult            net     n47                     n4700
+mult            net     n48                     n4800
+mult            net     n49                     n4900
+mult            net     n50                     n5000
+mult            net     n51                     n5110
+mult            net     n52                     n5200
+mult            net     n53                     n5300
+mult            net     n54                     n5400
+mult            net     n55                     n5500
+mult            net     n56                     n5600
+mult            net     n57                     n5700
+mult            net     n58                     n5800
+mult            net     n59                     n5900
+mult            net     n60                     n6010
+mult            net     n61                     n6110
+mult            net     n62                     n620
+mult            net     n63                     n630
+mult            net     n64                     n640
+mult            net     n65                     n650
+mult            net     n66                     n661
+mult            net     n67                     n670
+mult            net     n68                     n680
+mult            net     n69                     n690
+mult            net     n70                     n700
+mult            net     n71                     n711
+mult            net     n72                     n720
+mult            net     n73                     n730
+mult            net     n74                     n740
+mult            net     n75                     n750
+mult            net     n76                     n760
+mult            net     n77                     n770
+mult            net     n78                     n780
+mult            net     n79                     n790
+mult            net     n80                     n800
+mult            net     n81                     n811
+mult            net     n82                     n820
+mult            net     n83                     n830
+mult            net     n84                     n840
+mult            net     n85                     n850
+mult            net     n86                     n860
+mult            net     n87                     n870
+mult            net     n88                     n880
+mult            net     n89                     n890
+mult            net     n90                     n900
+mult            net     n91                     n910
+mult            net     n92                     n920
+mult            net     n93                     n930
+mult            net     n94                     n940
+mult            net     n95                     n950
+mult            net     n96                     n960
+mult            net     n97                     n970
+mult            net     n98                     n980
+mult            net     n99                     n991
+mult            net     n100                    n1001
+mult            net     n110                    n1101
+mult            net     n120                    n1201
+mult            net     n130                    n1301
+mult            net     n140                    n1401
+mult            net     n150                    n1501
+mult            net     n160                    n1601
+mult            net     n170                    n1701
+mult            net     n180                    n1801
+mult            net     n190                    n1901
+mult            net     n200                    n2001
+mult            net     n210                    n2101
+mult            net     n220                    n2201
+mult            net     n230                    n2301
+mult            net     n240                    n2401
+mult            net     n250                    n2501
+mult            net     n260                    n2601
+mult            net     n270                    n2701
+mult            net     n280                    n2801
+mult            net     n290                    n2901
+mult            net     n300                    n3001
+mult            net     n310                    n3101
+mult            net     n320                    n3201
+mult            net     n330                    n3301
+mult            net     n360                    n3601
+mult            net     n370                    n3701
+mult            net     n380                    n3801
+mult            net     n390                    n3901
+mult            net     n400                    n4001
+mult            net     n410                    n4101
+mult            net     n420                    n4201
+mult            net     n430                    n4301
+mult            net     n440                    n4401
+mult            net     n450                    n4501
+mult            net     n460                    n4601
+mult            net     n470                    n4701
+mult            net     n480                    n4801
+mult            net     n490                    n4901
+mult            net     n500                    n5001
+mult            net     n510                    n5101
+mult            net     n511                    n5111
+mult            net     n520                    n5201
+mult            net     n530                    n5301
+mult            net     n540                    n5401
+mult            net     n550                    n5501
+mult            net     n560                    n5601
+mult            net     n570                    n5701
+mult            net     n580                    n5801
+mult            net     n590                    n5901
+
+Design          Type    Object                  New Name
+--------------------------------------------------------------------------------
+1
+echo "End: [cputime -self -child]"
+End: 5
+checkpoint compile
+CPU-compile: 5
+MEM-compile: 235112
+CLK-compile: 1738567446
+check_design
+1
+#----------------------------------------------------------------------#
+#                           FINAL QOR REPORT                           #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+file delete $design_name.profile_post.out
+report_qor
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+
+  Timing Path Group 'clock'
+  -----------------------------------
+  Levels of Logic:               8.00
+  Critical Path Length:          1.10
+  Critical Path Slack:           1.40
+  Critical Path Clk Period:      2.64
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:               1262
+  Buf/Inv Cell Count:              50
+  Buf Cell Count:                  24
+  Inv Cell Count:                  26
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       910
+  Sequential Cell Count:          352
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:     4368.600075
+  Noncombinational Area:  3379.200134
+  Buf/Inv Area:            104.400001
+  Total Buffer Area:            57.60
+  Total Inverter Area:          46.80
+  Macro/Black Box Area:      0.000000
+  Net Area:             141074.061829
+  -----------------------------------
+  Cell Area:              7747.800209
+  Design Area:          148821.862038
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          1573
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: lab1-2.eng.utah.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    1.06
+  Logic Optimization:                  0.24
+  Mapping Optimization:                0.48
+  -----------------------------------------
+  Overall Compile Time:                3.76
+  Overall Compile Wall Clock Time:     6.21
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
+report_area
+ 
+****************************************
+Report : area
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+Library(s) Used:
+
+    scadv12_cmos10sf_rvt_tt_1p0v_25c (File: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db)
+
+Number of ports:                           66
+Number of nets:                          1573
+Number of cells:                         1263
+Number of combinational cells:            910
+Number of sequential cells:               352
+Number of macros/black boxes:               0
+Number of buf/inv:                         50
+Number of references:                      21
+
+Combinational area:               4368.600075
+Buf/Inv area:                      104.400001
+Noncombinational area:            3379.200134
+Macro/Black Box area:                0.000000
+Net Interconnect area:          141074.061829
+
+Total cell area:                  7747.800209
+Total area:                     148821.862038
+1
+report_timing -attributes -significant_digits 3
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: segmented
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                    Incr       Path      Attributes
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.003 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.103 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.201 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.201 r
+  data arrival time                                  1.201
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  --------------------------------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.201
+  --------------------------------------------------------------------------------
+  slack (MET)                                        1.403
+
+
+1
+report_constraints
+ 
+****************************************
+Report : constraint
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+
+                                                   Weighted
+    Group (max_delay/setup)      Cost     Weight     Cost
+    -----------------------------------------------------
+    clock                        0.00      1.00      0.00
+    default                      0.00      1.00      0.00
+    -----------------------------------------------------
+    max_delay/setup                                  0.00
+
+                              Total Neg  Critical
+    Group (critical_range)      Slack    Endpoints   Cost
+    -----------------------------------------------------
+    clock                        0.00         0      0.00
+    default                      0.00         0      0.00
+    -----------------------------------------------------
+    critical_range                                   0.00
+
+                                                   Weighted
+    Group (min_delay/hold)       Cost     Weight     Cost
+    -----------------------------------------------------
+    clock                        0.00      1.00      0.00
+    default                      0.00      1.00      0.00
+    -----------------------------------------------------
+    min_delay/hold                                   0.00
+
+
+    Constraint                                       Cost
+    -----------------------------------------------------
+    max_transition                                   0.00 (MET)
+    max_fanout                                       0.00 (MET)
+    max_capacitance                                  0.00 (MET)
+    max_delay/setup                                  0.00 (MET)
+    sequential_clock_pulse_width                     0.00 (MET)
+    critical_range                                   0.00 (MET)
+    min_delay/hold                                   0.00 (MET)
+    min_period                                       0.00 (MET)
+
+
+1
+checkpoint report
+CPU-report: 5
+MEM-report: 235112
+CLK-report: 1738567446
+#----------------------------------------------------------------------#
+#                                 WRITE                                #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+write -format ddc -hierarchy -output $design_name.dcopt.ddc
+Writing ddc file 'mult.dcopt.ddc'.
+1
+write -format verilog -hierarchy -output $design_name.dcopt.v
+Writing verilog file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.dcopt.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+write_sdc $design_name.dcopt.sdc
+1
+write_sdf -context verilog $design_name.dcopt.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.dcopt.sdf'. (WT-3)
+1
+redirect $design_name.dcopt.constraints { report_constraints -all_violators -verbose -significant_digits 3}
+redirect $design_name.dcopt.paths { report_timing -path end -delay max -max_paths 20 -nworst 100 -significant_digits 3}
+redirect $design_name.dcopt.fullpaths { report_timing -path full -delay max -max_paths 20 -nworst 100 -significant_digits 3}
+redirect $design_name.dcopt.area { report_area }
+redirect $design_name.dcopt.power { report_power }
+# write_mw_verilog -design $design_name $design_name.mw.v
+write_parasitics -format reduced -output $design_name.spef
+Information: Writing parasitics to file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.spef'. (WP-3)
+1
+checkpoint write
+CPU-write: 6
+MEM-write: 243112
+CLK-write: 1738567447
+exit
+
+Memory usage for this session 237 Mbytes.
+Memory usage for this session including child processes 237 Mbytes.
+CPU usage for this session 6 seconds ( 0.00 hours ).
+Elapsed time for this session 10 seconds ( 0.00 hours ).
+
+Thank you...

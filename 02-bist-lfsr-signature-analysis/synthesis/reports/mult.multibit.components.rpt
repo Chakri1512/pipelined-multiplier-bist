@@ -1,0 +1,213 @@
+ 
+****************************************
+Report : multibit
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue Mar 18 18:06:40 2025
+****************************************
+
+Attributes:
+    b - black box (unknown)
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    u - contains unmapped logic
+
+
+Multibit Component : RESULT_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+RESULT_reg[31]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[30]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[29]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[28]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[27]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[26]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[25]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[24]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[23]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[22]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[21]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[20]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[19]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[18]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[17]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[16]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[15]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[14]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[13]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[12]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[11]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[10]          **SEQGEN**                     0.00   1      n, u
+RESULT_reg[9]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[8]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[7]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[6]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[5]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[4]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[3]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[2]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[1]           **SEQGEN**                     0.00   1      n, u
+RESULT_reg[0]           **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 32 cells                                         0.00   32
+
+
+Multibit Component : stage1_a2_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+stage1_a2_reg[31]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[30]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[29]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[28]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[27]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[26]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[25]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[24]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[23]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[22]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[21]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[20]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[19]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[18]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[17]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[16]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[15]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[14]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[13]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[12]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[11]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[10]       **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[9]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[8]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[7]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[6]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[5]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[4]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[3]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[2]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[1]        **SEQGEN**                     0.00   1      n, u
+stage1_a2_reg[0]        **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 32 cells                                         0.00   32
+
+
+Multibit Component : stage2_ab_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+stage2_ab_reg[31]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[30]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[29]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[28]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[27]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[26]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[25]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[24]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[23]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[22]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[21]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[20]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[19]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[18]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[17]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[16]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[15]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[14]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[13]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[12]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[11]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[10]       **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[9]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[8]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[7]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[6]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[5]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[4]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[3]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[2]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[1]        **SEQGEN**                     0.00   1      n, u
+stage2_ab_reg[0]        **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 32 cells                                         0.00   32
+
+
+Multibit Component : stage3_res_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+stage3_res_reg[31]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[30]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[29]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[28]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[27]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[26]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[25]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[24]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[23]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[22]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[21]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[20]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[19]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[18]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[17]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[16]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[15]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[14]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[13]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[12]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[11]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[10]      **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[9]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[8]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[7]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[6]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[5]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[4]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[3]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[2]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[1]       **SEQGEN**                     0.00   1      n, u
+stage3_res_reg[0]       **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 32 cells                                         0.00   32
+
+
+Multibit Component : stage4_res_reg
+Cell                    Reference      Library         Area   Width  Attributes
+--------------------------------------------------------------------------------
+stage4_res_reg[31]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[30]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[29]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[28]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[27]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[26]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[25]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[24]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[23]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[22]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[21]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[20]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[19]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[18]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[17]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[16]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[15]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[14]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[13]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[12]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[11]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[10]      **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[9]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[8]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[7]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[6]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[5]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[4]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[3]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[2]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[1]       **SEQGEN**                     0.00   1      n, u
+stage4_res_reg[0]       **SEQGEN**                     0.00   1      n, u
+--------------------------------------------------------------------------------
+Total 32 cells                                         0.00   32
+
+
+Total 5 Multibit Components
+1

@@ -1,0 +1,31 @@
+report_timing -path end  -delay max -max_paths 10 -nworst 10 -sig 3 
+ 
+****************************************
+Report : timing
+        -path end
+        -delay max
+        -nworst 10
+        -max_paths 10
+Design : multmode
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:50:36 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+Endpoint                         Path Delay     Path Required     Slack
+------------------------------------------------------------------------
+a_out[9] (out)                     0.403 f           2.406        2.003
+a_out[8] (out)                     0.403 f           2.406        2.003
+a_out[7] (out)                     0.403 f           2.406        2.003
+a_out[6] (out)                     0.403 f           2.406        2.003
+a_out[5] (out)                     0.403 f           2.406        2.003
+a_out[4] (out)                     0.403 f           2.406        2.003
+a_out[3] (out)                     0.403 f           2.406        2.003
+a_out[2] (out)                     0.403 f           2.406        2.003
+a_out[1] (out)                     0.403 f           2.406        2.003
+a_out[0] (out)                     0.403 f           2.406        2.003
+
+
+

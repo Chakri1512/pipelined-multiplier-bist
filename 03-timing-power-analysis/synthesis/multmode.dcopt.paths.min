@@ -1,0 +1,41 @@
+report_timing -path end  -delay min -max_paths 10 -nworst 10 -sig 3 
+ 
+****************************************
+Report : timing
+        -path end
+        -delay min
+        -nworst 10
+        -max_paths 10
+Design : multmode
+Version: S-2021.06-SP5
+Date   : Sat May 10 16:50:50 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+Endpoint                         Path Delay     Path Required     Slack
+------------------------------------------------------------------------
+lfsr_a/shift_reg_reg_13_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_15_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_1_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_3_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_5_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_7_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_9_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_a/shift_reg_reg_11_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_b/shift_reg_reg_1_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+lfsr_b/shift_reg_reg_3_/D (DFFSQX0P5A12TR)
+                                   0.109 f           0.026        0.083
+
+
+

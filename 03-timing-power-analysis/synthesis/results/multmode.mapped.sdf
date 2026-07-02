@@ -1,0 +1,2659 @@
+(DELAYFILE
+(SDFVERSION "OVI 2.1")
+(DESIGN "multmode")
+(DATE "Sat May 10 16:50:50 2025")
+(VENDOR "scadv12_cmos10sf_rvt_tt_1p0v_25c")
+(PROGRAM "Synopsys Design Compiler cmos")
+(VERSION "S-2021.06-SP5")
+(DIVIDER /)
+(VOLTAGE 1.00:1.00:1.00)
+(PROCESS "tt_1p0v_25c")
+(TEMPERATURE 25.00:25.00:25.00)
+(TIMESCALE 1ns)
+(CELL
+  (CELLTYPE "multmode")
+  (INSTANCE)
+  (DELAY
+    (ABSOLUTE
+    (INTERCONNECT reset lfsr_b/U4/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_13_/Q lfsr_b/U3/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_15_/Q lfsr_b/U3/B (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_12_/Q lfsr_b/shift_reg_reg_13_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_13_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_13_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_8_/Q lfsr_b/shift_reg_reg_9_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_9_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_9_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_6_/Q lfsr_b/shift_reg_reg_7_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_7_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_7_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_4_/Q lfsr_b/shift_reg_reg_5_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_5_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_5_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_2_/Q lfsr_b/shift_reg_reg_3_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_3_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_3_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_0_/Q lfsr_b/shift_reg_reg_1_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_1_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_1_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_14_/Q lfsr_b/shift_reg_reg_15_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_15_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_15_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_10_/Q lfsr_b/shift_reg_reg_11_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_11_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U4/Y lfsr_b/shift_reg_reg_11_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_0_/Q lfsr_b/out_reg_0_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_0_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_1_/Q lfsr_b/out_reg_1_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_1_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_2_/Q lfsr_b/out_reg_2_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_2_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_3_/Q lfsr_b/out_reg_3_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_3_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_4_/Q lfsr_b/out_reg_4_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_4_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_5_/Q lfsr_b/out_reg_5_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_5_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_6_/Q lfsr_b/out_reg_6_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_6_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_7_/Q lfsr_b/out_reg_7_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_7_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_8_/Q lfsr_b/out_reg_8_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_8_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_9_/Q lfsr_b/out_reg_9_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_9_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_10_/Q lfsr_b/out_reg_10_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_10_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_11_/Q lfsr_b/out_reg_11_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_11_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_12_/Q lfsr_b/out_reg_12_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_12_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_13_/Q lfsr_b/out_reg_13_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_13_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_14_/Q lfsr_b/out_reg_14_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_14_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_15_/Q lfsr_b/out_reg_15_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/out_reg_15_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_13_/Q lfsr_b/shift_reg_reg_14_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_14_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_14_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_11_/Q lfsr_b/shift_reg_reg_12_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_12_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_12_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_9_/Q lfsr_b/shift_reg_reg_10_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_10_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_10_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_7_/Q lfsr_b/shift_reg_reg_8_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_8_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_8_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_5_/Q lfsr_b/shift_reg_reg_6_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_6_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_6_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_3_/Q lfsr_b/shift_reg_reg_4_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_4_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_4_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/shift_reg_reg_1_/Q lfsr_b/shift_reg_reg_2_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_2_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_2_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/U3/Y lfsr_b/shift_reg_reg_0_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_b/shift_reg_reg_0_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_b/shift_reg_reg_0_/R (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/U4/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_13_/Q lfsr_a/U3/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_15_/Q lfsr_a/U3/B (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_10_/Q lfsr_a/shift_reg_reg_11_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_11_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_11_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_8_/Q lfsr_a/shift_reg_reg_9_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_9_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_9_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_6_/Q lfsr_a/shift_reg_reg_7_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_7_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_7_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_4_/Q lfsr_a/shift_reg_reg_5_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_5_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_5_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_2_/Q lfsr_a/shift_reg_reg_3_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_3_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_3_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_0_/Q lfsr_a/shift_reg_reg_1_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_1_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_1_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_14_/Q lfsr_a/shift_reg_reg_15_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_15_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_15_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_12_/Q lfsr_a/shift_reg_reg_13_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_13_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U4/Y lfsr_a/shift_reg_reg_13_/SN (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_0_/Q lfsr_a/out_reg_0_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_0_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_1_/Q lfsr_a/out_reg_1_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_1_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_2_/Q lfsr_a/out_reg_2_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_2_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_3_/Q lfsr_a/out_reg_3_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_3_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_4_/Q lfsr_a/out_reg_4_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_4_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_5_/Q lfsr_a/out_reg_5_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_5_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_6_/Q lfsr_a/out_reg_6_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_6_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_7_/Q lfsr_a/out_reg_7_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_7_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_8_/Q lfsr_a/out_reg_8_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_8_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_9_/Q lfsr_a/out_reg_9_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_9_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_10_/Q lfsr_a/out_reg_10_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_10_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_11_/Q lfsr_a/out_reg_11_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_11_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_12_/Q lfsr_a/out_reg_12_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_12_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_13_/Q lfsr_a/out_reg_13_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_13_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_14_/Q lfsr_a/out_reg_14_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_14_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_15_/Q lfsr_a/out_reg_15_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/out_reg_15_/CK (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_13_/Q lfsr_a/shift_reg_reg_14_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_14_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_14_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_11_/Q lfsr_a/shift_reg_reg_12_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_12_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_12_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_9_/Q lfsr_a/shift_reg_reg_10_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_10_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_10_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_7_/Q lfsr_a/shift_reg_reg_8_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_8_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_8_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_5_/Q lfsr_a/shift_reg_reg_6_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_6_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_6_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_3_/Q lfsr_a/shift_reg_reg_4_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_4_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_4_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/shift_reg_reg_1_/Q lfsr_a/shift_reg_reg_2_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_2_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_2_/R (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/U3/Y lfsr_a/shift_reg_reg_0_/D (0.000:0.000:0.000))
+    (INTERCONNECT clk lfsr_a/shift_reg_reg_0_/CK (0.000:0.000:0.000))
+    (INTERCONNECT reset lfsr_a/shift_reg_reg_0_/R (0.000:0.000:0.000))
+    (INTERCONNECT testmode U102/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[12] U77/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_5_/Q U57/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[13] U39/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_6_/Q U35/A (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_0_/Q U34/A (0.000:0.000:0.000))
+    (INTERCONNECT U131/Y U133/A (0.000:0.000:0.000))
+    (INTERCONNECT U132/Y U133/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U133/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_15_/Q U132/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[15] U131/A (0.000:0.000:0.000))
+    (INTERCONNECT U128/Y U130/A (0.000:0.000:0.000))
+    (INTERCONNECT U129/Y U130/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U130/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_14_/Q U129/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[14] U128/A (0.000:0.000:0.000))
+    (INTERCONNECT U125/Y U127/A (0.000:0.000:0.000))
+    (INTERCONNECT U126/Y U127/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U127/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_13_/Q U126/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[13] U125/A (0.000:0.000:0.000))
+    (INTERCONNECT U77/Y U124/A (0.000:0.000:0.000))
+    (INTERCONNECT U123/Y U124/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U124/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_12_/Q U123/A (0.000:0.000:0.000))
+    (INTERCONNECT U119/Y U121/A (0.000:0.000:0.000))
+    (INTERCONNECT U120/Y U121/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U121/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_11_/Q U120/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[11] U119/A (0.000:0.000:0.000))
+    (INTERCONNECT U116/Y U118/A (0.000:0.000:0.000))
+    (INTERCONNECT U117/Y U118/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U118/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_10_/Q U117/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[10] U116/A (0.000:0.000:0.000))
+    (INTERCONNECT U113/Y U115/A (0.000:0.000:0.000))
+    (INTERCONNECT U114/Y U115/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U115/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_9_/Q U114/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[9] U113/A (0.000:0.000:0.000))
+    (INTERCONNECT U110/Y U112/A (0.000:0.000:0.000))
+    (INTERCONNECT U111/Y U112/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U112/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_8_/Q U111/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[8] U110/A (0.000:0.000:0.000))
+    (INTERCONNECT U107/Y U109/A (0.000:0.000:0.000))
+    (INTERCONNECT U108/Y U109/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U109/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_7_/Q U108/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[7] U107/A (0.000:0.000:0.000))
+    (INTERCONNECT U104/Y U106/A (0.000:0.000:0.000))
+    (INTERCONNECT U105/Y U106/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U106/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_6_/Q U105/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[6] U104/A (0.000:0.000:0.000))
+    (INTERCONNECT U101/Y U103/A (0.000:0.000:0.000))
+    (INTERCONNECT U57/Y U103/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U103/S0 (0.000:0.000:0.000))
+    (INTERCONNECT a_in[5] U101/A (0.000:0.000:0.000))
+    (INTERCONNECT U98/Y U100/A (0.000:0.000:0.000))
+    (INTERCONNECT U99/Y U100/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U100/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_4_/Q U99/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[4] U98/A (0.000:0.000:0.000))
+    (INTERCONNECT U95/Y U97/A (0.000:0.000:0.000))
+    (INTERCONNECT U96/Y U97/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U97/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_3_/Q U96/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[3] U95/A (0.000:0.000:0.000))
+    (INTERCONNECT U92/Y U94/A (0.000:0.000:0.000))
+    (INTERCONNECT U93/Y U94/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U94/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_2_/Q U93/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[2] U92/A (0.000:0.000:0.000))
+    (INTERCONNECT U89/Y U91/A (0.000:0.000:0.000))
+    (INTERCONNECT U90/Y U91/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U91/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_1_/Q U90/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[1] U89/A (0.000:0.000:0.000))
+    (INTERCONNECT U86/Y U88/A (0.000:0.000:0.000))
+    (INTERCONNECT U87/Y U88/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U88/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_a/out_reg_0_/Q U87/A (0.000:0.000:0.000))
+    (INTERCONNECT a_in[0] U86/A (0.000:0.000:0.000))
+    (INTERCONNECT U83/Y U85/A (0.000:0.000:0.000))
+    (INTERCONNECT U84/Y U85/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U85/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_15_/Q U84/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[15] U83/A (0.000:0.000:0.000))
+    (INTERCONNECT U80/Y U82/A (0.000:0.000:0.000))
+    (INTERCONNECT U81/Y U82/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U82/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_14_/Q U81/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[14] U80/A (0.000:0.000:0.000))
+    (INTERCONNECT U39/Y U79/A (0.000:0.000:0.000))
+    (INTERCONNECT U78/Y U79/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U79/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_13_/Q U78/A (0.000:0.000:0.000))
+    (INTERCONNECT U74/Y U76/A (0.000:0.000:0.000))
+    (INTERCONNECT U75/Y U76/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U76/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_12_/Q U75/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[12] U74/A (0.000:0.000:0.000))
+    (INTERCONNECT U71/Y U73/A (0.000:0.000:0.000))
+    (INTERCONNECT U72/Y U73/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U73/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_11_/Q U72/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[11] U71/A (0.000:0.000:0.000))
+    (INTERCONNECT U68/Y U70/A (0.000:0.000:0.000))
+    (INTERCONNECT U69/Y U70/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U70/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_10_/Q U69/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[10] U68/A (0.000:0.000:0.000))
+    (INTERCONNECT U65/Y U67/A (0.000:0.000:0.000))
+    (INTERCONNECT U66/Y U67/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U67/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_9_/Q U66/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[9] U65/A (0.000:0.000:0.000))
+    (INTERCONNECT U62/Y U64/A (0.000:0.000:0.000))
+    (INTERCONNECT U63/Y U64/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U64/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_8_/Q U63/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[8] U62/A (0.000:0.000:0.000))
+    (INTERCONNECT U59/Y U61/A (0.000:0.000:0.000))
+    (INTERCONNECT U60/Y U61/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U61/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_7_/Q U60/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[7] U59/A (0.000:0.000:0.000))
+    (INTERCONNECT U56/Y U58/A (0.000:0.000:0.000))
+    (INTERCONNECT U35/Y U58/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U58/S0 (0.000:0.000:0.000))
+    (INTERCONNECT b_in[6] U56/A (0.000:0.000:0.000))
+    (INTERCONNECT U53/Y U55/A (0.000:0.000:0.000))
+    (INTERCONNECT U54/Y U55/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U55/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_5_/Q U54/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[5] U53/A (0.000:0.000:0.000))
+    (INTERCONNECT U50/Y U52/A (0.000:0.000:0.000))
+    (INTERCONNECT U51/Y U52/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U52/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_4_/Q U51/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[4] U50/A (0.000:0.000:0.000))
+    (INTERCONNECT U47/Y U49/A (0.000:0.000:0.000))
+    (INTERCONNECT U48/Y U49/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U49/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_3_/Q U48/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[3] U47/A (0.000:0.000:0.000))
+    (INTERCONNECT U44/Y U46/A (0.000:0.000:0.000))
+    (INTERCONNECT U45/Y U46/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U46/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_2_/Q U45/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[2] U44/A (0.000:0.000:0.000))
+    (INTERCONNECT U41/Y U43/A (0.000:0.000:0.000))
+    (INTERCONNECT U42/Y U43/B (0.000:0.000:0.000))
+    (INTERCONNECT U36/Y U43/S0 (0.000:0.000:0.000))
+    (INTERCONNECT lfsr_b/out_reg_1_/Q U42/A (0.000:0.000:0.000))
+    (INTERCONNECT b_in[1] U41/A (0.000:0.000:0.000))
+    (INTERCONNECT U38/Y U40/A (0.000:0.000:0.000))
+    (INTERCONNECT U34/Y U40/B (0.000:0.000:0.000))
+    (INTERCONNECT U37/Y U40/S0 (0.000:0.000:0.000))
+    (INTERCONNECT b_in[0] U38/A (0.000:0.000:0.000))
+    (INTERCONNECT U102/Y U37/A (0.000:0.000:0.000))
+    (INTERCONNECT U102/Y U36/A (0.000:0.000:0.000))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE lfsr_b/U4)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.060:0.060:0.060) (0.067:0.067:0.067))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "XOR2X0P5A12TR")
+  (INSTANCE lfsr_b/U3)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b1 (IOPATH A Y (0.022:0.022:0.022) (0.016:0.016:0.016)))
+    (COND B == 1'b0 (IOPATH A Y (0.028:0.028:0.028) (0.029:0.029:0.029)))
+    (COND A == 1'b1 (IOPATH B Y (0.031:0.031:0.031) (0.025:0.025:0.025)))
+    ( COND A == 1'b0 (IOPATH B Y (0.038:0.038:0.038)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_13_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.116:0.116:0.116) (0.116:0.116:0.116))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.114:0.114:0.114) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.115:0.115:0.115) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.099:0.099:0.099) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.099:0.099:0.099) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_9_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_7_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_5_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_3_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_1_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_15_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.109:0.109:0.109) (0.111:0.111:0.111))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.108:0.108:0.108) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.093:0.093:0.093) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.093:0.093:0.093) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_11_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_0_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.083:0.083:0.083) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_1_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_2_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_3_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_4_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_5_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_6_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.083:0.083:0.083) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_7_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_8_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_9_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_10_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_11_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_12_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_13_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.032:0.032:0.032))
+    (SETUP (negedge D) (posedge CK) (0.037:0.037:0.037))
+    (HOLD (posedge D) (posedge CK) (-0.008:-0.008:-0.008))
+    (HOLD (negedge D) (posedge CK) (-0.005:-0.005:-0.005))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_14_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_b/out_reg_15_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.036:0.036:0.036))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_14_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.057:0.057:0.057))
+    (SETUP (negedge D) (posedge CK) (0.042:0.042:0.042))
+    (HOLD (posedge D) (posedge CK) (-0.008:-0.008:-0.008))
+    (HOLD (negedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_12_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_10_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_8_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_6_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_4_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_2_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_b/shift_reg_reg_0_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.058:0.058))
+    (SETUP (negedge D) (posedge CK) (0.040:0.042:0.042))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.006:-0.006))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE lfsr_a/U4)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.060:0.060:0.060) (0.067:0.067:0.067))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "XOR2X0P5A12TR")
+  (INSTANCE lfsr_a/U3)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b1 (IOPATH A Y (0.022:0.022:0.022) (0.016:0.016:0.016)))
+    (COND B == 1'b0 (IOPATH A Y (0.028:0.028:0.028) (0.029:0.029:0.029)))
+    (COND A == 1'b1 (IOPATH B Y (0.031:0.031:0.031) (0.025:0.025:0.025)))
+    ( COND A == 1'b0 (IOPATH B Y (0.038:0.038:0.038)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_11_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_9_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_7_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_5_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_3_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_1_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.108:0.108:0.108) (0.110:0.110:0.110))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.106:0.106:0.106) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.091:0.091:0.091) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_15_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.109:0.109:0.109) (0.111:0.111:0.111))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.107:0.107:0.107) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.108:0.108:0.108) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.093:0.093:0.093) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.093:0.093:0.093) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFSQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_13_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.116:0.116:0.116) (0.116:0.116:0.116))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (negedge SN) Q (0.114:0.114:0.114) ()))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (negedge SN) Q (0.115:0.115:0.115) ()))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (negedge SN) Q (0.099:0.099:0.099) ()))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (negedge SN) Q (0.099:0.099:0.099) ()))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.059:0.059:0.059))
+    (SETUP (negedge D) (posedge CK) (0.039:0.039:0.039))
+    (HOLD (posedge D) (posedge CK) (-0.010:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (0.005:0.005:0.005))
+    (SETUP (posedge SN) (posedge CK) (0.006:0.006:0.006))
+    (HOLD (posedge SN) (posedge CK) (0.035:0.035:0.035))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_0_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_1_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_2_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_3_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_4_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_5_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.083:0.083:0.083) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_6_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_7_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_8_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_9_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_10_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_11_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_12_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_13_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.032:0.032:0.032))
+    (SETUP (negedge D) (posedge CK) (0.037:0.037:0.037))
+    (HOLD (posedge D) (posedge CK) (-0.008:-0.008:-0.008))
+    (HOLD (negedge D) (posedge CK) (-0.005:-0.005:-0.005))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_14_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.035:0.035:0.035))
+    (HOLD (posedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (HOLD (negedge D) (posedge CK) (-0.003:-0.003:-0.003))
+  )
+)
+(CELL
+  (CELLTYPE "DFFQX0P5A12TR")
+  (INSTANCE lfsr_a/out_reg_15_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.084:0.084:0.084) (0.090:0.090:0.090))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.031:0.031:0.031))
+    (SETUP (negedge D) (posedge CK) (0.036:0.036:0.036))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_14_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.057:0.057:0.057))
+    (SETUP (negedge D) (posedge CK) (0.042:0.042:0.042))
+    (HOLD (posedge D) (posedge CK) (-0.008:-0.008:-0.008))
+    (HOLD (negedge D) (posedge CK) (-0.006:-0.006:-0.006))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_12_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_10_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_8_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_6_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_4_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_2_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.055:0.055))
+    (SETUP (negedge D) (posedge CK) (0.040:0.040:0.040))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.007:-0.007))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.004:-0.004))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "DFFRPQX0P5A12TR")
+  (INSTANCE lfsr_a/shift_reg_reg_0_)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH (posedge CK) Q (0.099:0.099:0.099) (0.109:0.109:0.109))
+    (COND D == 1'b0 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b1 && CK == 1'b0 (IOPATH (posedge R) Q () (0.080:0.080:0.080)))
+    (COND D == 1'b0 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    (COND D == 1'b1 && CK == 1'b1 (IOPATH (posedge R) Q () (0.072:0.072:0.072)))
+    )
+  )
+  (TIMINGCHECK
+    (PERIOD CK (0.300:0.300:0.300))
+    (SETUP (posedge D) (posedge CK) (0.055:0.058:0.058))
+    (SETUP (negedge D) (posedge CK) (0.040:0.042:0.042))
+    (HOLD (posedge D) (posedge CK) (-0.007:-0.010:-0.010))
+    (HOLD (negedge D) (posedge CK) (-0.004:-0.006:-0.006))
+    (SETUP (negedge R) (posedge CK) (0.045:0.045:0.045))
+    (HOLD (negedge R) (posedge CK) (0.022:0.022:0.022))
+  )
+)
+(CELL
+  (CELLTYPE "INVX3A12TR")
+  (INSTANCE U102)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.021:0.021:0.021) (0.019:0.019:0.019))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE U77)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.013:0.013:0.013) (0.014:0.014:0.014))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE U57)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.015:0.015:0.015) (0.017:0.017:0.017))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE U39)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.013:0.013:0.013) (0.014:0.014:0.014))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE U35)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.015:0.015:0.015) (0.017:0.017:0.017))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P5BA12TR")
+  (INSTANCE U34)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.015:0.015:0.015) (0.017:0.017:0.017))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U133)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U132)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U131)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U130)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U129)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U128)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U127)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U126)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U125)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U124)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.039:0.039:0.039) (0.033:0.033:0.033)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.039:0.039:0.039) (0.033:0.033:0.033)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U123)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U121)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U120)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U119)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U118)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U117)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U116)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U115)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U114)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U113)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U112)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U111)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U110)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U109)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U108)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U107)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U106)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U105)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U104)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U103)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.041:0.041:0.041) (0.034:0.034:0.034)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.041:0.041:0.041) (0.034:0.034:0.034)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U101)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U100)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U99)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U98)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U97)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U96)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U95)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U94)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U93)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U92)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U91)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U90)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U89)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U88)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U87)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U86)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U85)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U84)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U83)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U82)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U81)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U80)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U79)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.039:0.039:0.039) (0.033:0.033:0.033)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.039:0.039:0.039) (0.033:0.033:0.033)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U78)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U76)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U75)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U74)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U73)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U72)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U71)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U70)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U69)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U68)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U67)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U66)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U65)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U64)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U63)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U62)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U61)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U60)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U59)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U58)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.041:0.041:0.041) (0.034:0.034:0.034)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.041:0.041:0.041) (0.034:0.034:0.034)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U56)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U55)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U54)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U53)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U52)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U51)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U50)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U49)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U48)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U47)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U46)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U45)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U44)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U43)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.040:0.040:0.040) (0.033:0.033:0.033)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U42)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.014:0.014:0.014) (0.016:0.016:0.016))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U41)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "MXIT2X1A12TR")
+  (INSTANCE U40)
+  (DELAY
+    (ABSOLUTE
+    (COND B == 1'b0 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND B == 1'b1 && S0 == 1'b0 (IOPATH A Y (0.038:0.038:0.038) (0.032:0.032:0.032)))
+    (COND A == 1'b0 && S0 == 1'b1 (IOPATH B Y (0.041:0.041:0.041) (0.034:0.034:0.034)))
+    (COND A == 1'b1 && S0 == 1'b1 (IOPATH B Y (0.041:0.041:0.041) (0.034:0.034:0.034)))
+    (COND A == 1'b1 && B == 1'b0 (IOPATH S0 Y (0.038:0.038:0.038) (0.036:0.036:0.036)))
+    (COND A == 1'b0 && B == 1'b1 (IOPATH S0 Y (0.039:0.039:0.039) (0.030:0.030:0.030)))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX0P6BA12TR")
+  (INSTANCE U38)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.012:0.012:0.012) (0.013:0.013:0.013))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX6BA12TR")
+  (INSTANCE U37)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.025:0.025:0.025) (0.025:0.025:0.025))
+    )
+  )
+)
+(CELL
+  (CELLTYPE "INVX6BA12TR")
+  (INSTANCE U36)
+  (DELAY
+    (ABSOLUTE
+    (IOPATH A Y (0.025:0.025:0.025) (0.025:0.025:0.025))
+    )
+  )
+)
+)

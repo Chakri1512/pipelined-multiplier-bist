@@ -1,0 +1,4 @@
+report_power -nosplit 
+Warning: Command 'report_power' not supported within parallel_execute mode. (RPT-106)
+
+

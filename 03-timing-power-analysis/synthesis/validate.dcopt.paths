@@ -1,0 +1,41 @@
+report_timing -path end  -delay max -max_paths 10 -nworst 10 -sig 3 
+ 
+****************************************
+Report : timing
+        -path end
+        -delay max
+        -nworst 10
+        -max_paths 10
+Design : validate
+Version: S-2021.06-SP5
+Date   : Sat May 10 16:51:46 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+Endpoint                         Path Delay     Path Required     Slack
+------------------------------------------------------------------------
+bist_counter_reg_6_/D (DFFRPQX0P5A12TR)
+                                   0.343 r           0.344        0.001
+bist_counter_reg_7_/D (DFFRPQX0P5A12TR)
+                                   0.343 r           0.345        0.002
+bist_counter_reg_6_/D (DFFRPQX0P5A12TR)
+                                   0.339 r           0.344        0.005
+bist_counter_reg_6_/D (DFFRPQX0P5A12TR)
+                                   0.337 r           0.344        0.007
+bist_counter_reg_7_/D (DFFRPQX0P5A12TR)
+                                   0.338 r           0.345        0.007
+bist_counter_reg_7_/D (DFFRPQX0P5A12TR)
+                                   0.334 r           0.345        0.011
+bist_counter_reg_6_/D (DFFRPQX0P5A12TR)
+                                   0.332 r           0.344        0.012
+bist_counter_reg_6_/D (DFFRPQX0P5A12TR)
+                                   0.346 f           0.358        0.013
+bist_counter_reg_7_/D (DFFRPQX0P5A12TR)
+                                   0.330 r           0.345        0.015
+bist_counter_reg_6_/D (DFFRPQX0P5A12TR)
+                                   0.329 r           0.344        0.015
+
+
+

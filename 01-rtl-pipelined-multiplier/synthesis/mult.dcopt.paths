@@ -1,0 +1,59 @@
+ 
+****************************************
+Report : timing
+        -path end
+        -delay max
+        -nworst 100
+        -max_paths 20
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: segmented
+
+Endpoint                         Path Delay     Path Required     Slack
+------------------------------------------------------------------------
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.201 r           2.604        1.403
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.201 r           2.604        1.404
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.201 r           2.604        1.404
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.200 r           2.604        1.404
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.200 r           2.604        1.404
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.200 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.200 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.405
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.199 r           2.604        1.406
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.198 r           2.604        1.406
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.198 r           2.604        1.406
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.198 r           2.604        1.406
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.198 r           2.604        1.406
+clock_r_REG293_S1/D (DFFQX0P5A12TR)
+                                   1.198 r           2.604        1.406
+
+1

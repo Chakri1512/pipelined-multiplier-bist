@@ -1,0 +1,1014 @@
+report_timing -path full -delay max -max_paths 10 -nworst 10 -sig 3 
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 10
+        -max_paths 10
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue Mar 18 18:07:26 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U640/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U631/Y (AOI21X0P5A12TR)                 0.025      0.211 r
+  clock_r_REG273_S1/D (DFFQX0P5A12TR)     0.000      0.211 r
+  data arrival time                                  0.211
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG273_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.211
+  -----------------------------------------------------------
+  slack (MET)                                        0.506
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG274_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U331/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U330/Y (AOI21X0P5A12TR)                 0.025      0.211 r
+  clock_r_REG274_S1/D (DFFQX0P5A12TR)     0.000      0.211 r
+  data arrival time                                  0.211
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG274_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.211
+  -----------------------------------------------------------
+  slack (MET)                                        0.506
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U640/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U631/Y (AOI21X0P5A12TR)                 0.022      0.208 r
+  clock_r_REG273_S1/D (DFFQX0P5A12TR)     0.000      0.208 r
+  data arrival time                                  0.208
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG273_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.208
+  -----------------------------------------------------------
+  slack (MET)                                        0.509
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG274_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U331/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U330/Y (AOI21X0P5A12TR)                 0.022      0.208 r
+  clock_r_REG274_S1/D (DFFQX0P5A12TR)     0.000      0.208 r
+  data arrival time                                  0.208
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG274_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.208
+  -----------------------------------------------------------
+  slack (MET)                                        0.509
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U640/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U631/Y (AOI21X0P5A12TR)                 0.020      0.205 r
+  clock_r_REG273_S1/D (DFFQX0P5A12TR)     0.000      0.205 r
+  data arrival time                                  0.205
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG273_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.205
+  -----------------------------------------------------------
+  slack (MET)                                        0.511
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG274_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U331/Y (OAI21X0P5A12TR)                 0.036      0.185 f
+  U330/Y (AOI21X0P5A12TR)                 0.020      0.205 r
+  clock_r_REG274_S1/D (DFFQX0P5A12TR)     0.000      0.205 r
+  data arrival time                                  0.205
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG274_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.205
+  -----------------------------------------------------------
+  slack (MET)                                        0.511
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U640/Y (OAI21X0P5A12TR)                 0.031      0.180 f
+  U631/Y (AOI21X0P5A12TR)                 0.025      0.205 r
+  clock_r_REG273_S1/D (DFFQX0P5A12TR)     0.000      0.205 r
+  data arrival time                                  0.205
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG273_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.205
+  -----------------------------------------------------------
+  slack (MET)                                        0.512
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG274_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U331/Y (OAI21X0P5A12TR)                 0.031      0.180 f
+  U330/Y (AOI21X0P5A12TR)                 0.025      0.205 r
+  clock_r_REG274_S1/D (DFFQX0P5A12TR)     0.000      0.205 r
+  data arrival time                                  0.205
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG274_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.205
+  -----------------------------------------------------------
+  slack (MET)                                        0.512
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U640/Y (OAI21X0P5A12TR)                 0.031      0.180 f
+  U631/Y (AOI21X0P5A12TR)                 0.022      0.202 r
+  clock_r_REG273_S1/D (DFFQX0P5A12TR)     0.000      0.202 r
+  data arrival time                                  0.202
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG273_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.202
+  -----------------------------------------------------------
+  slack (MET)                                        0.514
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG274_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  RESET (in)                              0.004      0.104 f
+  U333/Y (NOR2X0P5A12TR)                  0.045      0.149 r
+  U331/Y (OAI21X0P5A12TR)                 0.031      0.180 f
+  U330/Y (AOI21X0P5A12TR)                 0.022      0.202 r
+  clock_r_REG274_S1/D (DFFQX0P5A12TR)     0.000      0.202 r
+  data arrival time                                  0.202
+
+  clock clock (rise edge)                 0.787      0.787
+  clock network delay (ideal)             0.000      0.787
+  clock uncertainty                      -0.039      0.748
+  clock_r_REG274_S1/CK (DFFQX0P5A12TR)    0.000      0.748 r
+  library setup time                     -0.031      0.716
+  data required time                                 0.716
+  -----------------------------------------------------------
+  data required time                                 0.716
+  data arrival time                                 -0.202
+  -----------------------------------------------------------
+  slack (MET)                                        0.514
+
+
+  Startpoint: clock_r_REG336_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[30] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG336_S2/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG336_S2/Q (DFFQX0P5A12TR)                    0.175      0.175 r
+  U796/Y (INVX0P5A12TR)                                  0.052      0.228 f
+  U329/Y (NOR2X0P5A12TR)                                 0.087      0.314 r
+  U355/Y (AND2X0P5A12TR)                                 0.083      0.397 r
+  RESULT[30] (out)                                       0.000      0.397 r
+  data arrival time                                                 0.397
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.397
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.251
+
+
+  Startpoint: clock_r_REG336_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[31] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG336_S2/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG336_S2/Q (DFFQX0P5A12TR)                    0.175      0.175 r
+  U796/Y (INVX0P5A12TR)                                  0.052      0.228 f
+  U329/Y (NOR2X0P5A12TR)                                 0.087      0.314 r
+  U1395/Y (AND2X0P5A12TR)                                0.081      0.395 r
+  RESULT[31] (out)                                       0.000      0.395 r
+  data arrival time                                                 0.395
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.395
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.253
+
+
+  Startpoint: clock_r_REG336_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[30] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG336_S2/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG336_S2/Q (DFFQX0P5A12TR)                    0.159      0.159 f
+  U796/Y (INVX0P5A12TR)                                  0.059      0.218 r
+  U329/Y (NOR2X0P5A12TR)                                 0.045      0.263 f
+  U355/Y (AND2X0P5A12TR)                                 0.075      0.337 f
+  RESULT[30] (out)                                       0.000      0.337 f
+  data arrival time                                                 0.337
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.337
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.310
+
+
+  Startpoint: clock_r_REG336_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[31] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG336_S2/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG336_S2/Q (DFFQX0P5A12TR)                    0.159      0.159 f
+  U796/Y (INVX0P5A12TR)                                  0.059      0.218 r
+  U329/Y (NOR2X0P5A12TR)                                 0.045      0.263 f
+  U1395/Y (AND2X0P5A12TR)                                0.070      0.333 f
+  RESULT[31] (out)                                       0.000      0.333 f
+  data arrival time                                                 0.333
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.333
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.315
+
+
+  Startpoint: clock_r_REG279_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[6] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG279_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG279_S1/Q (DFFQX0P5A12TR)                    0.106      0.106 r
+  U1285/Y (INVX0P8BA12TR)                                0.110      0.215 f
+  U1380/Y (AND2X0P5A12TR)                                0.100      0.315 f
+  RESULT[6] (out)                                        0.000      0.315 f
+  data arrival time                                                 0.315
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.315
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.333
+
+
+  Startpoint: clock_r_REG279_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[5] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG279_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG279_S1/Q (DFFQX0P5A12TR)                    0.106      0.106 r
+  U1285/Y (INVX0P8BA12TR)                                0.110      0.215 f
+  U1075/Y (AND2X0P5A12TR)                                0.100      0.315 f
+  RESULT[5] (out)                                        0.000      0.315 f
+  data arrival time                                                 0.315
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.315
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.333
+
+
+  Startpoint: clock_r_REG279_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[4] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG279_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG279_S1/Q (DFFQX0P5A12TR)                    0.106      0.106 r
+  U1285/Y (INVX0P8BA12TR)                                0.110      0.215 f
+  U1374/Y (AND2X0P5A12TR)                                0.100      0.315 f
+  RESULT[4] (out)                                        0.000      0.315 f
+  data arrival time                                                 0.315
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.315
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.333
+
+
+  Startpoint: clock_r_REG279_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[3] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG279_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG279_S1/Q (DFFQX0P5A12TR)                    0.106      0.106 r
+  U1285/Y (INVX0P8BA12TR)                                0.110      0.215 f
+  U1375/Y (AND2X0P5A12TR)                                0.100      0.315 f
+  RESULT[3] (out)                                        0.000      0.315 f
+  data arrival time                                                 0.315
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.315
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.333
+
+
+  Startpoint: clock_r_REG279_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[2] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG279_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG279_S1/Q (DFFQX0P5A12TR)                    0.106      0.106 r
+  U1285/Y (INVX0P8BA12TR)                                0.110      0.215 f
+  U1376/Y (AND2X0P5A12TR)                                0.100      0.315 f
+  RESULT[2] (out)                                        0.000      0.315 f
+  data arrival time                                                 0.315
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.315
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.333
+
+
+  Startpoint: clock_r_REG279_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: RESULT[1] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG279_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG279_S1/Q (DFFQX0P5A12TR)                    0.106      0.106 r
+  U1285/Y (INVX0P8BA12TR)                                0.110      0.215 f
+  U1074/Y (AND2X0P5A12TR)                                0.100      0.315 f
+  RESULT[1] (out)                                        0.000      0.315 f
+  data arrival time                                                 0.315
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  output external delay                                 -0.100      0.648
+  data required time                                                0.648
+  --------------------------------------------------------------------------
+  data required time                                                0.648
+  data arrival time                                                -0.315
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.333
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.553 f
+  U1225/S (ADDFX1A12TR)                                  0.083      0.636 r
+  U1223/S (ADDFX1A12TR)                                  0.075      0.711 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.711 f
+  data arrival time                                                 0.711
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.711
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.000
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.552 f
+  U1225/S (ADDFX1A12TR)                                  0.083      0.635 r
+  U1223/S (ADDFX1A12TR)                                  0.075      0.711 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.711 f
+  data arrival time                                                 0.711
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.711
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.001
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG407_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U558/Y (NAND2X0P5BA12TR)                               0.040      0.453 r
+  U1118/S (ADDFX1A12TR)                                  0.092      0.545 f
+  U1226/S (ADDFX1A12TR)                                  0.089      0.635 r
+  U1227/S (ADDFX1A12TR)                                  0.075      0.710 f
+  mult_29_clock_r_REG407_S2/D (DFFQX0P5A12TR)            0.000      0.710 f
+  data arrival time                                                 0.710
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG407_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.710
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.001
+
+
+  Startpoint: mult_29_clock_r_REG465_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: sub_32_clock_r_REG352_S3
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  mult_29_clock_r_REG465_S2/CK (DFFQX1A12TR)             0.000      0.000 r
+  mult_29_clock_r_REG465_S2/Q (DFFQX1A12TR)              0.080      0.080 r
+  U1165/Y (NOR2X1A12TR)                                  0.014      0.093 f
+  U361/Y (OAI2XB1X1A12TR)                                0.029      0.122 r
+  U332/CO (ADDFX1P4A12TR)                                0.052      0.175 r
+  U308/Y (AO1B2X2A12TR)                                  0.033      0.207 r
+  U309/CO (ADDFX1A12TR)                                  0.049      0.256 r
+  U1169/CO (ADDFX1A12TR)                                 0.050      0.306 r
+  U681/CO (ADDFX1A12TR)                                  0.050      0.356 r
+  U1174/CO (ADDFX1A12TR)                                 0.050      0.406 r
+  U1170/CO (ADDFX1A12TR)                                 0.050      0.456 r
+  U1183/CO (ADDFX1A12TR)                                 0.050      0.506 r
+  U1186/CO (ADDFX1A12TR)                                 0.050      0.555 r
+  U321/CO (ADDFX1P4A12TR)                                0.049      0.604 r
+  U1410/S (ADDFX1A12TR)                                  0.075      0.680 f
+  U389/Y (AND2X1P4A12TR)                                 0.032      0.711 f
+  sub_32_clock_r_REG352_S3/D (DFFQX0P5A12TR)             0.000      0.711 f
+  data arrival time                                                 0.711
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  sub_32_clock_r_REG352_S3/CK (DFFQX0P5A12TR)            0.000      0.748 r
+  library setup time                                    -0.035      0.713
+  data required time                                                0.713
+  --------------------------------------------------------------------------
+  data required time                                                0.713
+  data arrival time                                                -0.711
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.001
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG407_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U558/Y (NAND2X0P5BA12TR)                               0.040      0.453 r
+  U1118/S (ADDFX1A12TR)                                  0.092      0.545 f
+  U1226/S (ADDFX1A12TR)                                  0.089      0.635 r
+  U1227/S (ADDFX1A12TR)                                  0.075      0.710 f
+  mult_29_clock_r_REG407_S2/D (DFFQX0P5A12TR)            0.000      0.710 f
+  data arrival time                                                 0.710
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG407_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.710
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.001
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.553 f
+  U1225/S (ADDFX1A12TR)                                  0.081      0.634 r
+  U1223/S (ADDFX1A12TR)                                  0.075      0.709 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.709 f
+  data arrival time                                                 0.709
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.709
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.002
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.553 f
+  U1225/S (ADDFX1A12TR)                                  0.083      0.636 r
+  U1223/S (ADDFX1A12TR)                                  0.074      0.709 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.709 f
+  data arrival time                                                 0.709
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.709
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.002
+
+
+  Startpoint: mult_29_clock_r_REG465_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: sub_32_clock_r_REG300_S3
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  mult_29_clock_r_REG465_S2/CK (DFFQX1A12TR)             0.000      0.000 r
+  mult_29_clock_r_REG465_S2/Q (DFFQX1A12TR)              0.080      0.080 r
+  U1165/Y (NOR2X1A12TR)                                  0.014      0.093 f
+  U361/Y (OAI2XB1X1A12TR)                                0.029      0.122 r
+  U332/CO (ADDFX1P4A12TR)                                0.052      0.175 r
+  U308/Y (AO1B2X2A12TR)                                  0.033      0.207 r
+  U309/CO (ADDFX1A12TR)                                  0.049      0.256 r
+  U1169/CO (ADDFX1A12TR)                                 0.050      0.306 r
+  U681/CO (ADDFX1A12TR)                                  0.050      0.356 r
+  U1174/CO (ADDFX1A12TR)                                 0.050      0.406 r
+  U1170/CO (ADDFX1A12TR)                                 0.050      0.456 r
+  U1183/S (ADDFX1A12TR)                                  0.074      0.530 f
+  U973/Y (INVX0P5BA12TR)                                 0.015      0.545 r
+  U974/Y (OR2X0P7A12TR)                                  0.037      0.581 r
+  U392/Y (NOR2X1A12TR)                                   0.017      0.599 f
+  U1172/Y (NOR2X1A12TR)                                  0.030      0.629 r
+  U1175/Y (NAND2X1BA12TR)                                0.021      0.649 f
+  U885/Y (OA21X1A12TR)                                   0.060      0.709 f
+  sub_32_clock_r_REG300_S3/D (DFFQX0P5A12TR)             0.000      0.709 f
+  data arrival time                                                 0.709
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  sub_32_clock_r_REG300_S3/CK (DFFQX0P5A12TR)            0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.709
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.002
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.552 f
+  U1225/S (ADDFX1A12TR)                                  0.081      0.634 r
+  U1223/S (ADDFX1A12TR)                                  0.075      0.709 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.709 f
+  data arrival time                                                 0.709
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.709
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.002
+
+
+  Startpoint: clock_r_REG463_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: mult_29_clock_r_REG405_S2
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG463_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG463_S1/Q (DFFQX1A12TR)                      0.121      0.121 r
+  U1082/Y (INVX2A12TR)                                   0.040      0.161 f
+  U310/Y (XNOR2X0P7A12TR)                                0.050      0.211 f
+  U908/Y (INVX1P7BA12TR)                                 0.041      0.252 r
+  U606/Y (NAND2X1BA12TR)                                 0.071      0.323 f
+  U665/Y (OA22X0P5A12TR)                                 0.090      0.413 f
+  U560/Y (XNOR2X0P7A12TR)                                0.044      0.457 r
+  U1222/S (ADDFX1A12TR)                                  0.096      0.552 f
+  U1225/S (ADDFX1A12TR)                                  0.083      0.635 r
+  U1223/S (ADDFX1A12TR)                                  0.074      0.709 f
+  mult_29_clock_r_REG405_S2/D (DFFQX0P5A12TR)            0.000      0.709 f
+  data arrival time                                                 0.709
+
+  clock clock (rise edge)                                0.787      0.787
+  clock network delay (ideal)                            0.000      0.787
+  clock uncertainty                                     -0.039      0.748
+  mult_29_clock_r_REG405_S2/CK (DFFQX0P5A12TR)           0.000      0.748 r
+  library setup time                                    -0.036      0.711
+  data required time                                                0.711
+  --------------------------------------------------------------------------
+  data required time                                                0.711
+  data arrival time                                                -0.709
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.002
+
+
+
+

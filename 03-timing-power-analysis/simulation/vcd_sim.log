@@ -1,0 +1,667 @@
+Reading pref.tcl
+
+# 10.6e_2
+
+# vsim -c work.tb_vcd -do "run -all; quit" 
+# Start time: 21:35:20 on May 06,2025
+# //  Questa Sim-64
+# //  Version 10.6e_2 linux_x86_64 Nov 20 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.chip_tb(fast)
+# Loading work.chip(fast)
+# Loading work.multmode(fast)
+# Loading work.BUFX2A12TR(fast)
+# Loading work.AO22X0P5A12TR(fast)
+# Loading work.AO22X1A12TR(fast)
+# Loading work.INVX0P5BA12TR(fast)
+# Loading work.INVX1P7A12TR(fast)
+# Loading work.lfsr16_multmode_1(fast)
+# Loading work.DFFRPQX0P5A12TR(fast)
+# Loading work.DFFQX0P5A12TR(fast)
+# Loading work.DFFSQX0P5A12TR(fast)
+# Loading work.XOR2X0P5A12TR(fast)
+# Loading work.lfsr16_multmode_0(fast)
+# Loading work.mult(fast)
+# Loading work.DFFQX2A12TR(fast)
+# Loading work.DFFQX1A12TR(fast)
+# Loading work.DFFQNX0P5A12TR(fast)
+# Loading work.DFFQNX1A12TR(fast)
+# Loading work.DFFQX3A12TR(fast)
+# Loading work.AND2X1A12TR(fast)
+# Loading work.XOR3X0P7A12TR(fast)
+# Loading work.XNOR2X0P7A12TR(fast)
+# Loading work.XOR2X0P7A12TR(fast)
+# Loading work.OAI22X1A12TR(fast)
+# Loading work.NAND2X3BA12TR(fast)
+# Loading work.INVX3A12TR(fast)
+# Loading work.NAND2X2BA12TR(fast)
+# Loading work.NOR2BX1A12TR(fast)
+# Loading work.NOR2X1A12TR(fast)
+# Loading work.XOR2X1A12TR(fast)
+# Loading work.XNOR2X1A12TR(fast)
+# Loading work.MXIT2X1A12TR(fast)
+# Loading work.BUFX5A12TR(fast)
+# Loading work.NAND2BX1A12TR(fast)
+# Loading work.NOR2X2MA12TR(fast)
+# Loading work.NOR2X1MA12TR(fast)
+# Loading work.NAND2X1BA12TR(fast)
+# Loading work.NOR2X3A12TR(fast)
+# Loading work.NAND2X0P7BA12TR(fast)
+# Loading work.BUFHX1P7A12TR(fast)
+# Loading work.NAND3X1MA12TR(fast)
+# Loading work.INVX2A12TR(fast)
+# Loading work.NAND2XBX3A12TR(fast)
+# Loading work.XOR2X3A12TR(fast)
+# Loading work.NOR2X3MA12TR(fast)
+# Loading work.OAI21X2A12TR(fast)
+# Loading work.AOI222X1A12TR(fast)
+# Loading work.XOR2X2A12TR(fast)
+# Loading work.XNOR2X2A12TR(fast)
+# Loading work.NAND2X3A12TR(fast)
+# Loading work.BUFX2P5A12TR(fast)
+# Loading work.BUFHX3A12TR(fast)
+# Loading work.INVX4A12TR(fast)
+# Loading work.INVX5A12TR(fast)
+# Loading work.INVX7P5A12TR(fast)
+# Loading work.INVX2BA12TR(fast)
+# Loading work.NAND2BX2A12TR(fast)
+# Loading work.AND2X6A12TR(fast)
+# Loading work.OR2X8A12TR(fast)
+# Loading work.NAND2BX1P4A12TR(fast)
+# Loading work.ADDFX1A12TR(fast)
+# Loading work.OAI2XB1X2A12TR(fast)
+# Loading work.AO21X1A12TR(fast)
+# Loading work.INVX9A12TR(fast)
+# Loading work.ADDHX1P4A12TR(fast)
+# Loading work.ADDHX1A12TR(fast)
+# Loading work.INVX0P6BA12TR(fast)
+# Loading work.NAND2X0P5BA12TR(fast)
+# Loading work.NOR2X0P5MA12TR(fast)
+# Loading work.NAND2X2A12TR(fast)
+# Loading work.OAI22X0P5A12TR(fast)
+# Loading work.OAI21X1A12TR(fast)
+# Loading work.AOI22X1A12TR(fast)
+# Loading work.BUFHX6A12TR(fast)
+# Loading work.BUFX11A12TR(fast)
+# Loading work.XNOR3X0P7A12TR(fast)
+# Loading work.AND2X0P7A12TR(fast)
+# Loading work.XNOR2X0P5A12TR(fast)
+# Loading work.AO1B2X1A12TR(fast)
+# Loading work.OAI21X0P5A12TR(fast)
+# Loading work.NOR3X0P5MA12TR(fast)
+# Loading work.OAI2XB1X1A12TR(fast)
+# Loading work.OAI21X0P7A12TR(fast)
+# Loading work.NAND2BX0P5A12TR(fast)
+# Loading work.AOI21X0P7A12TR(fast)
+# Loading work.INVX0P8BA12TR(fast)
+# Loading work.NOR2X0P7MA12TR(fast)
+# Loading work.INVX1P2BA12TR(fast)
+# Loading work.INVX1BA12TR(fast)
+# Loading work.INVX1P7BA12TR(fast)
+# Loading work.INVX1P4BA12TR(fast)
+# Loading work.MXIT2X2A12TR(fast)
+# Loading work.OA21X0P5A12TR(fast)
+# Loading work.OAI2XB1X0P5A12TR(fast)
+# Loading work.NAND3X2MA12TR(fast)
+# Loading work.NOR3X1MA12TR(fast)
+# Loading work.AOI32X0P5A12TR(fast)
+# Loading work.NOR2X0P7A12TR(fast)
+# Loading work.OAI21BX0P5A12TR(fast)
+# Loading work.AOI21X0P5A12TR(fast)
+# Loading work.OR2X0P5A12TR(fast)
+# Loading work.AOI21X1A12TR(fast)
+# Loading work.XOR3X1P4A12TR(fast)
+# Loading work.OAI211X0P7A12TR(fast)
+# Loading work.XOR2X1P4A12TR(fast)
+# Loading work.OAI22X2A12TR(fast)
+# Loading work.NOR2XBX0P7A12TR(fast)
+# Loading work.AOI21BX0P7A12TR(fast)
+# Loading work.NAND2BX0P7A12TR(fast)
+# Loading work.NAND2X6MA12TR(fast)
+# Loading work.OAI222X0P7A12TR(fast)
+# Loading work.AND2X0P5A12TR(fast)
+# Loading work.OA21X1A12TR(fast)
+# Loading work.AOI221X1A12TR(fast)
+# Loading work.OAI21BX0P7A12TR(fast)
+# Loading work.NAND3X1A12TR(fast)
+# Loading work.AOI2XB1X1A12TR(fast)
+# Loading work.OR2X1A12TR(fast)
+# Loading work.OA21X1P4A12TR(fast)
+# Loading work.XNOR2X3A12TR(fast)
+# Loading work.NAND2BX4A12TR(fast)
+# Loading work.OR2X6A12TR(fast)
+# Loading work.OR2X4A12TR(fast)
+# Loading work.OAI21X3A12TR(fast)
+# Loading work.OR2X2A12TR(fast)
+# Loading work.AOI222X2A12TR(fast)
+# Loading work.AOI21X2A12TR(fast)
+# Loading work.NOR3X2A12TR(fast)
+# Loading work.NOR2BX0P5A12TR(fast)
+# Loading work.NAND3BX3A12TR(fast)
+# Loading work.XNOR3X1P4A12TR(fast)
+# Loading work.NAND3X3A12TR(fast)
+# Loading work.NAND3X0P5MA12TR(fast)
+# Loading work.BUFX0P8BA12TR(fast)
+# Loading work.AOI21X3A12TR(fast)
+# Loading work.AOI222X0P5A12TR(fast)
+# Loading work.NOR3X1A12TR(fast)
+# Loading work.AOI2XB1X0P5A12TR(fast)
+# Loading work.XNOR3X0P5A12TR(fast)
+# Loading work.XOR3X0P5A12TR(fast)
+# Loading work.AO21BX0P5A12TR(fast)
+# Loading work.OAI211X1A12TR(fast)
+# Loading work.AOI31X0P5A12TR(fast)
+# Loading work.AO21BX2A12TR(fast)
+# Loading work.AOI22X0P5A12TR(fast)
+# Loading work.NOR2X2A12TR(fast)
+# Loading work.NAND3BX0P5A12TR(fast)
+# Loading work.AOI211X0P5A12TR(fast)
+# Loading work.AO21X2A12TR(fast)
+# Loading work.OA21X0P7A12TR(fast)
+# Loading work.OAI21BX1A12TR(fast)
+# Loading work.NAND2X8MA12TR(fast)
+# Loading work.AOI21X4A12TR(fast)
+# Loading work.AO1B2X3A12TR(fast)
+# Loading work.OAI222X1A12TR(fast)
+# Loading work.AOI21BX0P5A12TR(fast)
+# Loading work.AO21X3A12TR(fast)
+# Loading work.AOI21BX1A12TR(fast)
+# Loading work.AOI211X1A12TR(fast)
+# Loading work.OR2X0P7A12TR(fast)
+# Loading work.OAI222X0P5A12TR(fast)
+# Loading work.OR3X1A12TR(fast)
+# Loading work.MXT2X0P5A12TR(fast)
+# Loading work.NOR2BX0P7A12TR(fast)
+# Loading work.INVX4BA12TR(fast)
+# Loading work.NAND2X6BA12TR(fast)
+# Loading work.INVX6A12TR(fast)
+# Loading work.INVX5BA12TR(fast)
+# Loading work.BUFHX2A12TR(fast)
+# Loading work.NAND2X1A12TR(fast)
+# Loading work.NAND2X0P5MA12TR(fast)
+# Loading work.OAI2XB1X0P7A12TR(fast)
+# Loading work.NAND4X1MA12TR(fast)
+# Loading work.NAND3X1P4A12TR(fast)
+# Loading work.INVX1A12TR(fast)
+# Loading work.AO1B2X0P7A12TR(fast)
+# Loading work.NOR2X0P5A12TR(fast)
+# Loading work.AO21X0P7A12TR(fast)
+# Loading work.NAND2X0P7MA12TR(fast)
+# Loading work.OAI22X0P7A12TR(fast)
+# Loading work.INVX7P5BA12TR(fast)
+# Loading work.INVX3P5A12TR(fast)
+# Loading work.OAI221X0P7A12TR(fast)
+# Loading work.NAND2X0P5A12TR(fast)
+# Loading work.AO1B2X0P5A12TR(fast)
+# Loading work.INVX0P5A12TR(fast)
+# Loading work.AO21BX0P7A12TR(fast)
+# Loading work.AND3X0P5A12TR(fast)
+# Loading work.AO21BX1A12TR(fast)
+# Loading work.AO21X0P5A12TR(fast)
+# Loading work.AOI2XB1X0P7A12TR(fast)
+# Loading work.OR3X0P5A12TR(fast)
+# Loading work.NOR3X0P5A12TR(fast)
+# Loading work.NAND3X0P5A12TR(fast)
+# Loading work.validate(fast)
+# Loading work.DFFRPQX1A12TR(fast)
+# Loading work.OR4X0P7A12TR(fast)
+# Loading work.OR4X0P5A12TR(fast)
+# Loading work.NAND4X0P5MA12TR(fast)
+# Loading work.sa16_validate_1(fast)
+# Loading work.sa16_validate_0(fast)
+# Loading instances from ../synthesis/results/mult.mapped.sdf
+# Loading instances from ../synthesis/results/multmode.mapped.sdf
+# Loading instances from ../synthesis/results/validate.mapped.sdf
+# ** Warning: (vsim-3015) ../synthesis/chip.v(33): [PCDPC] - Port size (32) does not match connection size (1) for port 'signature'. The port definition is at: ../synthesis/results/validate.mapped.v(127).
+#    Time: 0 ps  Iteration: 0  Instance: /chip_tb/dut/val File: ../synthesis/results/validate.mapped.v
+# Loading timing data from ../synthesis/results/mult.mapped.sdf
+# Loading timing data from ../synthesis/results/multmode.mapped.sdf
+# Loading timing data from ../synthesis/results/validate.mapped.sdf
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /chip_tb File: chip_tb.v
+# run -all
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_0_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_2_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_4_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_6_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_8_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_10_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_12_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_14_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_0_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_2_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_4_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_6_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_8_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_10_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_12_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 22 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_14_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_done_reg
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_6_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_5_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_4_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_3_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15783): $hold( posedge CK:195 ns, negedge R:195 ns, 38 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_2_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15783): $hold( posedge CK:195 ns, negedge R:195 ns, 38 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_1_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/fail_reg
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:195 ns, negedge R:195 ns, 24 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_7_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15783): $hold( posedge CK:195 ns, negedge R:195 ns, 38 ps );
+#    Time: 195 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_0_
+# Cycle 0: Signature = fb77fb77
+# Cycle 1: Signature = f267f267
+# Cycle 2: Signature = e047e047
+# Cycle 3: Signature = c407c407
+# Cycle 4: Signature = 8c878c87
+# Cycle 5: Signature = xxxxxxxx
+# Cycle 6: Signature = xxxxxxxx
+# Cycle 7: Signature = xxxxxxxx
+# Cycle 8: Signature = xxxxxxxx
+# Cycle 9: Signature = xxxxxxxx
+# Cycle 10: Signature = xxxxxxxx
+# Cycle 11: Signature = xxxxxxxx
+# Cycle 12: Signature = xxxxxxxx
+# Cycle 13: Signature = xxxxxxxx
+# Cycle 14: Signature = xxxxxxxx
+# Cycle 15: Signature = xxxxxxxx
+# Cycle 16: Signature = xxxxxxxx
+# Cycle 17: Signature = xxxxxxxx
+# Cycle 18: Signature = xxxxxxxx
+# Cycle 19: Signature = xxxxxxxx
+# Cycle 20: Signature = xxxxxxxx
+# Cycle 21: Signature = xxxxxxxx
+# Cycle 22: Signature = xxxxxxxx
+# Cycle 23: Signature = xxxxxxxx
+# Cycle 24: Signature = xxxxxxxx
+# Cycle 25: Signature = xxxxxxxx
+# Cycle 26: Signature = xxxxxxxx
+# Cycle 27: Signature = xxxxxxxx
+# Cycle 28: Signature = xxxxxxxx
+# Cycle 29: Signature = xxxxxxxx
+# Cycle 30: Signature = xxxxxxxx
+# Cycle 31: Signature = xxxxxxxx
+# Cycle 32: Signature = xxxxxxxx
+# Cycle 33: Signature = xxxxxxxx
+# Cycle 34: Signature = xxxxxxxx
+# Cycle 35: Signature = xxxxxxxx
+# Cycle 36: Signature = xxxxxxxx
+# Cycle 37: Signature = xxxxxxxx
+# Cycle 38: Signature = xxxxxxxx
+# Cycle 39: Signature = xxxxxxxx
+# Cycle 40: Signature = xxxxxxxx
+# Cycle 41: Signature = xxxxxxxx
+# Cycle 42: Signature = xxxxxxxx
+# Cycle 43: Signature = xxxxxxxx
+# Cycle 44: Signature = xxxxxxxx
+# Cycle 45: Signature = xxxxxxxx
+# Cycle 46: Signature = xxxxxxxx
+# Cycle 47: Signature = xxxxxxxx
+# Cycle 48: Signature = xxxxxxxx
+# Cycle 49: Signature = xxxxxxxx
+# Cycle 50: Signature = xxxxxxxx
+# Cycle 51: Signature = xxxxxxxx
+# Cycle 52: Signature = xxxxxxxx
+# Cycle 53: Signature = xxxxxxxx
+# Cycle 54: Signature = xxxxxxxx
+# Cycle 55: Signature = xxxxxxxx
+# Cycle 56: Signature = xxxxxxxx
+# Cycle 57: Signature = xxxxxxxx
+# Cycle 58: Signature = xxxxxxxx
+# Cycle 59: Signature = xxxxxxxx
+# Cycle 60: Signature = xxxxxxxx
+# Cycle 61: Signature = xxxxxxxx
+# Cycle 62: Signature = xxxxxxxx
+# Cycle 63: Signature = xxxxxxxx
+# Cycle 64: Signature = xxxxxxxx
+# Cycle 65: Signature = xxxxxxxx
+# Cycle 66: Signature = xxxxxxxx
+# Cycle 67: Signature = xxxxxxxx
+# Cycle 68: Signature = xxxxxxxx
+# Cycle 69: Signature = xxxxxxxx
+# Cycle 70: Signature = xxxxxxxx
+# Cycle 71: Signature = xxxxxxxx
+# Cycle 72: Signature = xxxxxxxx
+# Cycle 73: Signature = xxxxxxxx
+# Cycle 74: Signature = xxxxxxxx
+# Cycle 75: Signature = xxxxxxxx
+# Cycle 76: Signature = xxxxxxxx
+# Cycle 77: Signature = xxxxxxxx
+# Cycle 78: Signature = xxxxxxxx
+# Cycle 79: Signature = xxxxxxxx
+# Cycle 80: Signature = xxxxxxxx
+# Cycle 81: Signature = xxxxxxxx
+# Cycle 82: Signature = xxxxxxxx
+# Cycle 83: Signature = xxxxxxxx
+# Cycle 84: Signature = xxxxxxxx
+# Cycle 85: Signature = xxxxxxxx
+# Cycle 86: Signature = xxxxxxxx
+# Cycle 87: Signature = xxxxxxxx
+# Cycle 88: Signature = xxxxxxxx
+# Cycle 89: Signature = xxxxxxxx
+# Cycle 90: Signature = xxxxxxxx
+# Cycle 91: Signature = xxxxxxxx
+# Cycle 92: Signature = xxxxxxxx
+# Cycle 93: Signature = xxxxxxxx
+# Cycle 94: Signature = xxxxxxxx
+# Cycle 95: Signature = xxxxxxxx
+# Cycle 96: Signature = xxxxxxxx
+# Cycle 97: Signature = xxxxxxxx
+# Cycle 98: Signature = xxxxxxxx
+# Cycle 99: Signature = xxxxxxxx
+# Cycle 100: Signature = xxxxxxxx
+# Cycle 101: Signature = xxxxxxxx
+# Cycle 102: Signature = xxxxxxxx
+# Cycle 103: Signature = xxxxxxxx
+# Cycle 104: Signature = xxxxxxxx
+# Cycle 105: Signature = xxxxxxxx
+# Cycle 106: Signature = xxxxxxxx
+# Cycle 107: Signature = xxxxxxxx
+# Cycle 108: Signature = xxxxxxxx
+# Cycle 109: Signature = xxxxxxxx
+# Cycle 110: Signature = xxxxxxxx
+# Cycle 111: Signature = xxxxxxxx
+# Cycle 112: Signature = xxxxxxxx
+# Cycle 113: Signature = xxxxxxxx
+# Cycle 114: Signature = xxxxxxxx
+# Cycle 115: Signature = xxxxxxxx
+# Cycle 116: Signature = xxxxxxxx
+# Cycle 117: Signature = xxxxxxxx
+# Cycle 118: Signature = xxxxxxxx
+# Cycle 119: Signature = xxxxxxxx
+# Cycle 120: Signature = xxxxxxxx
+# Cycle 121: Signature = xxxxxxxx
+# Cycle 122: Signature = xxxxxxxx
+# Cycle 123: Signature = xxxxxxxx
+# Cycle 124: Signature = xxxxxxxx
+# Cycle 125: Signature = xxxxxxxx
+# Cycle 126: Signature = xxxxxxxx
+# Cycle 127: Signature = xxxxxxxx
+# Cycle 128: Signature = xxxxxxxx
+# Cycle 129: Signature = xxxxxxxx
+# Cycle 130: Signature = xxxxxxxx
+# Cycle 131: Signature = xxxxxxxx
+# Cycle 132: Signature = xxxxxxxx
+# Cycle 133: Signature = xxxxxxxx
+# Cycle 134: Signature = xxxxxxxx
+# Cycle 135: Signature = xxxxxxxx
+# Cycle 136: Signature = xxxxxxxx
+# Cycle 137: Signature = xxxxxxxx
+# Cycle 138: Signature = xxxxxxxx
+# Cycle 139: Signature = xxxxxxxx
+# Cycle 140: Signature = xxxxxxxx
+# Cycle 141: Signature = xxxxxxxx
+# Cycle 142: Signature = xxxxxxxx
+# Cycle 143: Signature = xxxxxxxx
+# Cycle 144: Signature = xxxxxxxx
+# Cycle 145: Signature = xxxxxxxx
+# Cycle 146: Signature = xxxxxxxx
+# Cycle 147: Signature = xxxxxxxx
+# Cycle 148: Signature = xxxxxxxx
+# Cycle 149: Signature = xxxxxxxx
+# Cycle 150: Signature = xxxxxxxx
+# Cycle 151: Signature = xxxxxxxx
+# Cycle 152: Signature = xxxxxxxx
+# Cycle 153: Signature = xxxxxxxx
+# Cycle 154: Signature = xxxxxxxx
+# Cycle 155: Signature = xxxxxxxx
+# Cycle 156: Signature = xxxxxxxx
+# Cycle 157: Signature = xxxxxxxx
+# Cycle 158: Signature = xxxxxxxx
+# Cycle 159: Signature = xxxxxxxx
+# Cycle 160: Signature = xxxxxxxx
+# Cycle 161: Signature = xxxxxxxx
+# Cycle 162: Signature = xxxxxxxx
+# Cycle 163: Signature = xxxxxxxx
+# Cycle 164: Signature = xxxxxxxx
+# Cycle 165: Signature = xxxxxxxx
+# Cycle 166: Signature = xxxxxxxx
+# Cycle 167: Signature = xxxxxxxx
+# Cycle 168: Signature = xxxxxxxx
+# Cycle 169: Signature = xxxxxxxx
+# Cycle 170: Signature = xxxxxxxx
+# Cycle 171: Signature = xxxxxxxx
+# Cycle 172: Signature = xxxxxxxx
+# Cycle 173: Signature = xxxxxxxx
+# Cycle 174: Signature = xxxxxxxx
+# Cycle 175: Signature = xxxxxxxx
+# Cycle 176: Signature = xxxxxxxx
+# Cycle 177: Signature = xxxxxxxx
+# Cycle 178: Signature = xxxxxxxx
+# Cycle 179: Signature = xxxxxxxx
+# Cycle 180: Signature = xxxxxxxx
+# Cycle 181: Signature = xxxxxxxx
+# Cycle 182: Signature = xxxxxxxx
+# Cycle 183: Signature = xxxxxxxx
+# Cycle 184: Signature = xxxxxxxx
+# Cycle 185: Signature = xxxxxxxx
+# Cycle 186: Signature = xxxxxxxx
+# Cycle 187: Signature = xxxxxxxx
+# Cycle 188: Signature = xxxxxxxx
+# Cycle 189: Signature = xxxxxxxx
+# Cycle 190: Signature = xxxxxxxx
+# Cycle 191: Signature = xxxxxxxx
+# Cycle 192: Signature = xxxxxxxx
+# Cycle 193: Signature = xxxxxxxx
+# Cycle 194: Signature = xxxxxxxx
+# Cycle 195: Signature = xxxxxxxx
+# Cycle 196: Signature = xxxxxxxx
+# Cycle 197: Signature = xxxxxxxx
+# Cycle 198: Signature = xxxxxxxx
+# Cycle 199: Signature = xxxxxxxx
+# Cycle 200: Signature = xxxxxxxx
+# Cycle 201: Signature = xxxxxxxx
+# Cycle 202: Signature = xxxxxxxx
+# Cycle 203: Signature = xxxxxxxx
+# Cycle 204: Signature = xxxxxxxx
+# Cycle 205: Signature = xxxxxxxx
+# Cycle 206: Signature = xxxxxxxx
+# Cycle 207: Signature = xxxxxxxx
+# Cycle 208: Signature = xxxxxxxx
+# Cycle 209: Signature = xxxxxxxx
+# Cycle 210: Signature = xxxxxxxx
+# Cycle 211: Signature = xxxxxxxx
+# Cycle 212: Signature = xxxxxxxx
+# Cycle 213: Signature = xxxxxxxx
+# Cycle 214: Signature = xxxxxxxx
+# Cycle 215: Signature = xxxxxxxx
+# Cycle 216: Signature = xxxxxxxx
+# Cycle 217: Signature = xxxxxxxx
+# Cycle 218: Signature = xxxxxxxx
+# Cycle 219: Signature = xxxxxxxx
+# Cycle 220: Signature = xxxxxxxx
+# Cycle 221: Signature = xxxxxxxx
+# Cycle 222: Signature = xxxxxxxx
+# Cycle 223: Signature = xxxxxxxx
+# Cycle 224: Signature = xxxxxxxx
+# Cycle 225: Signature = xxxxxxxx
+# Cycle 226: Signature = xxxxxxxx
+# Cycle 227: Signature = xxxxxxxx
+# Cycle 228: Signature = xxxxxxxx
+# Cycle 229: Signature = xxxxxxxx
+# Cycle 230: Signature = xxxxxxxx
+# Cycle 231: Signature = xxxxxxxx
+# Cycle 232: Signature = xxxxxxxx
+# Cycle 233: Signature = xxxxxxxx
+# Cycle 234: Signature = xxxxxxxx
+# Cycle 235: Signature = xxxxxxxx
+# Cycle 236: Signature = xxxxxxxx
+# Cycle 237: Signature = xxxxxxxx
+# Cycle 238: Signature = xxxxxxxx
+# Cycle 239: Signature = xxxxxxxx
+# Cycle 240: Signature = xxxxxxxx
+# Cycle 241: Signature = xxxxxxxx
+# Cycle 242: Signature = xxxxxxxx
+# Cycle 243: Signature = xxxxxxxx
+# Cycle 244: Signature = xxxxxxxx
+# Cycle 245: Signature = xxxxxxxx
+# Cycle 246: Signature = xxxxxxxx
+# Cycle 247: Signature = xxxxxxxx
+# Cycle 248: Signature = xxxxxxxx
+# Cycle 249: Signature = xxxxxxxx
+# Cycle 250: Signature = xxxxxxxx
+# Cycle 251: Signature = xxxxxxxx
+# Cycle 252: Signature = xxxxxxxx
+# Cycle 253: Signature = xxxxxxxx
+# Cycle 254: Signature = xxxxxxxx
+# Cycle 255: Signature = xxxxxxxx
+# BIST signature capture complete. File written.
+# Switching to normal mode for functional test
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_0_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_2_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_4_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_6_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_8_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_10_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_12_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_a/shift_reg_reg_14_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_0_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_2_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_4_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_6_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_8_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_10_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_12_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 22 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/mode/lfsr_b/shift_reg_reg_14_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_done_reg
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_6_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_5_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_4_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_3_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15783): $hold( posedge CK:2815 ns, negedge R:2815 ns, 38 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_2_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15783): $hold( posedge CK:2815 ns, negedge R:2815 ns, 38 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_1_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/fail_reg
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15703): $hold( posedge CK:2815 ns, negedge R:2815 ns, 24 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_7_
+# ** Error: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/verilog/cmos10sfrvt_a12_neg.v(15783): $hold( posedge CK:2815 ns, negedge R:2815 ns, 38 ps );
+#    Time: 2815 ns  Iteration: 2  Instance: /chip_tb/dut/val/bist_counter_reg_0_
+# Test Vector           0: a=  -128, b=  -128, result=          0
+# Test Vector           1: a=  -128, b=   -96, result=       4096
+# Test Vector           2: a=  -128, b=   -64, result=       8192
+# Test Vector           3: a=  -128, b=   -32, result=      12288
+# Test Vector           4: a=  -128, b=     0, result=      16384
+# Test Vector           5: a=  -128, b=    32, result=      20480
+# Test Vector           6: a=  -128, b=    64, result=      24576
+# Test Vector           7: a=  -128, b=    96, result=      28672
+# Test Vector           8: a=   -96, b=  -128, result=      -3072
+# Test Vector           9: a=   -96, b=   -96, result=          0
+# Test Vector          10: a=   -96, b=   -64, result=       3072
+# Test Vector          11: a=   -96, b=   -32, result=       6144
+# Test Vector          12: a=   -96, b=     0, result=       9216
+# Test Vector          13: a=   -96, b=    32, result=      12288
+# Test Vector          14: a=   -96, b=    64, result=      15360
+# Test Vector          15: a=   -96, b=    96, result=      18432
+# Test Vector          16: a=   -64, b=  -128, result=      -4096
+# Test Vector          17: a=   -64, b=   -96, result=      -2048
+# Test Vector          18: a=   -64, b=   -64, result=          0
+# Test Vector          19: a=   -64, b=   -32, result=       2048
+# Test Vector          20: a=   -64, b=     0, result=       4096
+# Test Vector          21: a=   -64, b=    32, result=       6144
+# Test Vector          22: a=   -64, b=    64, result=       8192
+# Test Vector          23: a=   -64, b=    96, result=      10240
+# Test Vector          24: a=   -32, b=  -128, result=      -3072
+# Test Vector          25: a=   -32, b=   -96, result=      -2048
+# Test Vector          26: a=   -32, b=   -64, result=      -1024
+# Test Vector          27: a=   -32, b=   -32, result=          0
+# Test Vector          28: a=   -32, b=     0, result=       1024
+# Test Vector          29: a=   -32, b=    32, result=       2048
+# Test Vector          30: a=   -32, b=    64, result=       3072
+# Test Vector          31: a=   -32, b=    96, result=       4096
+# Test Vector          32: a=     0, b=  -128, result=          0
+# Test Vector          33: a=     0, b=   -96, result=          0
+# Test Vector          34: a=     0, b=   -64, result=          0
+# Test Vector          35: a=     0, b=   -32, result=          0
+# Test Vector          36: a=     0, b=     0, result=          0
+# Test Vector          37: a=     0, b=    32, result=          0
+# Test Vector          38: a=     0, b=    64, result=          0
+# Test Vector          39: a=     0, b=    96, result=          0
+# Test Vector          40: a=    32, b=  -128, result=       5120
+# Test Vector          41: a=    32, b=   -96, result=       4096
+# Test Vector          42: a=    32, b=   -64, result=       3072
+# Test Vector          43: a=    32, b=   -32, result=       2048
+# Test Vector          44: a=    32, b=     0, result=       1024
+# Test Vector          45: a=    32, b=    32, result=          0
+# Test Vector          46: a=    32, b=    64, result=      -1024
+# Test Vector          47: a=    32, b=    96, result=      -2048
+# Test Vector          48: a=    64, b=  -128, result=      12288
+# Test Vector          49: a=    64, b=   -96, result=      10240
+# Test Vector          50: a=    64, b=   -64, result=       8192
+# Test Vector          51: a=    64, b=   -32, result=       6144
+# Test Vector          52: a=    64, b=     0, result=       4096
+# Test Vector          53: a=    64, b=    32, result=       2048
+# Test Vector          54: a=    64, b=    64, result=          0
+# Test Vector          55: a=    64, b=    96, result=      -2048
+# Test Vector          56: a=    96, b=  -128, result=      21504
+# Test Vector          57: a=    96, b=   -96, result=      18432
+# Test Vector          58: a=    96, b=   -64, result=      15360
+# Test Vector          59: a=    96, b=   -32, result=      12288
+# Test Vector          60: a=    96, b=     0, result=       9216
+# Test Vector          61: a=    96, b=    32, result=       6144
+# Test Vector          62: a=    96, b=    64, result=       3072
+# Test Vector          63: a=    96, b=    96, result=          0
+# -I- FULL VCD run time: 3200.000 ns,          64 vectors
+# -I- Clock period: 10.000 ns
+# -I- Average cycles per vector: 5.000
+# TEST COMPLETE
+# ** Note: $finish    : chip_tb.v(113)
+#    Time: 6065 ns  Iteration: 1  Instance: /chip_tb
+# End time: 21:35:20 on May 06,2025, Elapsed time: 0:00:00
+# Errors: 52, Warnings: 1

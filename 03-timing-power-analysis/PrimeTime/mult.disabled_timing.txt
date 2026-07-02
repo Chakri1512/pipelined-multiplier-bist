@@ -1,0 +1,26 @@
+****************************************
+Report : disable_timing
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+Flags :     c  case-analysis
+            C  Conditional arc
+            d  default conditional arc
+            f  false net-arc
+            l  loop breaking
+            L  db inherited loop breaking
+	    m  mode
+            p  propagated constant
+            u  user-defined
+            U  User-defined library arcs
+
+Cell or Port                From    To      Sense           Flag  Reason
+--------------------------------------------------------------------------------
+clock_r_REG525_S1           CK      D       hold_clk_rise   p     D = 0
+clock_r_REG525_S1           CK      D       setup_clk_rise  p     D = 0
+clock_r_REG524_S1           CK      D       hold_clk_rise   p     D = 0
+clock_r_REG524_S1           CK      D       setup_clk_rise  p     D = 0
+
+1

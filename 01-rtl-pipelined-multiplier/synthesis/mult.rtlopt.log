@@ -1,0 +1,1368 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+### This is the script for optimizing the verilog
+#----------------------------------------------------------------------#
+#                        DESIGN DEFINITION                             #
+#----------------------------------------------------------------------#
+set design_name  mult
+mult
+set design_dir   "."
+.
+### EDIT $design_name.cstr.tcl for timing and other constraints!
+############## technology files #########################
+### can include multiple .db files in string.
+### Utah
+#set lib_name  "UofU_Digital_v1_2"
+#set lib_db    "UofU_Digital_v1_2.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/UofU_Digital_v1_2/"
+### set lib_pdb   physical db defs
+## UWashington 130nm:
+#set lib_name  "static184cg_1.5V_25C"
+#set lib_db    "static184cg_1.5V_25C.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/cg_lib13_v096/"
+##set lib_pdb   physical db defs
+## Artisan 130nm:
+#set lib_name  "typical"
+#set lib_db    "typical.db"
+#set lib_dir   "/uusoc/facility/cad_common/IBM/Artisan/8RF-1.2v/aci/sc-x/synopsys/"
+#set lib_pdb   "ibm13svt_8lm_2thick_3rf.pdb"
+## Artisan 65nm:
+set lib_name  "scadv12_cmos10sf_rvt_tt_1p0v_25c"
+scadv12_cmos10sf_rvt_tt_1p0v_25c
+set lib_db    "scadv12_cmos10sf_rvt_tt_1p0v_25c.db"
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set lib_dir   "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+##set lib_pdb
+############# custom library files #############################
+#set custom_cells ../lib/custom-cells.v
+#set custom_seq   ../lib/custom-sequentials.v
+################################################
+#            DC configuration variables
+# Milkyway related variables
+set mw_design_library $design_name.mw
+mult.mw
+#set mw_power_net   VDD
+#set mw_ground_net  VSS
+set mw_logic1_net  VDD
+VDD
+set mw_logic0_net  VSS
+VSS
+set mw_power_port  VDD
+VDD
+set mw_ground_port VSS
+VSS
+# db and cache configuration
+set cache_read  {}
+Information: Variable 'cache_read' is obsolete and is being ignored. (INFO-100)
+set cache_write {}
+Information: Variable 'cache_write' is obsolete and is being ignored. (INFO-100)
+set allow_newer_db_files       true
+true
+set write_compressed_db_files  true
+true
+set sh_source_uses_search_path true
+true
+#################################################
+# Define checkpoint function
+proc checkpoint {name} {
+  echo "CPU-$name: [cputime -self -child]"
+  echo "MEM-$name: [mem]"
+  echo "CLK-$name: [clock seconds]"
+}
+#----------------------------------------------------------------------#
+#                             DESIGN SETUP                             #
+#----------------------------------------------------------------------#
+set search_path [concat  . $design_dir $lib_dir $search_path]
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+set search_path "$search_path ${synopsys_root}/libraries/syn"
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn
+set search_path "$search_path ${synopsys_root}/dw/sim_ver"
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+################################################################
+# DC library definitions
+set local_link_library [list ]
+set target_library $lib_db
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set synthetic_library "dw_foundation.sldb"
+dw_foundation.sldb
+set link_library [concat * $lib_db $synthetic_library]
+* scadv12_cmos10sf_rvt_tt_1p0v_25c.db dw_foundation.sldb
+if [info exists lib_pdb] {
+    set physical_library $lib_pdb
+} else {
+    set physical_library [list ]
+}
+set symbol_library [list ]
+################################################################
+if [info exists dc_shell_mode] {
+    set suppress_errors "$suppress_errors TRANS-1 TIM-111 TIM-164 OPT-109 UID-101 TIM-134 DDB-74"
+}
+ TRANS-1 TIM-111 TIM-164 OPT-109 UID-101 TIM-134 DDB-74
+checkpoint setup
+CPU-setup: 3
+MEM-setup: 66608
+CLK-setup: 1737749657
+#----------------------------------------------------------------------#
+#                        READ VERILOG NETLIST                          #
+#----------------------------------------------------------------------#
+read_verilog -rtl $design_name.v
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/gtech.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/standard.sldb'
+  Loading link library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'
+  Loading link library 'gtech'
+Loading verilog file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.v'
+Running PRESTO HDLC
+Compiling source file /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.v
+
+Inferred memory devices in process
+	in routine mult line 15 in file
+		'/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   stage4_res_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    stage2_ab_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   stage3_res_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    stage1_a2_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     RESULT_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.db:mult'
+Loaded 1 design.
+Current design is 'mult'.
+mult
+## Read custom library cells if any
+if [info exists custom_cells] {
+    read_verilog -rtl $custom_cells
+}
+if [info exists custom_seq] {
+    read_verilog -rtl $custom_seq
+}
+# read in the design constraints
+source $design_name.cstr.tcl
+Current design is 'mult'.
+Using operating conditions 'tt_1p0v_25c' found in library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'.
+## analyze and elaborate only necessary for VHDL:
+## use something like this:
+#analyze -format vhdl -lib WORK [ list $design_name.v $custom_cells ]
+#elaborate $design_name -lib WORK -update
+#uniquify
+checkpoint read
+CPU-read: 5
+MEM-read: 235112
+CLK-read: 1737749659
+# current_design $design_name
+# set_attribute event_delay_buf size_only true
+report_attribute
+ 
+****************************************
+Report : Attribute
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:19 2025
+****************************************
+
+Design          Object             Type      Attribute Name            Value
+--------------------------------------------------------------------------------
+mult            mult               design    max_fanout                64.000000
+mult            mult               design    wire_load_model_mode      segmented
+mult            mult               design    temperature_from_min_lib  25.000000
+mult            mult               design    temperature_from_max_lib  25.000000
+mult            mult               design    design_voltage_unit       1000.000000
+mult            mult               design    design_current_unit       1.000000
+mult            mult               design    design_power_unit         0.001000
+mult            mult               design    design_resistance_unit    1.000000
+mult            mult               design    design_cap_unit           1.000000
+mult            mult               design    design_time_unit          1.000000
+mult            mult               design    scan_state_route_serial   false
+mult            mult               design    scan_state_route_clocks   false
+mult            mult               design    scan_state_route_enables  false
+mult            mult               design    scan_state_type           1
+mult            mult               design    min_wire_load_selection_type
+                                                                       0
+mult            mult               design    wire_load_selection_type  1
+mult            mult               design    hdl_library               WORK
+mult            mult               design    hdl_template              mult
+mult            mult               design    hdl_canonical_default_params
+mult            mult               design    hdl_default_parameters    
+mult            mult               design    hdl_canonical_params      
+mult            mult               design    hdl_parameters            
+mult            mult               design    link_design_libraries     WORK
+mult            mult               design    presto_gtech_count        3284
+mult            RESULT_reg[0]      cell      is_a_generic_seq          true
+mult            RESULT_reg[0]      cell      hdl_instance_name         RESULT_reg[0]
+mult            RESULT_reg[0]      cell      ff_edge_sense             1
+mult            RESULT_reg[0]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[0]      cell      member_order              0
+mult            RESULT_reg[1]      cell      is_a_generic_seq          true
+mult            RESULT_reg[1]      cell      hdl_instance_name         RESULT_reg[1]
+mult            RESULT_reg[1]      cell      ff_edge_sense             1
+mult            RESULT_reg[1]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[1]      cell      member_order              1
+mult            RESULT_reg[2]      cell      is_a_generic_seq          true
+mult            RESULT_reg[2]      cell      hdl_instance_name         RESULT_reg[2]
+mult            RESULT_reg[2]      cell      ff_edge_sense             1
+mult            RESULT_reg[2]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[2]      cell      member_order              2
+mult            RESULT_reg[3]      cell      is_a_generic_seq          true
+mult            RESULT_reg[3]      cell      hdl_instance_name         RESULT_reg[3]
+mult            RESULT_reg[3]      cell      ff_edge_sense             1
+mult            RESULT_reg[3]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[3]      cell      member_order              3
+mult            RESULT_reg[4]      cell      is_a_generic_seq          true
+mult            RESULT_reg[4]      cell      hdl_instance_name         RESULT_reg[4]
+mult            RESULT_reg[4]      cell      ff_edge_sense             1
+mult            RESULT_reg[4]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[4]      cell      member_order              4
+mult            RESULT_reg[5]      cell      is_a_generic_seq          true
+mult            RESULT_reg[5]      cell      hdl_instance_name         RESULT_reg[5]
+mult            RESULT_reg[5]      cell      ff_edge_sense             1
+mult            RESULT_reg[5]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[5]      cell      member_order              5
+mult            RESULT_reg[6]      cell      is_a_generic_seq          true
+mult            RESULT_reg[6]      cell      hdl_instance_name         RESULT_reg[6]
+mult            RESULT_reg[6]      cell      ff_edge_sense             1
+mult            RESULT_reg[6]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[6]      cell      member_order              6
+mult            RESULT_reg[7]      cell      is_a_generic_seq          true
+mult            RESULT_reg[7]      cell      hdl_instance_name         RESULT_reg[7]
+mult            RESULT_reg[7]      cell      ff_edge_sense             1
+mult            RESULT_reg[7]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[7]      cell      member_order              7
+mult            RESULT_reg[8]      cell      is_a_generic_seq          true
+mult            RESULT_reg[8]      cell      hdl_instance_name         RESULT_reg[8]
+mult            RESULT_reg[8]      cell      ff_edge_sense             1
+mult            RESULT_reg[8]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[8]      cell      member_order              8
+mult            RESULT_reg[9]      cell      is_a_generic_seq          true
+mult            RESULT_reg[9]      cell      hdl_instance_name         RESULT_reg[9]
+mult            RESULT_reg[9]      cell      ff_edge_sense             1
+mult            RESULT_reg[9]      cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[9]      cell      member_order              9
+mult            RESULT_reg[10]     cell      is_a_generic_seq          true
+mult            RESULT_reg[10]     cell      hdl_instance_name         RESULT_reg[10]
+mult            RESULT_reg[10]     cell      ff_edge_sense             1
+mult            RESULT_reg[10]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[10]     cell      member_order              10
+mult            RESULT_reg[11]     cell      is_a_generic_seq          true
+mult            RESULT_reg[11]     cell      hdl_instance_name         RESULT_reg[11]
+mult            RESULT_reg[11]     cell      ff_edge_sense             1
+mult            RESULT_reg[11]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[11]     cell      member_order              11
+mult            RESULT_reg[12]     cell      is_a_generic_seq          true
+mult            RESULT_reg[12]     cell      hdl_instance_name         RESULT_reg[12]
+mult            RESULT_reg[12]     cell      ff_edge_sense             1
+mult            RESULT_reg[12]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[12]     cell      member_order              12
+mult            RESULT_reg[13]     cell      is_a_generic_seq          true
+mult            RESULT_reg[13]     cell      hdl_instance_name         RESULT_reg[13]
+mult            RESULT_reg[13]     cell      ff_edge_sense             1
+mult            RESULT_reg[13]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[13]     cell      member_order              13
+mult            RESULT_reg[14]     cell      is_a_generic_seq          true
+mult            RESULT_reg[14]     cell      hdl_instance_name         RESULT_reg[14]
+mult            RESULT_reg[14]     cell      ff_edge_sense             1
+mult            RESULT_reg[14]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[14]     cell      member_order              14
+mult            RESULT_reg[15]     cell      is_a_generic_seq          true
+mult            RESULT_reg[15]     cell      hdl_instance_name         RESULT_reg[15]
+mult            RESULT_reg[15]     cell      ff_edge_sense             1
+mult            RESULT_reg[15]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[15]     cell      member_order              15
+mult            RESULT_reg[16]     cell      is_a_generic_seq          true
+mult            RESULT_reg[16]     cell      hdl_instance_name         RESULT_reg[16]
+mult            RESULT_reg[16]     cell      ff_edge_sense             1
+mult            RESULT_reg[16]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[16]     cell      member_order              16
+mult            RESULT_reg[17]     cell      is_a_generic_seq          true
+mult            RESULT_reg[17]     cell      hdl_instance_name         RESULT_reg[17]
+mult            RESULT_reg[17]     cell      ff_edge_sense             1
+mult            RESULT_reg[17]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[17]     cell      member_order              17
+mult            RESULT_reg[18]     cell      is_a_generic_seq          true
+mult            RESULT_reg[18]     cell      hdl_instance_name         RESULT_reg[18]
+mult            RESULT_reg[18]     cell      ff_edge_sense             1
+mult            RESULT_reg[18]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[18]     cell      member_order              18
+mult            RESULT_reg[19]     cell      is_a_generic_seq          true
+mult            RESULT_reg[19]     cell      hdl_instance_name         RESULT_reg[19]
+mult            RESULT_reg[19]     cell      ff_edge_sense             1
+mult            RESULT_reg[19]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[19]     cell      member_order              19
+mult            RESULT_reg[20]     cell      is_a_generic_seq          true
+mult            RESULT_reg[20]     cell      hdl_instance_name         RESULT_reg[20]
+mult            RESULT_reg[20]     cell      ff_edge_sense             1
+mult            RESULT_reg[20]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[20]     cell      member_order              20
+mult            RESULT_reg[21]     cell      is_a_generic_seq          true
+mult            RESULT_reg[21]     cell      hdl_instance_name         RESULT_reg[21]
+mult            RESULT_reg[21]     cell      ff_edge_sense             1
+mult            RESULT_reg[21]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[21]     cell      member_order              21
+mult            RESULT_reg[22]     cell      is_a_generic_seq          true
+mult            RESULT_reg[22]     cell      hdl_instance_name         RESULT_reg[22]
+mult            RESULT_reg[22]     cell      ff_edge_sense             1
+mult            RESULT_reg[22]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[22]     cell      member_order              22
+mult            RESULT_reg[23]     cell      is_a_generic_seq          true
+mult            RESULT_reg[23]     cell      hdl_instance_name         RESULT_reg[23]
+mult            RESULT_reg[23]     cell      ff_edge_sense             1
+mult            RESULT_reg[23]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[23]     cell      member_order              23
+mult            RESULT_reg[24]     cell      is_a_generic_seq          true
+mult            RESULT_reg[24]     cell      hdl_instance_name         RESULT_reg[24]
+mult            RESULT_reg[24]     cell      ff_edge_sense             1
+mult            RESULT_reg[24]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[24]     cell      member_order              24
+mult            RESULT_reg[25]     cell      is_a_generic_seq          true
+mult            RESULT_reg[25]     cell      hdl_instance_name         RESULT_reg[25]
+mult            RESULT_reg[25]     cell      ff_edge_sense             1
+mult            RESULT_reg[25]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[25]     cell      member_order              25
+mult            RESULT_reg[26]     cell      is_a_generic_seq          true
+mult            RESULT_reg[26]     cell      hdl_instance_name         RESULT_reg[26]
+mult            RESULT_reg[26]     cell      ff_edge_sense             1
+mult            RESULT_reg[26]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[26]     cell      member_order              26
+mult            RESULT_reg[27]     cell      is_a_generic_seq          true
+mult            RESULT_reg[27]     cell      hdl_instance_name         RESULT_reg[27]
+mult            RESULT_reg[27]     cell      ff_edge_sense             1
+mult            RESULT_reg[27]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[27]     cell      member_order              27
+mult            RESULT_reg[28]     cell      is_a_generic_seq          true
+mult            RESULT_reg[28]     cell      hdl_instance_name         RESULT_reg[28]
+mult            RESULT_reg[28]     cell      ff_edge_sense             1
+mult            RESULT_reg[28]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[28]     cell      member_order              28
+mult            RESULT_reg[29]     cell      is_a_generic_seq          true
+mult            RESULT_reg[29]     cell      hdl_instance_name         RESULT_reg[29]
+mult            RESULT_reg[29]     cell      ff_edge_sense             1
+mult            RESULT_reg[29]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[29]     cell      member_order              29
+mult            RESULT_reg[30]     cell      is_a_generic_seq          true
+mult            RESULT_reg[30]     cell      hdl_instance_name         RESULT_reg[30]
+mult            RESULT_reg[30]     cell      ff_edge_sense             1
+mult            RESULT_reg[30]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[30]     cell      member_order              30
+mult            RESULT_reg[31]     cell      is_a_generic_seq          true
+mult            RESULT_reg[31]     cell      hdl_instance_name         RESULT_reg[31]
+mult            RESULT_reg[31]     cell      ff_edge_sense             1
+mult            RESULT_reg[31]     cell      reg_group_name            RESULT_reg
+mult            RESULT_reg[31]     cell      member_order              31
+mult            mult_26            cell      dbl_keep                  false
+mult            mult_29            cell      dbl_keep                  false
+mult            stage1_a2_reg[0]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[0]   cell      hdl_instance_name         stage1_a2_reg[0]
+mult            stage1_a2_reg[0]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[0]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[0]   cell      member_order              0
+mult            stage1_a2_reg[1]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[1]   cell      hdl_instance_name         stage1_a2_reg[1]
+mult            stage1_a2_reg[1]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[1]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[1]   cell      member_order              1
+mult            stage1_a2_reg[2]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[2]   cell      hdl_instance_name         stage1_a2_reg[2]
+mult            stage1_a2_reg[2]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[2]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[2]   cell      member_order              2
+mult            stage1_a2_reg[3]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[3]   cell      hdl_instance_name         stage1_a2_reg[3]
+mult            stage1_a2_reg[3]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[3]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[3]   cell      member_order              3
+mult            stage1_a2_reg[4]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[4]   cell      hdl_instance_name         stage1_a2_reg[4]
+mult            stage1_a2_reg[4]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[4]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[4]   cell      member_order              4
+mult            stage1_a2_reg[5]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[5]   cell      hdl_instance_name         stage1_a2_reg[5]
+mult            stage1_a2_reg[5]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[5]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[5]   cell      member_order              5
+mult            stage1_a2_reg[6]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[6]   cell      hdl_instance_name         stage1_a2_reg[6]
+mult            stage1_a2_reg[6]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[6]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[6]   cell      member_order              6
+mult            stage1_a2_reg[7]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[7]   cell      hdl_instance_name         stage1_a2_reg[7]
+mult            stage1_a2_reg[7]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[7]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[7]   cell      member_order              7
+mult            stage1_a2_reg[8]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[8]   cell      hdl_instance_name         stage1_a2_reg[8]
+mult            stage1_a2_reg[8]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[8]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[8]   cell      member_order              8
+mult            stage1_a2_reg[9]   cell      is_a_generic_seq          true
+mult            stage1_a2_reg[9]   cell      hdl_instance_name         stage1_a2_reg[9]
+mult            stage1_a2_reg[9]   cell      ff_edge_sense             1
+mult            stage1_a2_reg[9]   cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[9]   cell      member_order              9
+mult            stage1_a2_reg[10]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[10]  cell      hdl_instance_name         stage1_a2_reg[10]
+mult            stage1_a2_reg[10]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[10]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[10]  cell      member_order              10
+mult            stage1_a2_reg[11]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[11]  cell      hdl_instance_name         stage1_a2_reg[11]
+mult            stage1_a2_reg[11]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[11]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[11]  cell      member_order              11
+mult            stage1_a2_reg[12]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[12]  cell      hdl_instance_name         stage1_a2_reg[12]
+mult            stage1_a2_reg[12]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[12]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[12]  cell      member_order              12
+mult            stage1_a2_reg[13]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[13]  cell      hdl_instance_name         stage1_a2_reg[13]
+mult            stage1_a2_reg[13]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[13]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[13]  cell      member_order              13
+mult            stage1_a2_reg[14]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[14]  cell      hdl_instance_name         stage1_a2_reg[14]
+mult            stage1_a2_reg[14]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[14]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[14]  cell      member_order              14
+mult            stage1_a2_reg[15]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[15]  cell      hdl_instance_name         stage1_a2_reg[15]
+mult            stage1_a2_reg[15]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[15]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[15]  cell      member_order              15
+mult            stage1_a2_reg[16]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[16]  cell      hdl_instance_name         stage1_a2_reg[16]
+mult            stage1_a2_reg[16]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[16]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[16]  cell      member_order              16
+mult            stage1_a2_reg[17]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[17]  cell      hdl_instance_name         stage1_a2_reg[17]
+mult            stage1_a2_reg[17]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[17]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[17]  cell      member_order              17
+mult            stage1_a2_reg[18]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[18]  cell      hdl_instance_name         stage1_a2_reg[18]
+mult            stage1_a2_reg[18]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[18]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[18]  cell      member_order              18
+mult            stage1_a2_reg[19]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[19]  cell      hdl_instance_name         stage1_a2_reg[19]
+mult            stage1_a2_reg[19]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[19]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[19]  cell      member_order              19
+mult            stage1_a2_reg[20]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[20]  cell      hdl_instance_name         stage1_a2_reg[20]
+mult            stage1_a2_reg[20]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[20]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[20]  cell      member_order              20
+mult            stage1_a2_reg[21]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[21]  cell      hdl_instance_name         stage1_a2_reg[21]
+mult            stage1_a2_reg[21]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[21]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[21]  cell      member_order              21
+mult            stage1_a2_reg[22]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[22]  cell      hdl_instance_name         stage1_a2_reg[22]
+mult            stage1_a2_reg[22]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[22]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[22]  cell      member_order              22
+mult            stage1_a2_reg[23]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[23]  cell      hdl_instance_name         stage1_a2_reg[23]
+mult            stage1_a2_reg[23]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[23]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[23]  cell      member_order              23
+mult            stage1_a2_reg[24]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[24]  cell      hdl_instance_name         stage1_a2_reg[24]
+mult            stage1_a2_reg[24]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[24]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[24]  cell      member_order              24
+mult            stage1_a2_reg[25]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[25]  cell      hdl_instance_name         stage1_a2_reg[25]
+mult            stage1_a2_reg[25]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[25]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[25]  cell      member_order              25
+mult            stage1_a2_reg[26]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[26]  cell      hdl_instance_name         stage1_a2_reg[26]
+mult            stage1_a2_reg[26]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[26]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[26]  cell      member_order              26
+mult            stage1_a2_reg[27]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[27]  cell      hdl_instance_name         stage1_a2_reg[27]
+mult            stage1_a2_reg[27]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[27]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[27]  cell      member_order              27
+mult            stage1_a2_reg[28]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[28]  cell      hdl_instance_name         stage1_a2_reg[28]
+mult            stage1_a2_reg[28]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[28]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[28]  cell      member_order              28
+mult            stage1_a2_reg[29]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[29]  cell      hdl_instance_name         stage1_a2_reg[29]
+mult            stage1_a2_reg[29]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[29]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[29]  cell      member_order              29
+mult            stage1_a2_reg[30]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[30]  cell      hdl_instance_name         stage1_a2_reg[30]
+mult            stage1_a2_reg[30]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[30]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[30]  cell      member_order              30
+mult            stage1_a2_reg[31]  cell      is_a_generic_seq          true
+mult            stage1_a2_reg[31]  cell      hdl_instance_name         stage1_a2_reg[31]
+mult            stage1_a2_reg[31]  cell      ff_edge_sense             1
+mult            stage1_a2_reg[31]  cell      reg_group_name            stage1_a2_reg
+mult            stage1_a2_reg[31]  cell      member_order              31
+mult            stage2_ab_reg[0]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[0]   cell      hdl_instance_name         stage2_ab_reg[0]
+mult            stage2_ab_reg[0]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[0]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[0]   cell      member_order              0
+mult            stage2_ab_reg[1]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[1]   cell      hdl_instance_name         stage2_ab_reg[1]
+mult            stage2_ab_reg[1]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[1]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[1]   cell      member_order              1
+mult            stage2_ab_reg[2]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[2]   cell      hdl_instance_name         stage2_ab_reg[2]
+mult            stage2_ab_reg[2]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[2]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[2]   cell      member_order              2
+mult            stage2_ab_reg[3]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[3]   cell      hdl_instance_name         stage2_ab_reg[3]
+mult            stage2_ab_reg[3]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[3]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[3]   cell      member_order              3
+mult            stage2_ab_reg[4]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[4]   cell      hdl_instance_name         stage2_ab_reg[4]
+mult            stage2_ab_reg[4]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[4]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[4]   cell      member_order              4
+mult            stage2_ab_reg[5]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[5]   cell      hdl_instance_name         stage2_ab_reg[5]
+mult            stage2_ab_reg[5]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[5]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[5]   cell      member_order              5
+mult            stage2_ab_reg[6]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[6]   cell      hdl_instance_name         stage2_ab_reg[6]
+mult            stage2_ab_reg[6]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[6]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[6]   cell      member_order              6
+mult            stage2_ab_reg[7]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[7]   cell      hdl_instance_name         stage2_ab_reg[7]
+mult            stage2_ab_reg[7]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[7]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[7]   cell      member_order              7
+mult            stage2_ab_reg[8]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[8]   cell      hdl_instance_name         stage2_ab_reg[8]
+mult            stage2_ab_reg[8]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[8]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[8]   cell      member_order              8
+mult            stage2_ab_reg[9]   cell      is_a_generic_seq          true
+mult            stage2_ab_reg[9]   cell      hdl_instance_name         stage2_ab_reg[9]
+mult            stage2_ab_reg[9]   cell      ff_edge_sense             1
+mult            stage2_ab_reg[9]   cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[9]   cell      member_order              9
+mult            stage2_ab_reg[10]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[10]  cell      hdl_instance_name         stage2_ab_reg[10]
+mult            stage2_ab_reg[10]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[10]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[10]  cell      member_order              10
+mult            stage2_ab_reg[11]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[11]  cell      hdl_instance_name         stage2_ab_reg[11]
+mult            stage2_ab_reg[11]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[11]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[11]  cell      member_order              11
+mult            stage2_ab_reg[12]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[12]  cell      hdl_instance_name         stage2_ab_reg[12]
+mult            stage2_ab_reg[12]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[12]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[12]  cell      member_order              12
+mult            stage2_ab_reg[13]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[13]  cell      hdl_instance_name         stage2_ab_reg[13]
+mult            stage2_ab_reg[13]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[13]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[13]  cell      member_order              13
+mult            stage2_ab_reg[14]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[14]  cell      hdl_instance_name         stage2_ab_reg[14]
+mult            stage2_ab_reg[14]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[14]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[14]  cell      member_order              14
+mult            stage2_ab_reg[15]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[15]  cell      hdl_instance_name         stage2_ab_reg[15]
+mult            stage2_ab_reg[15]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[15]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[15]  cell      member_order              15
+mult            stage2_ab_reg[16]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[16]  cell      hdl_instance_name         stage2_ab_reg[16]
+mult            stage2_ab_reg[16]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[16]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[16]  cell      member_order              16
+mult            stage2_ab_reg[17]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[17]  cell      hdl_instance_name         stage2_ab_reg[17]
+mult            stage2_ab_reg[17]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[17]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[17]  cell      member_order              17
+mult            stage2_ab_reg[18]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[18]  cell      hdl_instance_name         stage2_ab_reg[18]
+mult            stage2_ab_reg[18]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[18]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[18]  cell      member_order              18
+mult            stage2_ab_reg[19]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[19]  cell      hdl_instance_name         stage2_ab_reg[19]
+mult            stage2_ab_reg[19]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[19]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[19]  cell      member_order              19
+mult            stage2_ab_reg[20]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[20]  cell      hdl_instance_name         stage2_ab_reg[20]
+mult            stage2_ab_reg[20]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[20]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[20]  cell      member_order              20
+mult            stage2_ab_reg[21]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[21]  cell      hdl_instance_name         stage2_ab_reg[21]
+mult            stage2_ab_reg[21]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[21]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[21]  cell      member_order              21
+mult            stage2_ab_reg[22]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[22]  cell      hdl_instance_name         stage2_ab_reg[22]
+mult            stage2_ab_reg[22]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[22]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[22]  cell      member_order              22
+mult            stage2_ab_reg[23]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[23]  cell      hdl_instance_name         stage2_ab_reg[23]
+mult            stage2_ab_reg[23]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[23]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[23]  cell      member_order              23
+mult            stage2_ab_reg[24]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[24]  cell      hdl_instance_name         stage2_ab_reg[24]
+mult            stage2_ab_reg[24]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[24]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[24]  cell      member_order              24
+mult            stage2_ab_reg[25]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[25]  cell      hdl_instance_name         stage2_ab_reg[25]
+mult            stage2_ab_reg[25]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[25]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[25]  cell      member_order              25
+mult            stage2_ab_reg[26]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[26]  cell      hdl_instance_name         stage2_ab_reg[26]
+mult            stage2_ab_reg[26]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[26]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[26]  cell      member_order              26
+mult            stage2_ab_reg[27]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[27]  cell      hdl_instance_name         stage2_ab_reg[27]
+mult            stage2_ab_reg[27]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[27]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[27]  cell      member_order              27
+mult            stage2_ab_reg[28]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[28]  cell      hdl_instance_name         stage2_ab_reg[28]
+mult            stage2_ab_reg[28]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[28]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[28]  cell      member_order              28
+mult            stage2_ab_reg[29]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[29]  cell      hdl_instance_name         stage2_ab_reg[29]
+mult            stage2_ab_reg[29]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[29]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[29]  cell      member_order              29
+mult            stage2_ab_reg[30]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[30]  cell      hdl_instance_name         stage2_ab_reg[30]
+mult            stage2_ab_reg[30]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[30]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[30]  cell      member_order              30
+mult            stage2_ab_reg[31]  cell      is_a_generic_seq          true
+mult            stage2_ab_reg[31]  cell      hdl_instance_name         stage2_ab_reg[31]
+mult            stage2_ab_reg[31]  cell      ff_edge_sense             1
+mult            stage2_ab_reg[31]  cell      reg_group_name            stage2_ab_reg
+mult            stage2_ab_reg[31]  cell      member_order              31
+mult            stage3_res_reg[0]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[0]  cell      hdl_instance_name         stage3_res_reg[0]
+mult            stage3_res_reg[0]  cell      ff_edge_sense             1
+mult            stage3_res_reg[0]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[0]  cell      member_order              0
+mult            stage3_res_reg[1]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[1]  cell      hdl_instance_name         stage3_res_reg[1]
+mult            stage3_res_reg[1]  cell      ff_edge_sense             1
+mult            stage3_res_reg[1]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[1]  cell      member_order              1
+mult            stage3_res_reg[2]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[2]  cell      hdl_instance_name         stage3_res_reg[2]
+mult            stage3_res_reg[2]  cell      ff_edge_sense             1
+mult            stage3_res_reg[2]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[2]  cell      member_order              2
+mult            stage3_res_reg[3]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[3]  cell      hdl_instance_name         stage3_res_reg[3]
+mult            stage3_res_reg[3]  cell      ff_edge_sense             1
+mult            stage3_res_reg[3]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[3]  cell      member_order              3
+mult            stage3_res_reg[4]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[4]  cell      hdl_instance_name         stage3_res_reg[4]
+mult            stage3_res_reg[4]  cell      ff_edge_sense             1
+mult            stage3_res_reg[4]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[4]  cell      member_order              4
+mult            stage3_res_reg[5]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[5]  cell      hdl_instance_name         stage3_res_reg[5]
+mult            stage3_res_reg[5]  cell      ff_edge_sense             1
+mult            stage3_res_reg[5]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[5]  cell      member_order              5
+mult            stage3_res_reg[6]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[6]  cell      hdl_instance_name         stage3_res_reg[6]
+mult            stage3_res_reg[6]  cell      ff_edge_sense             1
+mult            stage3_res_reg[6]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[6]  cell      member_order              6
+mult            stage3_res_reg[7]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[7]  cell      hdl_instance_name         stage3_res_reg[7]
+mult            stage3_res_reg[7]  cell      ff_edge_sense             1
+mult            stage3_res_reg[7]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[7]  cell      member_order              7
+mult            stage3_res_reg[8]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[8]  cell      hdl_instance_name         stage3_res_reg[8]
+mult            stage3_res_reg[8]  cell      ff_edge_sense             1
+mult            stage3_res_reg[8]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[8]  cell      member_order              8
+mult            stage3_res_reg[9]  cell      is_a_generic_seq          true
+mult            stage3_res_reg[9]  cell      hdl_instance_name         stage3_res_reg[9]
+mult            stage3_res_reg[9]  cell      ff_edge_sense             1
+mult            stage3_res_reg[9]  cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[9]  cell      member_order              9
+mult            stage3_res_reg[10] cell      is_a_generic_seq          true
+mult            stage3_res_reg[10] cell      hdl_instance_name         stage3_res_reg[10]
+mult            stage3_res_reg[10] cell      ff_edge_sense             1
+mult            stage3_res_reg[10] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[10] cell      member_order              10
+mult            stage3_res_reg[11] cell      is_a_generic_seq          true
+mult            stage3_res_reg[11] cell      hdl_instance_name         stage3_res_reg[11]
+mult            stage3_res_reg[11] cell      ff_edge_sense             1
+mult            stage3_res_reg[11] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[11] cell      member_order              11
+mult            stage3_res_reg[12] cell      is_a_generic_seq          true
+mult            stage3_res_reg[12] cell      hdl_instance_name         stage3_res_reg[12]
+mult            stage3_res_reg[12] cell      ff_edge_sense             1
+mult            stage3_res_reg[12] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[12] cell      member_order              12
+mult            stage3_res_reg[13] cell      is_a_generic_seq          true
+mult            stage3_res_reg[13] cell      hdl_instance_name         stage3_res_reg[13]
+mult            stage3_res_reg[13] cell      ff_edge_sense             1
+mult            stage3_res_reg[13] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[13] cell      member_order              13
+mult            stage3_res_reg[14] cell      is_a_generic_seq          true
+mult            stage3_res_reg[14] cell      hdl_instance_name         stage3_res_reg[14]
+mult            stage3_res_reg[14] cell      ff_edge_sense             1
+mult            stage3_res_reg[14] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[14] cell      member_order              14
+mult            stage3_res_reg[15] cell      is_a_generic_seq          true
+mult            stage3_res_reg[15] cell      hdl_instance_name         stage3_res_reg[15]
+mult            stage3_res_reg[15] cell      ff_edge_sense             1
+mult            stage3_res_reg[15] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[15] cell      member_order              15
+mult            stage3_res_reg[16] cell      is_a_generic_seq          true
+mult            stage3_res_reg[16] cell      hdl_instance_name         stage3_res_reg[16]
+mult            stage3_res_reg[16] cell      ff_edge_sense             1
+mult            stage3_res_reg[16] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[16] cell      member_order              16
+mult            stage3_res_reg[17] cell      is_a_generic_seq          true
+mult            stage3_res_reg[17] cell      hdl_instance_name         stage3_res_reg[17]
+mult            stage3_res_reg[17] cell      ff_edge_sense             1
+mult            stage3_res_reg[17] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[17] cell      member_order              17
+mult            stage3_res_reg[18] cell      is_a_generic_seq          true
+mult            stage3_res_reg[18] cell      hdl_instance_name         stage3_res_reg[18]
+mult            stage3_res_reg[18] cell      ff_edge_sense             1
+mult            stage3_res_reg[18] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[18] cell      member_order              18
+mult            stage3_res_reg[19] cell      is_a_generic_seq          true
+mult            stage3_res_reg[19] cell      hdl_instance_name         stage3_res_reg[19]
+mult            stage3_res_reg[19] cell      ff_edge_sense             1
+mult            stage3_res_reg[19] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[19] cell      member_order              19
+mult            stage3_res_reg[20] cell      is_a_generic_seq          true
+mult            stage3_res_reg[20] cell      hdl_instance_name         stage3_res_reg[20]
+mult            stage3_res_reg[20] cell      ff_edge_sense             1
+mult            stage3_res_reg[20] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[20] cell      member_order              20
+mult            stage3_res_reg[21] cell      is_a_generic_seq          true
+mult            stage3_res_reg[21] cell      hdl_instance_name         stage3_res_reg[21]
+mult            stage3_res_reg[21] cell      ff_edge_sense             1
+mult            stage3_res_reg[21] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[21] cell      member_order              21
+mult            stage3_res_reg[22] cell      is_a_generic_seq          true
+mult            stage3_res_reg[22] cell      hdl_instance_name         stage3_res_reg[22]
+mult            stage3_res_reg[22] cell      ff_edge_sense             1
+mult            stage3_res_reg[22] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[22] cell      member_order              22
+mult            stage3_res_reg[23] cell      is_a_generic_seq          true
+mult            stage3_res_reg[23] cell      hdl_instance_name         stage3_res_reg[23]
+mult            stage3_res_reg[23] cell      ff_edge_sense             1
+mult            stage3_res_reg[23] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[23] cell      member_order              23
+mult            stage3_res_reg[24] cell      is_a_generic_seq          true
+mult            stage3_res_reg[24] cell      hdl_instance_name         stage3_res_reg[24]
+mult            stage3_res_reg[24] cell      ff_edge_sense             1
+mult            stage3_res_reg[24] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[24] cell      member_order              24
+mult            stage3_res_reg[25] cell      is_a_generic_seq          true
+mult            stage3_res_reg[25] cell      hdl_instance_name         stage3_res_reg[25]
+mult            stage3_res_reg[25] cell      ff_edge_sense             1
+mult            stage3_res_reg[25] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[25] cell      member_order              25
+mult            stage3_res_reg[26] cell      is_a_generic_seq          true
+mult            stage3_res_reg[26] cell      hdl_instance_name         stage3_res_reg[26]
+mult            stage3_res_reg[26] cell      ff_edge_sense             1
+mult            stage3_res_reg[26] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[26] cell      member_order              26
+mult            stage3_res_reg[27] cell      is_a_generic_seq          true
+mult            stage3_res_reg[27] cell      hdl_instance_name         stage3_res_reg[27]
+mult            stage3_res_reg[27] cell      ff_edge_sense             1
+mult            stage3_res_reg[27] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[27] cell      member_order              27
+mult            stage3_res_reg[28] cell      is_a_generic_seq          true
+mult            stage3_res_reg[28] cell      hdl_instance_name         stage3_res_reg[28]
+mult            stage3_res_reg[28] cell      ff_edge_sense             1
+mult            stage3_res_reg[28] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[28] cell      member_order              28
+mult            stage3_res_reg[29] cell      is_a_generic_seq          true
+mult            stage3_res_reg[29] cell      hdl_instance_name         stage3_res_reg[29]
+mult            stage3_res_reg[29] cell      ff_edge_sense             1
+mult            stage3_res_reg[29] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[29] cell      member_order              29
+mult            stage3_res_reg[30] cell      is_a_generic_seq          true
+mult            stage3_res_reg[30] cell      hdl_instance_name         stage3_res_reg[30]
+mult            stage3_res_reg[30] cell      ff_edge_sense             1
+mult            stage3_res_reg[30] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[30] cell      member_order              30
+mult            stage3_res_reg[31] cell      is_a_generic_seq          true
+mult            stage3_res_reg[31] cell      hdl_instance_name         stage3_res_reg[31]
+mult            stage3_res_reg[31] cell      ff_edge_sense             1
+mult            stage3_res_reg[31] cell      reg_group_name            stage3_res_reg
+mult            stage3_res_reg[31] cell      member_order              31
+mult            stage4_res_reg[0]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[0]  cell      hdl_instance_name         stage4_res_reg[0]
+mult            stage4_res_reg[0]  cell      ff_edge_sense             1
+mult            stage4_res_reg[0]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[0]  cell      member_order              0
+mult            stage4_res_reg[1]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[1]  cell      hdl_instance_name         stage4_res_reg[1]
+mult            stage4_res_reg[1]  cell      ff_edge_sense             1
+mult            stage4_res_reg[1]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[1]  cell      member_order              1
+mult            stage4_res_reg[2]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[2]  cell      hdl_instance_name         stage4_res_reg[2]
+mult            stage4_res_reg[2]  cell      ff_edge_sense             1
+mult            stage4_res_reg[2]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[2]  cell      member_order              2
+mult            stage4_res_reg[3]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[3]  cell      hdl_instance_name         stage4_res_reg[3]
+mult            stage4_res_reg[3]  cell      ff_edge_sense             1
+mult            stage4_res_reg[3]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[3]  cell      member_order              3
+mult            stage4_res_reg[4]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[4]  cell      hdl_instance_name         stage4_res_reg[4]
+mult            stage4_res_reg[4]  cell      ff_edge_sense             1
+mult            stage4_res_reg[4]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[4]  cell      member_order              4
+mult            stage4_res_reg[5]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[5]  cell      hdl_instance_name         stage4_res_reg[5]
+mult            stage4_res_reg[5]  cell      ff_edge_sense             1
+mult            stage4_res_reg[5]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[5]  cell      member_order              5
+mult            stage4_res_reg[6]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[6]  cell      hdl_instance_name         stage4_res_reg[6]
+mult            stage4_res_reg[6]  cell      ff_edge_sense             1
+mult            stage4_res_reg[6]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[6]  cell      member_order              6
+mult            stage4_res_reg[7]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[7]  cell      hdl_instance_name         stage4_res_reg[7]
+mult            stage4_res_reg[7]  cell      ff_edge_sense             1
+mult            stage4_res_reg[7]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[7]  cell      member_order              7
+mult            stage4_res_reg[8]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[8]  cell      hdl_instance_name         stage4_res_reg[8]
+mult            stage4_res_reg[8]  cell      ff_edge_sense             1
+mult            stage4_res_reg[8]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[8]  cell      member_order              8
+mult            stage4_res_reg[9]  cell      is_a_generic_seq          true
+mult            stage4_res_reg[9]  cell      hdl_instance_name         stage4_res_reg[9]
+mult            stage4_res_reg[9]  cell      ff_edge_sense             1
+mult            stage4_res_reg[9]  cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[9]  cell      member_order              9
+mult            stage4_res_reg[10] cell      is_a_generic_seq          true
+mult            stage4_res_reg[10] cell      hdl_instance_name         stage4_res_reg[10]
+mult            stage4_res_reg[10] cell      ff_edge_sense             1
+mult            stage4_res_reg[10] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[10] cell      member_order              10
+mult            stage4_res_reg[11] cell      is_a_generic_seq          true
+mult            stage4_res_reg[11] cell      hdl_instance_name         stage4_res_reg[11]
+mult            stage4_res_reg[11] cell      ff_edge_sense             1
+mult            stage4_res_reg[11] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[11] cell      member_order              11
+mult            stage4_res_reg[12] cell      is_a_generic_seq          true
+mult            stage4_res_reg[12] cell      hdl_instance_name         stage4_res_reg[12]
+mult            stage4_res_reg[12] cell      ff_edge_sense             1
+mult            stage4_res_reg[12] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[12] cell      member_order              12
+mult            stage4_res_reg[13] cell      is_a_generic_seq          true
+mult            stage4_res_reg[13] cell      hdl_instance_name         stage4_res_reg[13]
+mult            stage4_res_reg[13] cell      ff_edge_sense             1
+mult            stage4_res_reg[13] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[13] cell      member_order              13
+mult            stage4_res_reg[14] cell      is_a_generic_seq          true
+mult            stage4_res_reg[14] cell      hdl_instance_name         stage4_res_reg[14]
+mult            stage4_res_reg[14] cell      ff_edge_sense             1
+mult            stage4_res_reg[14] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[14] cell      member_order              14
+mult            stage4_res_reg[15] cell      is_a_generic_seq          true
+mult            stage4_res_reg[15] cell      hdl_instance_name         stage4_res_reg[15]
+mult            stage4_res_reg[15] cell      ff_edge_sense             1
+mult            stage4_res_reg[15] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[15] cell      member_order              15
+mult            stage4_res_reg[16] cell      is_a_generic_seq          true
+mult            stage4_res_reg[16] cell      hdl_instance_name         stage4_res_reg[16]
+mult            stage4_res_reg[16] cell      ff_edge_sense             1
+mult            stage4_res_reg[16] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[16] cell      member_order              16
+mult            stage4_res_reg[17] cell      is_a_generic_seq          true
+mult            stage4_res_reg[17] cell      hdl_instance_name         stage4_res_reg[17]
+mult            stage4_res_reg[17] cell      ff_edge_sense             1
+mult            stage4_res_reg[17] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[17] cell      member_order              17
+mult            stage4_res_reg[18] cell      is_a_generic_seq          true
+mult            stage4_res_reg[18] cell      hdl_instance_name         stage4_res_reg[18]
+mult            stage4_res_reg[18] cell      ff_edge_sense             1
+mult            stage4_res_reg[18] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[18] cell      member_order              18
+mult            stage4_res_reg[19] cell      is_a_generic_seq          true
+mult            stage4_res_reg[19] cell      hdl_instance_name         stage4_res_reg[19]
+mult            stage4_res_reg[19] cell      ff_edge_sense             1
+mult            stage4_res_reg[19] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[19] cell      member_order              19
+mult            stage4_res_reg[20] cell      is_a_generic_seq          true
+mult            stage4_res_reg[20] cell      hdl_instance_name         stage4_res_reg[20]
+mult            stage4_res_reg[20] cell      ff_edge_sense             1
+mult            stage4_res_reg[20] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[20] cell      member_order              20
+mult            stage4_res_reg[21] cell      is_a_generic_seq          true
+mult            stage4_res_reg[21] cell      hdl_instance_name         stage4_res_reg[21]
+mult            stage4_res_reg[21] cell      ff_edge_sense             1
+mult            stage4_res_reg[21] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[21] cell      member_order              21
+mult            stage4_res_reg[22] cell      is_a_generic_seq          true
+mult            stage4_res_reg[22] cell      hdl_instance_name         stage4_res_reg[22]
+mult            stage4_res_reg[22] cell      ff_edge_sense             1
+mult            stage4_res_reg[22] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[22] cell      member_order              22
+mult            stage4_res_reg[23] cell      is_a_generic_seq          true
+mult            stage4_res_reg[23] cell      hdl_instance_name         stage4_res_reg[23]
+mult            stage4_res_reg[23] cell      ff_edge_sense             1
+mult            stage4_res_reg[23] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[23] cell      member_order              23
+mult            stage4_res_reg[24] cell      is_a_generic_seq          true
+mult            stage4_res_reg[24] cell      hdl_instance_name         stage4_res_reg[24]
+mult            stage4_res_reg[24] cell      ff_edge_sense             1
+mult            stage4_res_reg[24] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[24] cell      member_order              24
+mult            stage4_res_reg[25] cell      is_a_generic_seq          true
+mult            stage4_res_reg[25] cell      hdl_instance_name         stage4_res_reg[25]
+mult            stage4_res_reg[25] cell      ff_edge_sense             1
+mult            stage4_res_reg[25] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[25] cell      member_order              25
+mult            stage4_res_reg[26] cell      is_a_generic_seq          true
+mult            stage4_res_reg[26] cell      hdl_instance_name         stage4_res_reg[26]
+mult            stage4_res_reg[26] cell      ff_edge_sense             1
+mult            stage4_res_reg[26] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[26] cell      member_order              26
+mult            stage4_res_reg[27] cell      is_a_generic_seq          true
+mult            stage4_res_reg[27] cell      hdl_instance_name         stage4_res_reg[27]
+mult            stage4_res_reg[27] cell      ff_edge_sense             1
+mult            stage4_res_reg[27] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[27] cell      member_order              27
+mult            stage4_res_reg[28] cell      is_a_generic_seq          true
+mult            stage4_res_reg[28] cell      hdl_instance_name         stage4_res_reg[28]
+mult            stage4_res_reg[28] cell      ff_edge_sense             1
+mult            stage4_res_reg[28] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[28] cell      member_order              28
+mult            stage4_res_reg[29] cell      is_a_generic_seq          true
+mult            stage4_res_reg[29] cell      hdl_instance_name         stage4_res_reg[29]
+mult            stage4_res_reg[29] cell      ff_edge_sense             1
+mult            stage4_res_reg[29] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[29] cell      member_order              29
+mult            stage4_res_reg[30] cell      is_a_generic_seq          true
+mult            stage4_res_reg[30] cell      hdl_instance_name         stage4_res_reg[30]
+mult            stage4_res_reg[30] cell      ff_edge_sense             1
+mult            stage4_res_reg[30] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[30] cell      member_order              30
+mult            stage4_res_reg[31] cell      is_a_generic_seq          true
+mult            stage4_res_reg[31] cell      hdl_instance_name         stage4_res_reg[31]
+mult            stage4_res_reg[31] cell      ff_edge_sense             1
+mult            stage4_res_reg[31] cell      reg_group_name            stage4_res_reg
+mult            stage4_res_reg[31] cell      member_order              31
+mult            sub_32             cell      dbl_keep                  false
+mult            A[0]               net       net_original_name         A[0]
+mult            A[1]               net       net_original_name         A[1]
+mult            A[2]               net       net_original_name         A[2]
+mult            A[3]               net       net_original_name         A[3]
+mult            A[4]               net       net_original_name         A[4]
+mult            A[5]               net       net_original_name         A[5]
+mult            A[6]               net       net_original_name         A[6]
+mult            A[7]               net       net_original_name         A[7]
+mult            A[8]               net       net_original_name         A[8]
+mult            A[9]               net       net_original_name         A[9]
+mult            A[10]              net       net_original_name         A[10]
+mult            A[11]              net       net_original_name         A[11]
+mult            A[12]              net       net_original_name         A[12]
+mult            A[13]              net       net_original_name         A[13]
+mult            A[14]              net       net_original_name         A[14]
+mult            A[15]              net       net_original_name         A[15]
+mult            B[0]               net       net_original_name         B[0]
+mult            B[1]               net       net_original_name         B[1]
+mult            B[2]               net       net_original_name         B[2]
+mult            B[3]               net       net_original_name         B[3]
+mult            B[4]               net       net_original_name         B[4]
+mult            B[5]               net       net_original_name         B[5]
+mult            B[6]               net       net_original_name         B[6]
+mult            B[7]               net       net_original_name         B[7]
+mult            B[8]               net       net_original_name         B[8]
+mult            B[9]               net       net_original_name         B[9]
+mult            B[10]              net       net_original_name         B[10]
+mult            B[11]              net       net_original_name         B[11]
+mult            B[12]              net       net_original_name         B[12]
+mult            B[13]              net       net_original_name         B[13]
+mult            B[14]              net       net_original_name         B[14]
+mult            B[15]              net       net_original_name         B[15]
+mult            CLK                net       net_original_name         CLK
+mult            RESET              net       net_original_name         RESET
+mult            RESULT[0]          net       net_original_name         RESULT[0]
+mult            RESULT[1]          net       net_original_name         RESULT[1]
+mult            RESULT[2]          net       net_original_name         RESULT[2]
+mult            RESULT[3]          net       net_original_name         RESULT[3]
+mult            RESULT[4]          net       net_original_name         RESULT[4]
+mult            RESULT[5]          net       net_original_name         RESULT[5]
+mult            RESULT[6]          net       net_original_name         RESULT[6]
+mult            RESULT[7]          net       net_original_name         RESULT[7]
+mult            RESULT[8]          net       net_original_name         RESULT[8]
+mult            RESULT[9]          net       net_original_name         RESULT[9]
+mult            RESULT[10]         net       net_original_name         RESULT[10]
+mult            RESULT[11]         net       net_original_name         RESULT[11]
+mult            RESULT[12]         net       net_original_name         RESULT[12]
+mult            RESULT[13]         net       net_original_name         RESULT[13]
+mult            RESULT[14]         net       net_original_name         RESULT[14]
+mult            RESULT[15]         net       net_original_name         RESULT[15]
+mult            RESULT[16]         net       net_original_name         RESULT[16]
+mult            RESULT[17]         net       net_original_name         RESULT[17]
+mult            RESULT[18]         net       net_original_name         RESULT[18]
+mult            RESULT[19]         net       net_original_name         RESULT[19]
+mult            RESULT[20]         net       net_original_name         RESULT[20]
+mult            RESULT[21]         net       net_original_name         RESULT[21]
+mult            RESULT[22]         net       net_original_name         RESULT[22]
+mult            RESULT[23]         net       net_original_name         RESULT[23]
+mult            RESULT[24]         net       net_original_name         RESULT[24]
+mult            RESULT[25]         net       net_original_name         RESULT[25]
+mult            RESULT[26]         net       net_original_name         RESULT[26]
+mult            RESULT[27]         net       net_original_name         RESULT[27]
+mult            RESULT[28]         net       net_original_name         RESULT[28]
+mult            RESULT[29]         net       net_original_name         RESULT[29]
+mult            RESULT[30]         net       net_original_name         RESULT[30]
+mult            RESULT[31]         net       net_original_name         RESULT[31]
+mult            stage1_a2[0]       net       net_original_name         stage1_a2[0]
+mult            stage1_a2[1]       net       net_original_name         stage1_a2[1]
+mult            stage1_a2[2]       net       net_original_name         stage1_a2[2]
+mult            stage1_a2[3]       net       net_original_name         stage1_a2[3]
+mult            stage1_a2[4]       net       net_original_name         stage1_a2[4]
+mult            stage1_a2[5]       net       net_original_name         stage1_a2[5]
+mult            stage1_a2[6]       net       net_original_name         stage1_a2[6]
+mult            stage1_a2[7]       net       net_original_name         stage1_a2[7]
+mult            stage1_a2[8]       net       net_original_name         stage1_a2[8]
+mult            stage1_a2[9]       net       net_original_name         stage1_a2[9]
+mult            stage1_a2[10]      net       net_original_name         stage1_a2[10]
+mult            stage1_a2[11]      net       net_original_name         stage1_a2[11]
+mult            stage1_a2[12]      net       net_original_name         stage1_a2[12]
+mult            stage1_a2[13]      net       net_original_name         stage1_a2[13]
+mult            stage1_a2[14]      net       net_original_name         stage1_a2[14]
+mult            stage1_a2[15]      net       net_original_name         stage1_a2[15]
+mult            stage1_a2[16]      net       net_original_name         stage1_a2[16]
+mult            stage1_a2[17]      net       net_original_name         stage1_a2[17]
+mult            stage1_a2[18]      net       net_original_name         stage1_a2[18]
+mult            stage1_a2[19]      net       net_original_name         stage1_a2[19]
+mult            stage1_a2[20]      net       net_original_name         stage1_a2[20]
+mult            stage1_a2[21]      net       net_original_name         stage1_a2[21]
+mult            stage1_a2[22]      net       net_original_name         stage1_a2[22]
+mult            stage1_a2[23]      net       net_original_name         stage1_a2[23]
+mult            stage1_a2[24]      net       net_original_name         stage1_a2[24]
+mult            stage1_a2[25]      net       net_original_name         stage1_a2[25]
+mult            stage1_a2[26]      net       net_original_name         stage1_a2[26]
+mult            stage1_a2[27]      net       net_original_name         stage1_a2[27]
+mult            stage1_a2[28]      net       net_original_name         stage1_a2[28]
+mult            stage1_a2[29]      net       net_original_name         stage1_a2[29]
+mult            stage1_a2[30]      net       net_original_name         stage1_a2[30]
+mult            stage1_a2[31]      net       net_original_name         stage1_a2[31]
+mult            stage2_ab[0]       net       net_original_name         stage2_ab[0]
+mult            stage2_ab[1]       net       net_original_name         stage2_ab[1]
+mult            stage2_ab[2]       net       net_original_name         stage2_ab[2]
+mult            stage2_ab[3]       net       net_original_name         stage2_ab[3]
+mult            stage2_ab[4]       net       net_original_name         stage2_ab[4]
+mult            stage2_ab[5]       net       net_original_name         stage2_ab[5]
+mult            stage2_ab[6]       net       net_original_name         stage2_ab[6]
+mult            stage2_ab[7]       net       net_original_name         stage2_ab[7]
+mult            stage2_ab[8]       net       net_original_name         stage2_ab[8]
+mult            stage2_ab[9]       net       net_original_name         stage2_ab[9]
+mult            stage2_ab[10]      net       net_original_name         stage2_ab[10]
+mult            stage2_ab[11]      net       net_original_name         stage2_ab[11]
+mult            stage2_ab[12]      net       net_original_name         stage2_ab[12]
+mult            stage2_ab[13]      net       net_original_name         stage2_ab[13]
+mult            stage2_ab[14]      net       net_original_name         stage2_ab[14]
+mult            stage2_ab[15]      net       net_original_name         stage2_ab[15]
+mult            stage2_ab[16]      net       net_original_name         stage2_ab[16]
+mult            stage2_ab[17]      net       net_original_name         stage2_ab[17]
+mult            stage2_ab[18]      net       net_original_name         stage2_ab[18]
+mult            stage2_ab[19]      net       net_original_name         stage2_ab[19]
+mult            stage2_ab[20]      net       net_original_name         stage2_ab[20]
+mult            stage2_ab[21]      net       net_original_name         stage2_ab[21]
+mult            stage2_ab[22]      net       net_original_name         stage2_ab[22]
+mult            stage2_ab[23]      net       net_original_name         stage2_ab[23]
+mult            stage2_ab[24]      net       net_original_name         stage2_ab[24]
+mult            stage2_ab[25]      net       net_original_name         stage2_ab[25]
+mult            stage2_ab[26]      net       net_original_name         stage2_ab[26]
+mult            stage2_ab[27]      net       net_original_name         stage2_ab[27]
+mult            stage2_ab[28]      net       net_original_name         stage2_ab[28]
+mult            stage2_ab[29]      net       net_original_name         stage2_ab[29]
+mult            stage2_ab[30]      net       net_original_name         stage2_ab[30]
+mult            stage2_ab[31]      net       net_original_name         stage2_ab[31]
+mult            stage3_res[0]      net       net_original_name         stage3_res[0]
+mult            stage3_res[1]      net       net_original_name         stage3_res[1]
+mult            stage3_res[2]      net       net_original_name         stage3_res[2]
+mult            stage3_res[3]      net       net_original_name         stage3_res[3]
+mult            stage3_res[4]      net       net_original_name         stage3_res[4]
+mult            stage3_res[5]      net       net_original_name         stage3_res[5]
+mult            stage3_res[6]      net       net_original_name         stage3_res[6]
+mult            stage3_res[7]      net       net_original_name         stage3_res[7]
+mult            stage3_res[8]      net       net_original_name         stage3_res[8]
+mult            stage3_res[9]      net       net_original_name         stage3_res[9]
+mult            stage3_res[10]     net       net_original_name         stage3_res[10]
+mult            stage3_res[11]     net       net_original_name         stage3_res[11]
+mult            stage3_res[12]     net       net_original_name         stage3_res[12]
+mult            stage3_res[13]     net       net_original_name         stage3_res[13]
+mult            stage3_res[14]     net       net_original_name         stage3_res[14]
+mult            stage3_res[15]     net       net_original_name         stage3_res[15]
+mult            stage3_res[16]     net       net_original_name         stage3_res[16]
+mult            stage3_res[17]     net       net_original_name         stage3_res[17]
+mult            stage3_res[18]     net       net_original_name         stage3_res[18]
+mult            stage3_res[19]     net       net_original_name         stage3_res[19]
+mult            stage3_res[20]     net       net_original_name         stage3_res[20]
+mult            stage3_res[21]     net       net_original_name         stage3_res[21]
+mult            stage3_res[22]     net       net_original_name         stage3_res[22]
+mult            stage3_res[23]     net       net_original_name         stage3_res[23]
+mult            stage3_res[24]     net       net_original_name         stage3_res[24]
+mult            stage3_res[25]     net       net_original_name         stage3_res[25]
+mult            stage3_res[26]     net       net_original_name         stage3_res[26]
+mult            stage3_res[27]     net       net_original_name         stage3_res[27]
+mult            stage3_res[28]     net       net_original_name         stage3_res[28]
+mult            stage3_res[29]     net       net_original_name         stage3_res[29]
+mult            stage3_res[30]     net       net_original_name         stage3_res[30]
+mult            stage3_res[31]     net       net_original_name         stage3_res[31]
+mult            stage4_res[0]      net       net_original_name         stage4_res[0]
+mult            stage4_res[1]      net       net_original_name         stage4_res[1]
+mult            stage4_res[2]      net       net_original_name         stage4_res[2]
+mult            stage4_res[3]      net       net_original_name         stage4_res[3]
+mult            stage4_res[4]      net       net_original_name         stage4_res[4]
+mult            stage4_res[5]      net       net_original_name         stage4_res[5]
+mult            stage4_res[6]      net       net_original_name         stage4_res[6]
+mult            stage4_res[7]      net       net_original_name         stage4_res[7]
+mult            stage4_res[8]      net       net_original_name         stage4_res[8]
+mult            stage4_res[9]      net       net_original_name         stage4_res[9]
+mult            stage4_res[10]     net       net_original_name         stage4_res[10]
+mult            stage4_res[11]     net       net_original_name         stage4_res[11]
+mult            stage4_res[12]     net       net_original_name         stage4_res[12]
+mult            stage4_res[13]     net       net_original_name         stage4_res[13]
+mult            stage4_res[14]     net       net_original_name         stage4_res[14]
+mult            stage4_res[15]     net       net_original_name         stage4_res[15]
+mult            stage4_res[16]     net       net_original_name         stage4_res[16]
+mult            stage4_res[17]     net       net_original_name         stage4_res[17]
+mult            stage4_res[18]     net       net_original_name         stage4_res[18]
+mult            stage4_res[19]     net       net_original_name         stage4_res[19]
+mult            stage4_res[20]     net       net_original_name         stage4_res[20]
+mult            stage4_res[21]     net       net_original_name         stage4_res[21]
+mult            stage4_res[22]     net       net_original_name         stage4_res[22]
+mult            stage4_res[23]     net       net_original_name         stage4_res[23]
+mult            stage4_res[24]     net       net_original_name         stage4_res[24]
+mult            stage4_res[25]     net       net_original_name         stage4_res[25]
+mult            stage4_res[26]     net       net_original_name         stage4_res[26]
+mult            stage4_res[27]     net       net_original_name         stage4_res[27]
+mult            stage4_res[28]     net       net_original_name         stage4_res[28]
+mult            stage4_res[29]     net       net_original_name         stage4_res[29]
+mult            stage4_res[30]     net       net_original_name         stage4_res[30]
+mult            stage4_res[31]     net       net_original_name         stage4_res[31]
+mult            A[0]               port      hdl_instance_name         A[0]
+mult            A[1]               port      hdl_instance_name         A[1]
+mult            A[2]               port      hdl_instance_name         A[2]
+mult            A[3]               port      hdl_instance_name         A[3]
+mult            A[4]               port      hdl_instance_name         A[4]
+mult            A[5]               port      hdl_instance_name         A[5]
+mult            A[6]               port      hdl_instance_name         A[6]
+mult            A[7]               port      hdl_instance_name         A[7]
+mult            A[8]               port      hdl_instance_name         A[8]
+mult            A[9]               port      hdl_instance_name         A[9]
+mult            A[10]              port      hdl_instance_name         A[10]
+mult            A[11]              port      hdl_instance_name         A[11]
+mult            A[12]              port      hdl_instance_name         A[12]
+mult            A[13]              port      hdl_instance_name         A[13]
+mult            A[14]              port      hdl_instance_name         A[14]
+mult            A[15]              port      hdl_instance_name         A[15]
+mult            B[0]               port      hdl_instance_name         B[0]
+mult            B[1]               port      hdl_instance_name         B[1]
+mult            B[2]               port      hdl_instance_name         B[2]
+mult            B[3]               port      hdl_instance_name         B[3]
+mult            B[4]               port      hdl_instance_name         B[4]
+mult            B[5]               port      hdl_instance_name         B[5]
+mult            B[6]               port      hdl_instance_name         B[6]
+mult            B[7]               port      hdl_instance_name         B[7]
+mult            B[8]               port      hdl_instance_name         B[8]
+mult            B[9]               port      hdl_instance_name         B[9]
+mult            B[10]              port      hdl_instance_name         B[10]
+mult            B[11]              port      hdl_instance_name         B[11]
+mult            B[12]              port      hdl_instance_name         B[12]
+mult            B[13]              port      hdl_instance_name         B[13]
+mult            B[14]              port      hdl_instance_name         B[14]
+mult            B[15]              port      hdl_instance_name         B[15]
+mult            CLK                port      dont_touch_network        true
+mult            CLK                port      hdl_instance_name         CLK
+mult            RESET              port      hdl_instance_name         RESET
+mult            RESULT[0]          port      load                      0.009269
+mult            RESULT[0]          port      hdl_instance_name         RESULT[0]
+mult            RESULT[1]          port      load                      0.009269
+mult            RESULT[1]          port      hdl_instance_name         RESULT[1]
+mult            RESULT[2]          port      load                      0.009269
+mult            RESULT[2]          port      hdl_instance_name         RESULT[2]
+mult            RESULT[3]          port      load                      0.009269
+mult            RESULT[3]          port      hdl_instance_name         RESULT[3]
+mult            RESULT[4]          port      load                      0.009269
+mult            RESULT[4]          port      hdl_instance_name         RESULT[4]
+mult            RESULT[5]          port      load                      0.009269
+mult            RESULT[5]          port      hdl_instance_name         RESULT[5]
+mult            RESULT[6]          port      load                      0.009269
+mult            RESULT[6]          port      hdl_instance_name         RESULT[6]
+mult            RESULT[7]          port      load                      0.009269
+mult            RESULT[7]          port      hdl_instance_name         RESULT[7]
+mult            RESULT[8]          port      load                      0.009269
+mult            RESULT[8]          port      hdl_instance_name         RESULT[8]
+mult            RESULT[9]          port      load                      0.009269
+mult            RESULT[9]          port      hdl_instance_name         RESULT[9]
+mult            RESULT[10]         port      load                      0.009269
+mult            RESULT[10]         port      hdl_instance_name         RESULT[10]
+mult            RESULT[11]         port      load                      0.009269
+mult            RESULT[11]         port      hdl_instance_name         RESULT[11]
+mult            RESULT[12]         port      load                      0.009269
+mult            RESULT[12]         port      hdl_instance_name         RESULT[12]
+mult            RESULT[13]         port      load                      0.009269
+mult            RESULT[13]         port      hdl_instance_name         RESULT[13]
+mult            RESULT[14]         port      load                      0.009269
+mult            RESULT[14]         port      hdl_instance_name         RESULT[14]
+mult            RESULT[15]         port      load                      0.009269
+mult            RESULT[15]         port      hdl_instance_name         RESULT[15]
+mult            RESULT[16]         port      load                      0.009269
+mult            RESULT[16]         port      hdl_instance_name         RESULT[16]
+mult            RESULT[17]         port      load                      0.009269
+mult            RESULT[17]         port      hdl_instance_name         RESULT[17]
+mult            RESULT[18]         port      load                      0.009269
+mult            RESULT[18]         port      hdl_instance_name         RESULT[18]
+mult            RESULT[19]         port      load                      0.009269
+mult            RESULT[19]         port      hdl_instance_name         RESULT[19]
+mult            RESULT[20]         port      load                      0.009269
+mult            RESULT[20]         port      hdl_instance_name         RESULT[20]
+mult            RESULT[21]         port      load                      0.009269
+mult            RESULT[21]         port      hdl_instance_name         RESULT[21]
+mult            RESULT[22]         port      load                      0.009269
+mult            RESULT[22]         port      hdl_instance_name         RESULT[22]
+mult            RESULT[23]         port      load                      0.009269
+mult            RESULT[23]         port      hdl_instance_name         RESULT[23]
+mult            RESULT[24]         port      load                      0.009269
+mult            RESULT[24]         port      hdl_instance_name         RESULT[24]
+mult            RESULT[25]         port      load                      0.009269
+mult            RESULT[25]         port      hdl_instance_name         RESULT[25]
+mult            RESULT[26]         port      load                      0.009269
+mult            RESULT[26]         port      hdl_instance_name         RESULT[26]
+mult            RESULT[27]         port      load                      0.009269
+mult            RESULT[27]         port      hdl_instance_name         RESULT[27]
+mult            RESULT[28]         port      load                      0.009269
+mult            RESULT[28]         port      hdl_instance_name         RESULT[28]
+mult            RESULT[29]         port      load                      0.009269
+mult            RESULT[29]         port      hdl_instance_name         RESULT[29]
+mult            RESULT[30]         port      load                      0.009269
+mult            RESULT[30]         port      hdl_instance_name         RESULT[30]
+mult            RESULT[31]         port      load                      0.009269
+mult            RESULT[31]         port      hdl_instance_name         RESULT[31]
+mult            *MULT_TC_OP_16_16_32
+                                   reference canonical_name            MULT_TC_OP_1_1_1
+mult            *SUB_TC_OP_32_32_32
+                                   reference canonical_name            SUB_TC_OP_1_1_1
+
+1
+#----------------------------------------------------------------------#
+#                                 WRITE                                #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+link
+
+  Linking design 'mult'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  mult                        /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.db
+  scadv12_cmos10sf_rvt_tt_1p0v_25c (library)
+                              /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+  dw_foundation.sldb (library)
+                              /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb
+
+1
+write_sdc $design_name.rtlopt.sdc
+1
+write -format ddc -hierarchy -output $design_name.rtlopt.ddc
+Writing ddc file 'mult.rtlopt.ddc'.
+1
+write -format verilog -hierarchy -output $design_name.rtlopt.v
+Writing verilog file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.v'.
+1
+checkpoint write
+CPU-write: 5
+MEM-write: 235112
+CLK-write: 1737749659
+exit
+
+Memory usage for this session 229 Mbytes.
+Memory usage for this session including child processes 229 Mbytes.
+CPU usage for this session 5 seconds ( 0.00 hours ).
+Elapsed time for this session 6 seconds ( 0.00 hours ).
+
+Thank you...

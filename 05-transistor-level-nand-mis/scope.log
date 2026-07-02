@@ -1,0 +1,228 @@
+ScopeSigMgr:loadpffile /home/u1538580/Adv_VLSI/Lab_5/nand2-7nm.tr0 1 openonly
+# PF:1
+wm geometry .sigmgr._PF:1 232x342+683+384
+pf:read PF:1 v(a0) v(b0) v(o0) v(a1) v(b1) v(o1)
+# WF:1:1 WF:1:2 WF:1:3 WF:1:4 WF:1:5 WF:1:6
+Graph addsignal {WF:1:1 WF:1:2 WF:1:3 WF:1:4 WF:1:5 WF:1:6} -region {new new new new new new} -yview {real(y) real(y) real(y) real(y) real(y) real(y)} -xview {real(x) real(x) real(x) real(x) real(x) real(x)} -tracehi {2 2 2 2 2 2}
+# Signal0 Signal1 Signal2 Signal3 Signal4 Signal5
+Mdi:Resize 661 486
+Mdi:Move 5 5
+wm geometry .sigmgr._PF:1 232x342+674+343
+wm geometry .sigmgr._PF:1 232x342+678+343
+wm geometry .sigmgr._PF:1 232x342+709+343
+wm geometry .sigmgr._PF:1 232x342+729+343
+wm geometry .sigmgr._PF:1 232x342+756+343
+wm geometry .sigmgr._PF:1 232x342+779+343
+wm geometry .sigmgr._PF:1 232x342+827+343
+wm geometry .sigmgr._PF:1 232x342+842+326
+wm geometry .sigmgr._PF:1 232x342+848+326
+wm geometry .sigmgr._PF:1 232x342+871+326
+wm geometry .sigmgr._PF:1 232x342+875+326
+wm geometry .sigmgr._PF:1 232x342+887+326
+wm geometry .sigmgr._PF:1 232x342+890+326
+wm geometry .sigmgr._PF:1 232x342+901+326
+wm geometry .sigmgr._PF:1 232x342+908+327
+wm geometry .sigmgr._PF:1 232x342+916+328
+wm geometry .sigmgr._PF:1 232x342+917+328
+wm geometry .sigmgr._PF:1 232x342+949+327
+wm geometry .sigmgr._PF:1 232x342+964+324
+wm geometry .sigmgr._PF:1 232x342+969+323
+wm geometry .sigmgr._PF:1 232x342+970+323
+wm geometry .sigmgr._PF:1 232x342+988+323
+wm geometry .sigmgr._PF:1 232x342+999+323
+wm geometry .sigmgr._PF:1 232x342+1005+323
+wm geometry .sigmgr._PF:1 232x342+1007+323
+wm geometry .sigmgr._PF:1 232x342+1013+323
+wm geometry .sigmgr._PF:1 232x342+1015+323
+wm geometry .sigmgr._PF:1 232x342+1018+323
+wm geometry .sigmgr._PF:1 232x342+1019+323
+wm geometry .sigmgr._PF:1 232x342+1024+323
+wm geometry .sigmgr._PF:1 232x342+1029+323
+Graph:Select Graph0
+Graph:DSel
+Graph itemselect Signal4 add
+# Signal4
+Graph sigconfig Signal4 -region 3 -rgnindex 1
+Graph:DSel
+Graph itemselect Signal5 add
+# Signal5
+Graph sigconfig Signal5 -region 3 -rgnindex 2
+Graph:DSel
+Graph itemselect Signal0 add
+# Signal0
+Graph sigconfig Signal0 -region 3 -rgnindex 3
+Graph:DSel
+Graph itemselect Signal1 add
+# Signal1
+Graph sigconfig Signal1 -region 2 -rgnindex 4
+Graph:DSel
+Graph itemselect Signal2 add
+# Signal2
+Graph sigconfig Signal2 -region 1 -rgnindex 5
+Mdi:Resize 892 486
+Mdi:Move 5 5
+Mdi:Resize 919 486
+Mdi:Move 5 5
+Graph:DSel
+ScopeSigMgr:Unload 0 {{(1) nand2-7nm.tr0}}
+Graph0 delsignal Signal0
+Graph0 delsignal Signal1
+Graph0 delsignal Signal2
+Graph0 delsignal Signal3
+Graph0 delsignal Signal4
+Graph0 delsignal Signal5
+ScopeSigMgr:loadpffile /home/u1538580/Adv_VLSI/Lab_5/nand2-32nm.tr0 1 openonly
+# PF:2
+wm geometry .sigmgr._PF:2 232x342+683+384
+wm geometry .sigmgr._PF:2 232x342+676+343
+wm geometry .sigmgr._PF:2 232x342+684+343
+wm geometry .sigmgr._PF:2 232x342+691+343
+wm geometry .sigmgr._PF:2 232x342+733+343
+wm geometry .sigmgr._PF:2 232x342+780+343
+wm geometry .sigmgr._PF:2 232x342+802+343
+wm geometry .sigmgr._PF:2 232x342+815+343
+wm geometry .sigmgr._PF:2 232x342+853+343
+wm geometry .sigmgr._PF:2 232x342+863+343
+wm geometry .sigmgr._PF:2 232x342+882+343
+wm geometry .sigmgr._PF:2 232x342+904+343
+wm geometry .sigmgr._PF:2 232x342+911+343
+wm geometry .sigmgr._PF:2 232x342+927+343
+wm geometry .sigmgr._PF:2 232x342+938+343
+wm geometry .sigmgr._PF:2 232x342+948+343
+wm geometry .sigmgr._PF:2 232x342+970+343
+wm geometry .sigmgr._PF:2 232x342+986+343
+wm geometry .sigmgr._PF:2 232x342+987+343
+wm geometry .sigmgr._PF:2 232x342+988+343
+wm geometry .sigmgr._PF:2 232x342+989+343
+wm geometry .sigmgr._PF:2 232x342+988+343
+wm geometry .sigmgr._PF:2 232x342+987+343
+wm geometry .sigmgr._PF:2 232x342+983+343
+wm geometry .sigmgr._PF:2 232x342+981+343
+wm geometry .sigmgr._PF:2 232x342+980+343
+wm geometry .sigmgr._PF:2 232x342+977+343
+wm geometry .sigmgr._PF:2 232x342+976+343
+wm geometry .sigmgr._PF:2 232x342+975+343
+wm geometry .sigmgr._PF:2 232x342+974+343
+wm geometry .sigmgr._PF:2 232x342+973+343
+wm geometry .sigmgr._PF:2 232x342+972+343
+pf:read PF:2 v(a0) v(b0) v(o0) v(a1) v(b1) v(o1)
+# WF:2:1 WF:2:2 WF:2:4 WF:2:5 WF:2:6 WF:2:7
+Graph addsignal {WF:2:1 WF:2:2 WF:2:4 WF:2:5 WF:2:6 WF:2:7} -region {new new new new new new} -yview {real(y) real(y) real(y) real(y) real(y) real(y)} -xview {real(x) real(x) real(x) real(x) real(x) real(x)} -tracehi {2 2 2 2 2 2}
+# Signal0 Signal1 Signal2 Signal3 Signal4 Signal5
+Graph:Select Graph0
+Graph:DSel
+Graph itemselect Signal4 add
+# Signal4
+Graph sigconfig Signal4 -region 3 -rgnindex 1
+Graph:DSel
+Graph itemselect Signal5 add
+# Signal5
+Graph sigconfig Signal5 -region 3 -rgnindex 2
+Graph:DSel
+Graph itemselect Signal0 add
+# Signal0
+Graph sigconfig Signal0 -region 3 -rgnindex 3
+Graph:DSel
+Graph itemselect Signal1 add
+# Signal1
+Graph sigconfig Signal1 -region 2 -rgnindex 4
+Graph:DSel
+Graph itemselect Signal2 add
+# Signal2
+Graph sigconfig Signal2 -region 1 -rgnindex 5
+Graph:DSel
+Graph:DSel
+Graph itemselect Signal1 add
+# Signal1
+Graph:DSel
+ScopeSigMgr:Unload 0 {{(1) nand2-32nm.tr0}}
+Graph0 delsignal Signal0
+Graph0 delsignal Signal1
+Graph0 delsignal Signal2
+Graph0 delsignal Signal3
+Graph0 delsignal Signal4
+Graph0 delsignal Signal5
+ScopeSigMgr:loadpffile /home/u1538580/Adv_VLSI/Lab_5/nand2-130nm.tr0 1 openonly
+# PF:3
+wm geometry .sigmgr._PF:3 232x342+683+384
+wm geometry .sigmgr._PF:3 232x342+690+343
+wm geometry .sigmgr._PF:3 232x342+695+343
+wm geometry .sigmgr._PF:3 232x342+711+343
+wm geometry .sigmgr._PF:3 232x342+769+343
+wm geometry .sigmgr._PF:3 232x342+785+343
+wm geometry .sigmgr._PF:3 232x342+797+343
+wm geometry .sigmgr._PF:3 232x342+819+343
+wm geometry .sigmgr._PF:3 232x342+833+343
+wm geometry .sigmgr._PF:3 232x342+840+343
+wm geometry .sigmgr._PF:3 232x342+850+343
+wm geometry .sigmgr._PF:3 232x342+859+343
+wm geometry .sigmgr._PF:3 232x342+863+343
+wm geometry .sigmgr._PF:3 232x342+871+343
+wm geometry .sigmgr._PF:3 232x342+872+343
+wm geometry .sigmgr._PF:3 232x342+880+343
+wm geometry .sigmgr._PF:3 232x342+885+343
+wm geometry .sigmgr._PF:3 232x342+892+343
+wm geometry .sigmgr._PF:3 232x342+895+343
+wm geometry .sigmgr._PF:3 232x342+897+343
+wm geometry .sigmgr._PF:3 232x342+898+343
+wm geometry .sigmgr._PF:3 232x342+900+343
+wm geometry .sigmgr._PF:3 232x342+905+343
+wm geometry .sigmgr._PF:3 232x342+910+343
+wm geometry .sigmgr._PF:3 232x342+916+343
+wm geometry .sigmgr._PF:3 232x342+919+343
+wm geometry .sigmgr._PF:3 232x342+923+326
+wm geometry .sigmgr._PF:3 232x342+924+326
+wm geometry .sigmgr._PF:3 232x342+930+325
+wm geometry .sigmgr._PF:3 232x342+933+324
+wm geometry .sigmgr._PF:3 232x342+934+323
+wm geometry .sigmgr._PF:3 232x342+936+323
+wm geometry .sigmgr._PF:3 232x342+937+322
+wm geometry .sigmgr._PF:3 232x342+938+321
+wm geometry .sigmgr._PF:3 232x342+938+320
+wm geometry .sigmgr._PF:3 232x342+939+320
+wm geometry .sigmgr._PF:3 232x342+942+320
+wm geometry .sigmgr._PF:3 232x342+943+320
+wm geometry .sigmgr._PF:3 232x342+944+320
+wm geometry .sigmgr._PF:3 232x342+945+320
+wm geometry .sigmgr._PF:3 232x342+946+320
+wm geometry .sigmgr._PF:3 232x342+946+321
+wm geometry .sigmgr._PF:3 232x342+947+321
+wm geometry .sigmgr._PF:3 232x342+948+321
+wm geometry .sigmgr._PF:3 232x342+949+323
+wm geometry .sigmgr._PF:3 232x342+949+324
+wm geometry .sigmgr._PF:3 232x342+950+324
+wm geometry .sigmgr._PF:3 232x342+950+325
+wm geometry .sigmgr._PF:3 232x342+952+325
+wm geometry .sigmgr._PF:3 232x342+953+325
+wm geometry .sigmgr._PF:3 232x342+954+325
+wm geometry .sigmgr._PF:3 232x342+955+325
+wm geometry .sigmgr._PF:3 232x342+958+325
+wm geometry .sigmgr._PF:3 232x342+959+325
+wm geometry .sigmgr._PF:3 232x342+960+325
+wm geometry .sigmgr._PF:3 232x342+961+325
+pf:read PF:3 v(a0) v(b0) v(o0) v(a1) v(b1) v(o1)
+# WF:3:1 WF:3:2 WF:3:3 WF:3:4 WF:3:5 WF:3:6
+Graph addsignal {WF:3:1 WF:3:2 WF:3:3 WF:3:4 WF:3:5 WF:3:6} -region {new new new new new new} -yview {real(y) real(y) real(y) real(y) real(y) real(y)} -xview {real(x) real(x) real(x) real(x) real(x) real(x)} -tracehi {2 2 2 2 2 2}
+# Signal0 Signal1 Signal2 Signal3 Signal4 Signal5
+Graph:Select Graph0
+Graph:DSel
+Graph itemselect Signal4 add
+# Signal4
+Graph sigconfig Signal4 -region 3 -rgnindex 1
+Graph:DSel
+Graph itemselect Signal5 add
+# Signal5
+Graph sigconfig Signal5 -region 3 -rgnindex 2
+Graph:DSel
+Graph itemselect Signal0 add
+# Signal0
+Graph sigconfig Signal0 -region 3 -rgnindex 3
+Graph:DSel
+Graph itemselect Signal1 add
+# Signal1
+Graph sigconfig Signal1 -region 2 -rgnindex 4
+Graph:DSel
+Graph itemselect Signal2 add
+# Signal2
+Graph sigconfig Signal2 -region 1 -rgnindex 5
+Graph:DSel

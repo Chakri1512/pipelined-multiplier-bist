@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+Library(s) Used:
+
+    scadv12_cmos10sf_rvt_tt_1p0v_25c (File: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db)
+
+Number of ports:                           66
+Number of nets:                          1573
+Number of cells:                         1263
+Number of combinational cells:            910
+Number of sequential cells:               352
+Number of macros/black boxes:               0
+Number of buf/inv:                         50
+Number of references:                      21
+
+Combinational area:               4368.600075
+Buf/Inv area:                      104.400001
+Noncombinational area:            3379.200134
+Macro/Black Box area:                0.000000
+Net Interconnect area:          141074.061829
+
+Total cell area:                  7747.800209
+Total area:                     148821.862038
+1

@@ -1,0 +1,796 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 100
+        -max_paths 20
+Design : mult
+Version: S-2021.06-SP5
+Date   : Mon Feb  3 00:24:06 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: segmented
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.003 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.103 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.201 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.201 r
+  data arrival time                                  1.201
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.201
+  -----------------------------------------------------------
+  slack (MET)                                        1.403
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.201 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.201 r
+  data arrival time                                  1.201
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.201
+  -----------------------------------------------------------
+  slack (MET)                                        1.404
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.201 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.201 r
+  data arrival time                                  1.201
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.201
+  -----------------------------------------------------------
+  slack (MET)                                        1.404
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.134      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.200 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.200 r
+  data arrival time                                  1.200
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.200
+  -----------------------------------------------------------
+  slack (MET)                                        1.404
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.003 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.200 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.200 r
+  data arrival time                                  1.200
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.200
+  -----------------------------------------------------------
+  slack (MET)                                        1.404
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.133      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.001 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.101 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.200 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.200 r
+  data arrival time                                  1.200
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.200
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.003 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.103 f
+  mult_29_U140/S (ADDFX1A12TR)            0.096      1.200 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.200 r
+  data arrival time                                  1.200
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.200
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.133      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.001 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.101 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.134      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.099      1.001 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.101 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.101 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.101 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.134      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.101 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.096      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.096      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.405
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.133      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.099      1.000 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.100 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.199 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.199 r
+  data arrival time                                  1.199
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.199
+  -----------------------------------------------------------
+  slack (MET)                                        1.406
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.133      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.099      1.000 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.100 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.198 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.198 r
+  data arrival time                                  1.198
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.198
+  -----------------------------------------------------------
+  slack (MET)                                        1.406
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.134      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.002 r
+  mult_29_U142/S (ADDFX1A12TR)            0.100      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.096      1.198 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.198 r
+  data arrival time                                  1.198
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.198
+  -----------------------------------------------------------
+  slack (MET)                                        1.406
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.133      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.001 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.100 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.198 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.198 r
+  data arrival time                                  1.198
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.198
+  -----------------------------------------------------------
+  slack (MET)                                        1.406
+
+
+  Startpoint: A[3] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[3] (in)                               0.000      0.100 f
+  U292/Y (INVX2A12TR)                     0.166      0.266 r
+  U165/Y (XOR2X3A12TR)                    0.226      0.492 r
+  U241/Y (NAND2X1A12TR)                   0.091      0.583 f
+  U240/Y (BUFX2BA12TR)                    0.187      0.770 f
+  U591/Y (OAI22X0P5A12TR)                 0.131      0.902 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.101      1.003 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.102 f
+  mult_29_U140/S (ADDFX1A12TR)            0.096      1.198 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.198 r
+  data arrival time                                  1.198
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.198
+  -----------------------------------------------------------
+  slack (MET)                                        1.406
+
+
+  Startpoint: A[11] (input port clocked by clock)
+  Endpoint: clock_r_REG293_S1
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[11] (in)                              0.000      0.100 f
+  U246/Y (INVX2A12TR)                     0.166      0.266 r
+  U171/Y (XOR2X3A12TR)                    0.225      0.491 r
+  U239/Y (NAND2X1A12TR)                   0.091      0.582 f
+  U238/Y (BUFX2BA12TR)                    0.187      0.769 f
+  U488/Y (OAI22X0P5A12TR)                 0.133      0.901 r
+  mult_29_U150/CO (ADDFX1A12TR)           0.100      1.001 r
+  mult_29_U142/S (ADDFX1A12TR)            0.099      1.100 f
+  mult_29_U140/S (ADDFX1A12TR)            0.098      1.198 r
+  clock_r_REG293_S1/D (DFFQX0P5A12TR)     0.000      1.198 r
+  data arrival time                                  1.198
+
+  clock clock (rise edge)                 2.638      2.638
+  clock network delay (ideal)             0.000      2.638
+  clock_r_REG293_S1/CK (DFFQX0P5A12TR)    0.000      2.638 r
+  library setup time                     -0.034      2.604
+  data required time                                 2.604
+  -----------------------------------------------------------
+  data required time                                 2.604
+  data arrival time                                 -1.198
+  -----------------------------------------------------------
+  slack (MET)                                        1.406
+
+
+1

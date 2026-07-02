@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09-SP2-1 linux64' PARAM_COUNT=0
+.TITLE '130nm implementation of f = abc + cd'
+ pwr1             risedel          rise             falldel         
+ fall             temper           alter#          
+  3.500e-04        5.988e-11        3.984e-11        1.099e-10      
+  5.485e-11         25.0000        1               

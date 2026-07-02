@@ -1,0 +1,54 @@
+MIS characterization of 2-input NAND gates in a 65nm process
+
+* This is the control file for our MIS evaluation of our NAND gates
+
+* include our circuit
+.include 'nand2.sp'
+* include the transistor models
+.include 'asu65nm.bsim4'
+
+* ".option post" generates the outputs for cscope
+.option acct=1 post
+
+* set up our power and ground sources
+VCC vdd 0 DC 1.2
+
+* define input waves for first gate.
+* these are switching simultaneously.
+* PULSE commands are initial-voltage pulse-voltage, time-offset,
+*       rise-time fall-time high-delay cycle-time
+VA0 a0 0 PULSE(0 1.2 0p 40p 40p 110p 300p)
+VB0 b0 0 PULSE(0 1.2 0p 40p 40p 110p 300p)
+
+* define input waves for first gate.
+* these are NOT switching simultaneously.
+*VA1 a1 0 PULSE(0 1.2 0p 40p 40p 110p 300p)
+VA1 a1 0 DC 1.2
+VB1 b1 0 PULSE(0 1.2 0p 40p 40p 110p 300p)
+
+
+.save type=nodeset level=all 
+
+* run a transitent analysis for two clock cycles
+.TRAN 1p 600p START=0ps 
+
+* plot transient voltages
+*.PLOT TRAN V(a0) V(o0) V(o1) (0,1.2)
+*.PLOT TRAN I(VCC)
+
+* measure the power
+.MEAS  rmsen rms I(VCC) from = 0ps to 600ps
+
+* measure MIS gate delays and rise times (20-80%)
+.MEAS TRAN falldel0  TRIG V(a0) VAL=0.6 RISE=1 TARG V(o0) VAL=0.6 FALL=1
+.MEAS TRAN risedel0 TRIG V(a0) VAL = 0.6 FALL =1 TARG V(o0) VAL=0.6 RISE=1
+.MEAS TRAN fall0 TRIG V(o0) VAL = 0.96 FALL=1 TARG V(o0) VAL=0.24 FALL=1
+.MEAS TRAN rise0 TRIG V(o0) VAL = 0.24 RISE=1 TARG V(o0) VAL=0.96 RISE=1
+
+* measure SIS gate delays and rise times (20-80%)
+.MEAS TRAN falldel1  TRIG V(a0) VAL=0.6 RISE=1 TARG V(o1) VAL=0.6 FALL=1
+.MEAS TRAN risedel1 TRIG V(a0) VAL = 0.6 FALL =1 TARG V(o1) VAL=0.6 RISE=1
+.MEAS TRAN fall1 TRIG V(o1) VAL = 0.96 FALL=1 TARG V(o1) VAL=0.24 FALL=1
+.MEAS TRAN rise1 TRIG V(o1) VAL = 0.24 RISE=1 TARG V(o1) VAL=0.96 RISE=1
+
+.end

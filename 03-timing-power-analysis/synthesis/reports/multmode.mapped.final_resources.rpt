@@ -1,0 +1,31 @@
+report_resources -hierarchy 
+ 
+****************************************
+Report : resources
+Design : multmode
+Version: S-2021.06-SP5
+Date   : Sat May 10 16:50:50 2025
+****************************************
+
+
+No resource sharing information to report.
+
+No implementations to report
+
+No resource sharing information to report.
+ 
+****************************************
+Design : lfsr16_multmode_0
+****************************************
+
+No implementations to report
+
+No resource sharing information to report.
+ 
+****************************************
+Design : lfsr16_multmode_1
+****************************************
+
+No implementations to report
+
+

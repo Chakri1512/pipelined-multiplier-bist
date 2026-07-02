@@ -1,0 +1,24 @@
+# Simulator compiled libraries
+work/
+*.wlf
+transcript
+vsim.wlf
+*.qdb
+*.qpg
+*.qtl
+
+# HSPICE raw output
+*.tr0
+*.st0
+*.ic0
+
+# Synopsys DC binary databases
+*.ddc
+*.svf
+default.svf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

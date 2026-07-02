@@ -1,0 +1,57 @@
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:57 2025
+****************************************
+
+
+Library(s) Used:
+
+    scadv12_cmos10sf_rvt_tt_1p0v_25c (File: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db)
+
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+mult                   cmos10sf_wl10     scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+
+Global Operating Voltage = 1    
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1mW
+
+
+  Cell Internal Power  =   1.8642 mW   (51%)
+  Net Switching Power  =   1.8253 mW   (49%)
+                         ---------
+Total Dynamic Power    =   3.6896 mW  (100%)
+
+Cell Leakage Power     =  39.6936 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register           1.0847            0.1240        6.0928e-03            1.2148  (  32.57%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      0.7796            1.7013        3.3601e-02            2.5145  (  67.43%)
+--------------------------------------------------------------------------------------------------
+Total              1.8642 mW         1.8253 mW     3.9694e-02 mW         3.7293 mW
+1

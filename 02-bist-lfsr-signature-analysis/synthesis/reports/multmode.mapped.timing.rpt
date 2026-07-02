@@ -1,0 +1,138 @@
+report_timing -transition_time -nets -attributes -nosplit 
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : multmode
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:50:36 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+  Startpoint: testmode (input port clocked by clock)
+  Endpoint: a_out[0] (output port clocked by clock)
+  Path Group: FEEDTHROUGH
+  Path Type: max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                        Fanout     Trans      Incr       Path      Attributes
+  ------------------------------------------------------------------------------------------
+  clock clock (rise edge)                           0.000      0.000
+  clock network delay (ideal)                       0.000      0.000
+  input external delay                              0.100      0.100 r
+  testmode (in)                           0.104     0.054      0.154 r
+  testmode (net)                33                  0.000      0.154 r
+  U34/Y (INVX0P6BA12TR)                   0.157     0.114      0.268 f
+  n2 (net)                      32                  0.000      0.268 f
+  U52/Y (AO22X0P5A12TR)                   0.057     0.135      0.403 f
+  a_out[0] (net)                 1                  0.000      0.403 f
+  a_out[0] (out)                          0.057     0.000      0.403 f
+  data arrival time                                            0.403
+
+  clock clock (rise edge)                           2.638      2.638
+  clock network delay (ideal)                       0.000      2.638
+  clock uncertainty                                -0.132      2.506
+  output external delay                            -0.100      2.406
+  data required time                                           2.406
+  ------------------------------------------------------------------------------------------
+  data required time                                           2.406
+  data arrival time                                           -0.403
+  ------------------------------------------------------------------------------------------
+  slack (MET)                                                  2.003
+
+
+  Startpoint: lfsr_a/out_reg_0_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: a_out[0] (output port clocked by clock)
+  Path Group: REGOUT
+  Path Type: max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                          0.000      0.000
+  clock network delay (ideal)                                      0.000      0.000
+  lfsr_a/out_reg_0_/CK (DFFQX0P5A12TR)                   0.000     0.000      0.000 r
+  lfsr_a/out_reg_0_/Q (DFFQX0P5A12TR)                    0.012     0.089      0.089 f
+  lfsr_a/out[0] (net)                           1                  0.000      0.089 f
+  lfsr_a/out[0] (lfsr16_multmode_1)                                0.000      0.089 f
+  rand_a[0] (net)                                                  0.000      0.089 f
+  U52/Y (AO22X0P5A12TR)                                  0.057     0.094      0.184 f
+  a_out[0] (net)                                1                  0.000      0.184 f
+  a_out[0] (out)                                         0.057     0.000      0.184 f
+  data arrival time                                                           0.184
+
+  clock clock (rise edge)                                          2.638      2.638
+  clock network delay (ideal)                                      0.000      2.638
+  clock uncertainty                                               -0.132      2.506
+  output external delay                                           -0.100      2.406
+  data required time                                                          2.406
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          2.406
+  data arrival time                                                          -0.184
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 2.223
+
+
+  Startpoint: lfsr_a/shift_reg_reg_15_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_0_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                          0.000      0.000
+  clock network delay (ideal)                                      0.000      0.000
+  lfsr_a/shift_reg_reg_15_/CK (DFFSQX0P5A12TR)           0.000     0.000      0.000 r
+  lfsr_a/shift_reg_reg_15_/Q (DFFSQX0P5A12TR)            0.026     0.109      0.109 r
+  lfsr_a/shift_reg[15] (net)                    2                  0.000      0.109 r
+  lfsr_a/U4/Y (XOR2X0P5A12TR)                            0.047     0.038      0.147 r
+  lfsr_a/N0 (net)                               1                  0.000      0.147 r
+  lfsr_a/shift_reg_reg_0_/D (DFFRPQX0P5A12TR)            0.047     0.000      0.147 r
+  data arrival time                                                           0.147
+
+  clock clock (rise edge)                                          2.638      2.638
+  clock network delay (ideal)                                      0.000      2.638
+  clock uncertainty                                               -0.132      2.506
+  lfsr_a/shift_reg_reg_0_/CK (DFFRPQX0P5A12TR)                     0.000      2.506 r
+  library setup time                                              -0.058      2.448
+  data required time                                                          2.448
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          2.448
+  data arrival time                                                          -0.147
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 2.301
+
+
+
+

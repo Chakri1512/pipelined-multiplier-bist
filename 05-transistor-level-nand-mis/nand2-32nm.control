@@ -1,0 +1,54 @@
+MIS characterization of 2-input NAND gates in a 32nm process
+
+* This is the control file for our MIS evaluation of our NAND gates
+
+* include our circuit
+.include 'nand2-32nm.sp'
+* include the transistor models
+.include '32nm_HP.pm'
+
+* Basic setup
+.option post=2
+
+* set up our power and ground sources
+VCC vdd 0 DC 1.0
+
+* define input waves for first gate.
+* these are switching simultaneously.
+* PULSE commands are initial-voltage pulse-voltage, time-offset,
+*       rise-time fall-time high-delay cycle-time
+VA0 a0 0 PULSE(1.0 0 0p 30p 30p 70p 200p)
+VB0 b0 0 PULSE(1.0 0 0p 30p 30p 70p 200p)
+
+* define input waves for second gate.
+* these are NOT switching simultaneously.
+VA1 a1 0 DC 1.0
+VB1 b1 0 PULSE(1.0 0 0p 30p 30p 70p 200p)
+
+* run a transitent analysis for two clock cycles
+.TRAN 0.5p 400p START=0ps 
+
+* measure the power
+.MEAS rmsen rms I(VCC) from=0ps to=400ps
+
+* measure MIS gate delays and rise/fall times (20-80%)
+* Rising output delay (when input falls, output rises)
+.MEAS TRAN risedel0 TRIG V(a0) VAL=0.5 FALL=1 TARG V(o0) VAL=0.5 RISE=1
+* Falling output delay (when input rises, output falls)
+.MEAS TRAN falldel0 TRIG V(a0) VAL=0.5 RISE=1 TARG V(o0) VAL=0.5 FALL=1
+* Output rise time (20%-80% transition)
+.MEAS TRAN rise0 TRIG V(o0) VAL=0.2 RISE=1 TARG V(o0) VAL=0.8 RISE=1
+* Output fall time (80%-20% transition)
+.MEAS TRAN fall0 TRIG V(o0) VAL=0.8 FALL=1 TARG V(o0) VAL=0.2 FALL=1
+
+* measure SIS gate delays and rise/fall times (20-80%)
+* Rising output delay (when input falls, output rises)
+.MEAS TRAN risedel1 TRIG V(b1) VAL=0.5 FALL=1 TARG V(o1) VAL=0.5 RISE=1
+* Falling output delay (when input rises, output falls)
+.MEAS TRAN falldel1 TRIG V(b1) VAL=0.5 RISE=1 TARG V(o1) VAL=0.5 FALL=1
+* Output rise time (20%-80% transition)
+.MEAS TRAN rise1 TRIG V(o1) VAL=0.2 RISE=1 TARG V(o1) VAL=0.8 RISE=1
+* Output fall time (80%-20% transition)
+.MEAS TRAN fall1 TRIG V(o1) VAL=0.8 FALL=1 TARG V(o1) VAL=0.2 FALL=1
+
+.end

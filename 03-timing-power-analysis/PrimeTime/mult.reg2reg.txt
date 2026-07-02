@@ -1,0 +1,206 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.000
+	-max_paths 5
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+Warning: There are 552 invalid start points. (UITE-416)
+Warning: There are 3 invalid end points for constrained paths. (UITE-416)
+
+  Startpoint: clock_r_REG627_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG609_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG627_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG627_S1/Q (DFFQX1A12TR) <-                   0.082 *    0.082 f
+  U75/Y (AOI222X1A12TR)                                  0.078 *    0.160 r
+  U377/Y (OAI222X0P7A12TR)                               0.064 *    0.224 f
+  U1891/Y (INVX0P6BA12TR)                                0.030 *    0.254 r
+  U1510/Y (XNOR3X0P5A12TR)                               0.106 *    0.360 f
+  clock_r_REG609_S2/D (DFFQX0P5A12TR)                    0.000 *    0.360 f
+  data arrival time                                                 0.360
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG609_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.040 *    0.359
+  data required time                                                0.359
+  ------------------------------------------------------------------------------
+  data required time                                                0.359
+  data arrival time                                                -0.360
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG296_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR) <-                   0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG296_S2/D (DFFQX1A12TR)                      0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG296_S2/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG295_S2_IP
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR) <-                   0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG295_S2_IP/D (DFFQNX1A12TR)                  0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG295_S2_IP/CK (DFFQNX1A12TR)                            0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG492_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG314_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG492_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG492_S1/Q (DFFQX0P5A12TR) <-                 0.094 *    0.094 r
+  U1893/Y (OAI22X2A12TR)                                 0.027 *    0.121 f
+  U1894/Y (INVX1P7A12TR)                                 0.018 *    0.139 r
+  U1896/Y (OAI21X3A12TR)                                 0.022 *    0.161 f
+  U1897/Y (XOR2X0P7A12TR)                                0.030 *    0.191 f
+  U1899/Y (XOR2X0P7A12TR)                                0.036 *    0.227 f
+  U959/Y (NAND2X0P5BA12TR)                               0.026 *    0.253 r
+  U518/Y (NAND3X1A12TR)                                  0.041 *    0.294 f
+  U1194/Y (XOR2X0P7A12TR)                                0.037 *    0.331 f
+  U1193/Y (XOR2X0P7A12TR)                                0.031 *    0.362 f
+  clock_r_REG314_S2/D (DFFQX0P5A12TR)                    0.000 *    0.362 f
+  data arrival time                                                 0.362
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG314_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.038 *    0.361
+  data required time                                                0.361
+  ------------------------------------------------------------------------------
+  data required time                                                0.361
+  data arrival time                                                -0.362
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG510_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG293_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG510_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG510_S1/Q (DFFQX1A12TR) <-                   0.083 *    0.083 f
+  U1836/Y (XNOR2X0P7A12TR)                               0.040 *    0.123 f
+  U271/Y (XNOR2X0P7A12TR)                                0.035 *    0.158 f
+  U1837/Y (OAI21X1A12TR)                                 0.018 *    0.176 r
+  U1838/Y (AO1B2X1A12TR)                                 0.028 *    0.204 f
+  U442/Y (XOR2X0P7A12TR)                                 0.033 *    0.237 f
+  U103/Y (XOR2X1A12TR)                                   0.033 *    0.270 f
+  U523/Y (NOR2X1A12TR)                                   0.026 *    0.296 r
+  U884/Y (INVX0P6BA12TR)                                 0.022 *    0.318 f
+  U1200/Y (AND2X0P5A12TR)                                0.045 *    0.363 f
+  clock_r_REG293_S2/D (DFFQX0P5A12TR)                    0.000 *    0.363 f
+  data arrival time                                                 0.363
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG293_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.036 *    0.363
+  data required time                                                0.363
+  ------------------------------------------------------------------------------
+  data required time                                                0.363
+  data arrival time                                                -0.363
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+1

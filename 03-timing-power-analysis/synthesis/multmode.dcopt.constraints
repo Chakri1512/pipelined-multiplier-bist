@@ -1,0 +1,22 @@
+report_constraint -all_violators -verbose -sig 3 
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -verbose
+Design : multmode
+Version: S-2021.06-SP5
+Date   : Sat May 10 16:50:50 2025
+****************************************
+
+
+    Design: multmode
+
+    max_leakage_power         0.000
+  - Current Leakage Power     0.004
+  ----------------------------------
+    Slack                    -0.004  (VIOLATED)
+
+
+
+

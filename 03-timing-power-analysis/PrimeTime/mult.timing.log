@@ -1,0 +1,1214 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_3/PrimeTime
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+# syn-pt -f prelayout-timing.tcl | tee pt.timing.log
+# or
+# source prelayout-timing.tcl inside syn-pp
+set power_enable_analysis TRUE
+Information: Checked out license 'PrimePower' (PT-019)
+TRUE
+## averaged or time_based
+set power_analysis_mode time_based
+time_based
+#----------------------------------------------------------------------#
+#                        DESIGN DEFINITION                             #
+#----------------------------------------------------------------------#
+set design_name  $::env(DESIGN_NAME)
+mult
+set extension    mapped
+mapped
+set synth_dir    "../synthesis/results"
+../synthesis/results
+### EDIT $design_name.cstr.tcl for timing and other constraints!
+alias rt report_timing
+# Setup global variables:
+set delay_calc_waveform_analysis_mode full_design
+Information: Checked out license 'PrimeTime-SI' (PT-019)
+full_design
+set_app_var si_enable_analysis true
+true
+set_app_var read_parasitics_load_locations true
+true
+############## technology files #########################
+### can include multiple .db files in string.
+### Utah
+#set lib_name  "UofU_Digital_v1_2"
+#set lib_db    "UofU_Digital_v1_2.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/UofU_Digital_v1_2/"
+### set lib_pdb   physical db defs
+## UWashington 130nm:
+#set lib_name  "static184cg_1.5V_25C"
+#set lib_db    "static184cg_1.5V_25C.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/cg_lib13_v096/"
+##set lib_pdb   physical db defs
+## Artisan 130nm:
+#set lib_name  "typical"
+#set lib_db    "typical.db"
+#set lib_dir   "/uusoc/facility/cad_common/IBM/Artisan/8RF-1.2v/aci/sc-x/synopsys/"
+#set lib_pdb   "ibm13svt_8lm_2thick_3rf.pdb"
+## Artisan 65nm:
+set lib_name  "scadv12_cmos10sf_rvt_tt_1p0v_25c"
+scadv12_cmos10sf_rvt_tt_1p0v_25c
+set lib_db    "scadv12_cmos10sf_rvt_tt_1p0v_25c.db"
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set lib_dir   "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+#set lib_pdb
+############# custom library files #############################
+#set custom_cells ../lib/custom-cells.v
+#set custom_seq   ../lib/custom-sequentials.v
+################################################
+#            DC configuration variables
+# Milkyway related variables
+set mw_design_library $design_name.mw
+mult.mw
+#set mw_power_net   VDD
+#set mw_ground_net  VSS
+######## ARTISAN 65nm
+set mw_logic1_net  VDD
+VDD
+set mw_logic0_net  VSS
+VSS
+set mw_power_port  VDD
+VDD
+set mw_ground_port VSS
+VSS
+######## IBM 180nm
+#set mw_logic1_net  VDD!
+#set mw_logic0_net  GND!
+#set mw_power_port  VDD
+#set mw_ground_port GND!
+##set mw_tech_file /.../milkyway/tcbn90ghphvt_130a/techfiles/tsmcn90_7lm_6x6.tf
+##set mw_reference_library [list /../milkyway/tcbn90ghphvt_130a /../milkyway/tcbn90ghplvt_130a]
+# db and cache configuration
+set cache_read  {}
+set cache_write {}
+set allow_newer_db_files       true
+true
+set write_compressed_db_files  true
+true
+set sh_source_uses_search_path true
+true
+#################################################
+#----------------------------------------------------------------------#
+#                             DESIGN SETUP                             #
+#----------------------------------------------------------------------#
+set search_path [concat  . $synth_dir $lib_dir $search_path]
+. ../synthesis/results /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+set search_path "$search_path ${synopsys_root}/libraries/syn"
+. ../synthesis/results /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys /uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/libraries/syn
+set search_path "$search_path ${synopsys_root}/dw/sim_ver"
+. ../synthesis/results /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys /uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/libraries/syn /uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/dw/sim_ver
+################################################################
+# DC library definitions
+set local_link_library [list ]
+set target_library $lib_db
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+#set target_library $lib_dir/$lib_db
+set synthetic_library "dw_foundation.sldb"
+dw_foundation.sldb
+set link_library [concat * $lib_db $synthetic_library]
+* scadv12_cmos10sf_rvt_tt_1p0v_25c.db dw_foundation.sldb
+#set link_library [concat * $lib_dir/$lib_db $synthetic_library]
+if [info exists lib_pdb] {
+    set physical_library $lib_pdb
+} else {
+    set physical_library [list ]
+}
+set symbol_library [list ]
+################################################################
+set_message_info -id UITE-217 -limit 2  ;# forcing pin to be a timing endpoint
+1
+set_message_info -id SDF-011  -limit 10 ;# Can't find instance so SDF delay ignored
+1
+set_message_info -id SDF-012  -limit 10 ;# Library cell not used in design
+1
+set_message_info -id UITE-130 -limit 10 ;# Creating clock on internal pin
+1
+set_message_info -id DES-002  -limit 10 ;# Cannot find pin in design
+1
+set_message_info -id DBR-020  -limit 10 ;# Renaming of scalar net
+1
+set_message_info -id PTE-014  -limit 10 ;# No pin to pin timing arc
+1
+set_message_info -id CMD-041  -limit 2  ;# Defining new tcl variable
+1
+set_message_info -id SVR-21   -limit 3  ;# tri used with no special attributes
+1
+set_message_info -id PWR-303  -limit 5  ;# multi-driver net consolidation
+1
+set report_default_significant_digits 3
+3
+#checkpoint setup
+# ------------------------------------------------------------
+# Read in Design
+# ------------------------------------------------------------
+# Read in netlist
+read_file -f verilog ${synth_dir}/${design_name}.${extension}.v
+1
+# Define top level in the hierarchy
+current_design $design_name
+Information: current_design won't return any data before link (DES-071)
+# Combine verilog and db files and identify any errors.
+link_design
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/prime/S-2021.06-SP5/libraries/syn/dw_foundation.sldb'
+Loading verilog file '/home/u1538580/Adv_VLSI/Lab_3/synthesis/results/mult.mapped.v'
+Linking design mult...
+Information: 717 (79.49%) library cells are unused in library scadv12_cmos10sf_rvt_tt_1p0v_25c..... (LNK-045)
+Information: 370 (100.00%) library cells are unused in library dw_foundation.sldb..... (LNK-045)
+Information: total 1087 library cells are unused (LNK-046)
+Design 'mult' was successfully linked.
+Information: There are 2590 leaf cells, ports, hiers and 2586 nets in the design (LNK-047)
+1
+# Read in sdc and sdf files
+read_sdc ${synth_dir}/${design_name}.${extension}.sdc
+
+Reading SDC version 2.1...
+Warning: Power unit cannot be checked. (DES-064)
+1
+1
+read_sdf ${synth_dir}/${design_name}.${extension}.sdf
+
+****************************************
+Report : read_sdf /home/u1538580/Adv_VLSI/Lab_3/synthesis/results/mult.mapped.sdf
+	-load_delay cell
+	-analysis_type on_chip_variation
+	-min_type sdf_min
+	-max_type sdf_max
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:39 2025
+****************************************
+
+        0 error(s)
+        Number of annotated cell delay arcs :     10106
+        Number of annotated net delay arcs  :      5727
+        Number of annotated timing checks   :      2897
+        TEMPERATURE: 25.00 (min)  25.00 (max)
+        VOLTAGE    : 1.00 (min)  1.00 (max)
+        PROCESS    : tt_1p0v_25c (min)  tt_1p0v_25c (max)
+1
+report_annotated_delay
+****************************************
+Report : annotated_delay
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:39 2025
+****************************************
+
+                             |           |           |    NOT    |
+    Delay type               |    Total  | Annotated | Annotated |
+-----------------------------+-----------+-----------+-----------+
+cell arcs                    |    10070  |    10070  |        0  |
+cell arcs (unconnected)      |       36  |       36  |        0  |
+internal net arcs            |     5082  |     5082  |        0  |
+net arcs from primary inputs |      645  |      645  |        0  |
+net arcs to primary outputs  |       32  |        0  |       32  |
+-----------------------------+-----------+-----------+-----------+
+                             |    15865  |    15833  |       32  |
+
+
+1
+current_design $design_name
+{"mult"}
+### Read in parasitic information
+read_parasitics -increment -format SPEF ${synth_dir}/${design_name}.${extension}.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+# Add these lines to the end of the script to run timing analysis automatically
+update_timing
+Information: Advanced waveform propagation is enabled. (PT-040)
+Warning: Zero transition time will be used at to pins of annotated arcs. Delays on not annotated delay arcs will be estimated using best available slew.  (PTE-066)
+Information: Setting rc_cache_min_max_rise_fall_ceff to TRUE. (XTALK-015)
+Information: Building multi voltage information for entire design. (MV-022)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Signal integrity analysis is enabled but the design has no signal integrity data. (XTALK-011)
+Information: Zero transition time used at to pin of annotated arcs. Delays on not annotated delay arcs will be estimated using best available slew.  (PTE-054)
+Information: Zero transition time used at to pin of annotated arcs. Delays on not annotated delay arcs will be estimated using best available slew.  (PTE-054)
+Information: Starting crosstalk aware timing iteration 1. (XTALK-001)
+Information: Number of nets evaluated in the previous iteration: 1. (XTALK-105)
+1
+check_timing
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+Information: Checking 'voltage_level'.
+check_timing succeeded.
+1
+# Report critical paths (worst case paths)
+puts "\n\n========== CRITICAL PATHS REPORT ==========\n"
+
+
+========== CRITICAL PATHS REPORT ==========
+
+report_timing -path_type full -delay_type max -max_paths 3 > ${design_name}.critical_paths.txt
+report_timing -path_type full -delay_type max -max_paths 3
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.000
+	-max_paths 3
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:40 2025
+****************************************
+
+
+  Startpoint: clock_r_REG627_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG609_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG627_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG627_S1/Q (DFFQX1A12TR)                      0.082 *    0.082 f
+  U75/Y (AOI222X1A12TR)                                  0.078 *    0.160 r
+  U377/Y (OAI222X0P7A12TR)                               0.064 *    0.224 f
+  U1891/Y (INVX0P6BA12TR)                                0.030 *    0.254 r
+  U1510/Y (XNOR3X0P5A12TR)                               0.106 *    0.360 f
+  clock_r_REG609_S2/D (DFFQX0P5A12TR)                    0.000 *    0.360 f
+  data arrival time                                                 0.360
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG609_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.040 *    0.359
+  data required time                                                0.359
+  ------------------------------------------------------------------------------
+  data required time                                                0.359
+  data arrival time                                                -0.360
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG296_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR)                      0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG296_S2/D (DFFQX1A12TR)                      0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG296_S2/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG492_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG314_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG492_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG492_S1/Q (DFFQX0P5A12TR)                    0.094 *    0.094 r
+  U1893/Y (OAI22X2A12TR)                                 0.027 *    0.121 f
+  U1894/Y (INVX1P7A12TR)                                 0.018 *    0.139 r
+  U1896/Y (OAI21X3A12TR)                                 0.022 *    0.161 f
+  U1897/Y (XOR2X0P7A12TR)                                0.030 *    0.191 f
+  U1899/Y (XOR2X0P7A12TR)                                0.036 *    0.227 f
+  U959/Y (NAND2X0P5BA12TR)                               0.026 *    0.253 r
+  U518/Y (NAND3X1A12TR)                                  0.041 *    0.294 f
+  U1194/Y (XOR2X0P7A12TR)                                0.037 *    0.331 f
+  U1193/Y (XOR2X0P7A12TR)                                0.031 *    0.362 f
+  clock_r_REG314_S2/D (DFFQX0P5A12TR)                    0.000 *    0.362 f
+  data arrival time                                                 0.362
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG314_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.038 *    0.361
+  data required time                                                0.361
+  ------------------------------------------------------------------------------
+  data required time                                                0.361
+  data arrival time                                                -0.362
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+Warning: report_timing has satisfied the max_paths criteria. There are 9 further endpoints which have paths of interest with slack less than    0.000 that were not considered when generating this report. (UITE-502)
+
+1
+# Input to Register Delays
+puts "\n\n========== INPUT TO REGISTER DELAYS ==========\n"
+
+
+========== INPUT TO REGISTER DELAYS ==========
+
+# Try individual input ports since wildcards might be problematic
+foreach port [get_ports -filter "direction==in"] {
+    puts "\nFrom input port: [get_object_name $port]"
+    report_timing -from $port -to [get_pins -hierarchical *D] -max_paths 1
+}
+
+From input port: CLK RESET {A[15]} {A[14]} {A[13]} {A[12]} {A[11]} {A[10]} {A[9]} {A[8]} {A[7]} {A[6]} {A[5]} {A[4]} {A[3]} {A[2]} {A[1]} {A[0]} {B[15]} {B[14]} {B[13]} {B[12]} {B[11]} {B[10]} {B[9]} {B[8]} {B[7]} {B[6]} {B[5]} {B[4]} {B[3]} {B[2]} {B[1]} {B[0]}
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-max_paths 1
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:40 2025
+****************************************
+
+Warning: There are 3 invalid end points for constrained paths. (UITE-416)
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG419_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  RESET (in)                                             0.008 $    0.108 r
+  U402/Y (BUFX5A12TR)                                    0.030 *    0.138 r
+  U173/Y (BUFHX6A12TR)                                   0.031 *    0.169 r
+  U475/Y (OR2X4A12TR)                                    0.035 *    0.204 r
+  U1738/Y (INVX3A12TR)                                   0.013 *    0.217 f
+  U64/Y (INVX5A12TR)                                     0.020 *    0.237 r
+  U979/Y (XNOR2X2A12TR)                                  0.039 *    0.276 r
+  U548/Y (OAI22X2A12TR)                                  0.031 *    0.307 f
+  U482/Y (XOR2X2A12TR)                                   0.039 *    0.346 f
+  U481/Y (XOR2X1A12TR)                                   0.027 *    0.373 f
+  clock_r_REG419_S1/D (DFFQX1A12TR)                      0.000 *    0.373 f
+  data arrival time                                                 0.373
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG419_S1/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.027 *    0.372
+  data required time                                                0.372
+  ------------------------------------------------------------------------------
+  data required time                                                0.372
+  data arrival time                                                -0.373
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+# Register to Register Delays
+puts "\n\n========== REGISTER TO REGISTER DELAYS ==========\n"
+
+
+========== REGISTER TO REGISTER DELAYS ==========
+
+report_timing -from [get_pins -hierarchical *Q] -to [get_pins -hierarchical *D] -max_paths 5 > ${design_name}.reg2reg.txt
+report_timing -from [get_pins -hierarchical *Q] -to [get_pins -hierarchical *D] -max_paths 5
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.000
+	-max_paths 5
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+Warning: There are 552 invalid start points. (UITE-416)
+Warning: There are 3 invalid end points for constrained paths. (UITE-416)
+
+  Startpoint: clock_r_REG627_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG609_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG627_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG627_S1/Q (DFFQX1A12TR) <-                   0.082 *    0.082 f
+  U75/Y (AOI222X1A12TR)                                  0.078 *    0.160 r
+  U377/Y (OAI222X0P7A12TR)                               0.064 *    0.224 f
+  U1891/Y (INVX0P6BA12TR)                                0.030 *    0.254 r
+  U1510/Y (XNOR3X0P5A12TR)                               0.106 *    0.360 f
+  clock_r_REG609_S2/D (DFFQX0P5A12TR)                    0.000 *    0.360 f
+  data arrival time                                                 0.360
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG609_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.040 *    0.359
+  data required time                                                0.359
+  ------------------------------------------------------------------------------
+  data required time                                                0.359
+  data arrival time                                                -0.360
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG296_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR) <-                   0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG296_S2/D (DFFQX1A12TR)                      0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG296_S2/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG295_S2_IP
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR) <-                   0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG295_S2_IP/D (DFFQNX1A12TR)                  0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG295_S2_IP/CK (DFFQNX1A12TR)                            0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG492_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG314_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG492_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG492_S1/Q (DFFQX0P5A12TR) <-                 0.094 *    0.094 r
+  U1893/Y (OAI22X2A12TR)                                 0.027 *    0.121 f
+  U1894/Y (INVX1P7A12TR)                                 0.018 *    0.139 r
+  U1896/Y (OAI21X3A12TR)                                 0.022 *    0.161 f
+  U1897/Y (XOR2X0P7A12TR)                                0.030 *    0.191 f
+  U1899/Y (XOR2X0P7A12TR)                                0.036 *    0.227 f
+  U959/Y (NAND2X0P5BA12TR)                               0.026 *    0.253 r
+  U518/Y (NAND3X1A12TR)                                  0.041 *    0.294 f
+  U1194/Y (XOR2X0P7A12TR)                                0.037 *    0.331 f
+  U1193/Y (XOR2X0P7A12TR)                                0.031 *    0.362 f
+  clock_r_REG314_S2/D (DFFQX0P5A12TR)                    0.000 *    0.362 f
+  data arrival time                                                 0.362
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG314_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.038 *    0.361
+  data required time                                                0.361
+  ------------------------------------------------------------------------------
+  data required time                                                0.361
+  data arrival time                                                -0.362
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG510_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG293_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG510_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG510_S1/Q (DFFQX1A12TR) <-                   0.083 *    0.083 f
+  U1836/Y (XNOR2X0P7A12TR)                               0.040 *    0.123 f
+  U271/Y (XNOR2X0P7A12TR)                                0.035 *    0.158 f
+  U1837/Y (OAI21X1A12TR)                                 0.018 *    0.176 r
+  U1838/Y (AO1B2X1A12TR)                                 0.028 *    0.204 f
+  U442/Y (XOR2X0P7A12TR)                                 0.033 *    0.237 f
+  U103/Y (XOR2X1A12TR)                                   0.033 *    0.270 f
+  U523/Y (NOR2X1A12TR)                                   0.026 *    0.296 r
+  U884/Y (INVX0P6BA12TR)                                 0.022 *    0.318 f
+  U1200/Y (AND2X0P5A12TR)                                0.045 *    0.363 f
+  clock_r_REG293_S2/D (DFFQX0P5A12TR)                    0.000 *    0.363 f
+  data arrival time                                                 0.363
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG293_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.036 *    0.363
+  data required time                                                0.363
+  ------------------------------------------------------------------------------
+  data required time                                                0.363
+  data arrival time                                                -0.363
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+1
+# Register to Output Delays
+puts "\n\n========== REGISTER TO OUTPUT DELAYS ==========\n"
+
+
+========== REGISTER TO OUTPUT DELAYS ==========
+
+report_timing -from [get_pins -hierarchical *Q] -to [get_ports -filter "direction==out"] -max_paths 5 > ${design_name}.reg2out.txt
+report_timing -from [get_pins -hierarchical *Q] -to [get_ports -filter "direction==out"] -max_paths 5
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.000
+	-max_paths 5
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+Warning: There are 552 invalid start points. (UITE-416)
+No paths with slack less than 0.000.
+
+1
+# Clock Network Delays
+puts "\n\n========== CLOCK NETWORK DELAYS ==========\n"
+
+
+========== CLOCK NETWORK DELAYS ==========
+
+report_timing -from [get_ports CLK] -to [get_pins -hierarchical *CK] -max_paths 5 > ${design_name}.clknet.txt
+report_timing -from [get_ports CLK] -to [get_pins -hierarchical *CK] -max_paths 5
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.000
+	-max_paths 5
+	-sort_by slack
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+Warning: There are 581 invalid end points for constrained paths. (UITE-416)
+No constrained paths.
+
+1
+# Disable timing report
+puts "\n\n========== DISABLED TIMING PATHS ==========\n"
+
+
+========== DISABLED TIMING PATHS ==========
+
+report_disable_timing > ${design_name}.disabled_timing.txt
+report_disable_timing
+****************************************
+Report : disable_timing
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+Flags :     c  case-analysis
+            C  Conditional arc
+            d  default conditional arc
+            f  false net-arc
+            l  loop breaking
+            L  db inherited loop breaking
+	    m  mode
+            p  propagated constant
+            u  user-defined
+            U  User-defined library arcs
+
+Cell or Port                From    To      Sense           Flag  Reason
+--------------------------------------------------------------------------------
+clock_r_REG525_S1           CK      D       hold_clk_rise   p     D = 0
+clock_r_REG525_S1           CK      D       setup_clk_rise  p     D = 0
+clock_r_REG524_S1           CK      D       hold_clk_rise   p     D = 0
+clock_r_REG524_S1           CK      D       setup_clk_rise  p     D = 0
+
+1
+# Timing constraints report
+puts "\n\n========== TIMING CONSTRAINTS ==========\n"
+
+
+========== TIMING CONSTRAINTS ==========
+
+report_constraints -all_violators -verbose > ${design_name}.constraints.txt
+report_constraints -all_violators -verbose
+****************************************
+Report : constraint
+	-all_violators
+	-verbose
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 22:40:41 2025
+****************************************
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG419_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  RESET (in)                                             0.008 $    0.108 r
+  U402/Y (BUFX5A12TR)                                    0.030 *    0.138 r
+  U173/Y (BUFHX6A12TR)                                   0.031 *    0.169 r
+  U475/Y (OR2X4A12TR)                                    0.035 *    0.204 r
+  U1738/Y (INVX3A12TR)                                   0.013 *    0.217 f
+  U64/Y (INVX5A12TR)                                     0.020 *    0.237 r
+  U979/Y (XNOR2X2A12TR)                                  0.039 *    0.276 r
+  U548/Y (OAI22X2A12TR)                                  0.031 *    0.307 f
+  U482/Y (XOR2X2A12TR)                                   0.039 *    0.346 f
+  U481/Y (XOR2X1A12TR)                                   0.027 *    0.373 f
+  clock_r_REG419_S1/D (DFFQX1A12TR)                      0.000 *    0.373 f
+  data arrival time                                                 0.373
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG419_S1/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.027 *    0.372
+  data required time                                                0.372
+  ------------------------------------------------------------------------------
+  data required time                                                0.372
+  data arrival time                                                -0.373
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG545_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 f
+  RESET (in)                                             0.005 $    0.105 f
+  U402/Y (BUFX5A12TR)                                    0.029 *    0.134 f
+  U174/Y (BUFX11A12TR)                                   0.034 *    0.168 f
+  U1734/Y (NOR2X3A12TR)                                  0.036 *    0.204 r
+  U105/Y (INVX2BA12TR)                                   0.022 *    0.226 f
+  U85/Y (NAND2X2BA12TR)                                  0.018 *    0.244 r
+  U49/Y (NOR2X1MA12TR)                                   0.025 *    0.269 f
+  U314/Y (OAI22X2A12TR)                                  0.027 *    0.296 r
+  U297/Y (XOR3X1P4A12TR)                                 0.080 *    0.376 r
+  clock_r_REG545_S1/D (DFFQX2A12TR)                      0.000 *    0.376 r
+  data arrival time                                                 0.376
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG545_S1/CK (DFFQX2A12TR)                                0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.376
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+  Startpoint: RESET (input port clocked by clock)
+  Endpoint: clock_r_REG437_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: REGIN
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 f
+  RESET (in)                                             0.005 $    0.105 f
+  U402/Y (BUFX5A12TR)                                    0.029 *    0.134 f
+  U174/Y (BUFX11A12TR)                                   0.034 *    0.168 f
+  U815/Y (NAND2BX1A12TR)                                 0.037 *    0.205 f
+  U91/Y (BUFX2A12TR)                                     0.037 *    0.242 f
+  U61/Y (XOR2X0P7A12TR)                                  0.039 *    0.281 r
+  U537/Y (OAI22X1A12TR)                                  0.033 *    0.314 f
+  U511/Y (NAND2BX1A12TR)                                 0.044 *    0.358 f
+  U1185/Y (AO21BX0P5A12TR)                               0.018 *    0.376 r
+  clock_r_REG437_S1/D (DFFQX1A12TR)                      0.000 *    0.376 r
+  data arrival time                                                 0.376
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG437_S1/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.376
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+  Startpoint: clock_r_REG627_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG609_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG627_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG627_S1/Q (DFFQX1A12TR)                      0.082 *    0.082 f
+  U75/Y (AOI222X1A12TR)                                  0.078 *    0.160 r
+  U377/Y (OAI222X0P7A12TR)                               0.064 *    0.224 f
+  U1891/Y (INVX0P6BA12TR)                                0.030 *    0.254 r
+  U1510/Y (XNOR3X0P5A12TR)                               0.106 *    0.360 f
+  clock_r_REG609_S2/D (DFFQX0P5A12TR)                    0.000 *    0.360 f
+  data arrival time                                                 0.360
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG609_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.040 *    0.359
+  data required time                                                0.359
+  ------------------------------------------------------------------------------
+  data required time                                                0.359
+  data arrival time                                                -0.360
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG296_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR)                      0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG296_S2/D (DFFQX1A12TR)                      0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG296_S2/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG517_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG295_S2_IP
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG517_S1/CK (DFFQX2A12TR)                     0.000      0.000 r
+  clock_r_REG517_S1/Q (DFFQX2A12TR)                      0.076 *    0.076 f
+  U787/Y (XOR2X2A12TR)                                   0.033 *    0.109 f
+  U786/Y (XOR2X1A12TR)                                   0.035 *    0.144 f
+  U434/Y (XOR2X2A12TR)                                   0.042 *    0.186 f
+  U431/Y (XOR2X2A12TR)                                   0.032 *    0.218 f
+  U1051/Y (OR2X2A12TR)                                   0.039 *    0.257 f
+  U1765/Y (AOI21X4A12TR)                                 0.024 *    0.281 r
+  U496/Y (OAI21X3A12TR)                                  0.022 *    0.303 f
+  U1663/Y (AO21X2A12TR)                                  0.050 *    0.353 f
+  U1909/Y (AOI21X2A12TR)                                 0.024 *    0.377 r
+  clock_r_REG295_S2_IP/D (DFFQNX1A12TR)                  0.000 *    0.377 r
+  data arrival time                                                 0.377
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG295_S2_IP/CK (DFFQNX1A12TR)                            0.399 r
+  library setup time                                    -0.023 *    0.376
+  data required time                                                0.376
+  ------------------------------------------------------------------------------
+  data required time                                                0.376
+  data arrival time                                                -0.377
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG492_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG314_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG492_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG492_S1/Q (DFFQX0P5A12TR)                    0.094 *    0.094 r
+  U1893/Y (OAI22X2A12TR)                                 0.027 *    0.121 f
+  U1894/Y (INVX1P7A12TR)                                 0.018 *    0.139 r
+  U1896/Y (OAI21X3A12TR)                                 0.022 *    0.161 f
+  U1897/Y (XOR2X0P7A12TR)                                0.030 *    0.191 f
+  U1899/Y (XOR2X0P7A12TR)                                0.036 *    0.227 f
+  U959/Y (NAND2X0P5BA12TR)                               0.026 *    0.253 r
+  U518/Y (NAND3X1A12TR)                                  0.041 *    0.294 f
+  U1194/Y (XOR2X0P7A12TR)                                0.037 *    0.331 f
+  U1193/Y (XOR2X0P7A12TR)                                0.031 *    0.362 f
+  clock_r_REG314_S2/D (DFFQX0P5A12TR)                    0.000 *    0.362 f
+  data arrival time                                                 0.362
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG314_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.038 *    0.361
+  data required time                                                0.361
+  ------------------------------------------------------------------------------
+  data required time                                                0.361
+  data arrival time                                                -0.362
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.001
+
+
+  Startpoint: clock_r_REG510_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG293_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG510_S1/CK (DFFQX1A12TR)                     0.000      0.000 r
+  clock_r_REG510_S1/Q (DFFQX1A12TR)                      0.083 *    0.083 f
+  U1836/Y (XNOR2X0P7A12TR)                               0.040 *    0.123 f
+  U271/Y (XNOR2X0P7A12TR)                                0.035 *    0.158 f
+  U1837/Y (OAI21X1A12TR)                                 0.018 *    0.176 r
+  U1838/Y (AO1B2X1A12TR)                                 0.028 *    0.204 f
+  U442/Y (XOR2X0P7A12TR)                                 0.033 *    0.237 f
+  U103/Y (XOR2X1A12TR)                                   0.033 *    0.270 f
+  U523/Y (NOR2X1A12TR)                                   0.026 *    0.296 r
+  U884/Y (INVX0P6BA12TR)                                 0.022 *    0.318 f
+  U1200/Y (AND2X0P5A12TR)                                0.045 *    0.363 f
+  clock_r_REG293_S2/D (DFFQX0P5A12TR)                    0.000 *    0.363 f
+  data arrival time                                                 0.363
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG293_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.036 *    0.363
+  data required time                                                0.363
+  ------------------------------------------------------------------------------
+  data required time                                                0.363
+  data arrival time                                                -0.363
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+  Startpoint: clock_r_REG407_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG280_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG407_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG407_S1/Q (DFFQX0P5A12TR)                    0.090 *    0.090 f
+  U794/Y (XOR2X0P5A12TR)                                 0.048 *    0.138 r
+  U170/Y (XNOR2X1A12TR)                                  0.053 *    0.191 r
+  U493/Y (XNOR2X1A12TR)                                  0.039 *    0.230 r
+  U308/Y (XOR2X1P4A12TR)                                 0.049 *    0.279 r
+  U504/Y (XOR2X2A12TR)                                   0.034 *    0.313 r
+  U503/Y (OR2X2A12TR)                                    0.034 *    0.347 r
+  U1293/Y (AOI21X0P5A12TR)                               0.025 *    0.372 f
+  clock_r_REG280_S2/D (DFFQX1A12TR)                      0.000 *    0.372 f
+  data arrival time                                                 0.372
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG280_S2/CK (DFFQX1A12TR)                                0.399 r
+  library setup time                                    -0.027 *    0.372
+  data required time                                                0.372
+  ------------------------------------------------------------------------------
+  data required time                                                0.372
+  data arrival time                                                -0.372
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+  Startpoint: clock_r_REG403_S1
+               (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG310_S2
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock_r_REG403_S1/CK (DFFQX0P5A12TR)                   0.000      0.000 r
+  clock_r_REG403_S1/Q (DFFQX0P5A12TR)                    0.092 *    0.092 r
+  U1840/Y (NAND2X0P5BA12TR)                              0.026 *    0.118 f
+  U1841/Y (OAI2XB1X1A12TR)                               0.020 *    0.138 r
+  U1905/S (ADDFX1A12TR)                                  0.086 *    0.224 f
+  U1332/Y (OAI21X0P5A12TR)                               0.034 *    0.258 r
+  U1269/Y (AO21BX1A12TR)                                 0.028 *    0.286 f
+  U655/Y (NAND2X0P5BA12TR)                               0.024 *    0.310 r
+  U652/Y (NAND3X1A12TR)                                  0.031 *    0.341 f
+  U1209/Y (NOR2X0P5MA12TR)                               0.027 *    0.368 r
+  clock_r_REG310_S2/D (DFFQX0P5A12TR)                    0.000 *    0.368 r
+  data arrival time                                                 0.368
+
+  clock clock (rise edge)                                0.420      0.420
+  clock network delay (ideal)                            0.000      0.420
+  clock reconvergence pessimism                          0.000      0.420
+  clock uncertainty                                     -0.021      0.399
+  clock_r_REG310_S2/CK (DFFQX0P5A12TR)                              0.399 r
+  library setup time                                    -0.031 *    0.368
+  data required time                                                0.368
+  ------------------------------------------------------------------------------
+  data required time                                                0.368
+  data arrival time                                                -0.368
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    -0.000
+
+
+Warning: Transition times on not annotated delay arcs havebeen set to zero. Cannot perform max_transition checking. (PTE-057)
+1
+puts "\n\nTiming analysis complete. Reports written to ${design_name}.*.txt files."
+
+
+Timing analysis complete. Reports written to mult.*.txt files.
+# Exit PrimeTime
+# Automatically added timing analysis commands
+update_timing
+1
+check_timing
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+Information: Checking 'voltage_level'.
+check_timing succeeded.
+1
+# Critical paths report
+report_timing -path_type full -delay_type max -max_paths 3 > $design_name.critical_paths.txt
+# Input to register delays
+report_timing -from [get_ports *] -to [get_pins -hierarchical *D] -max_paths 5 > $design_name.in2reg.txt
+# Register to register delays
+report_timing -from [get_pins -hierarchical *Q] -to [get_pins -hierarchical *D] -max_paths 5 > $design_name.reg2reg.txt
+# Register to output delays
+report_timing -from [get_pins -hierarchical *Q] -to [get_ports *] -max_paths 5 > $design_name.reg2out.txt
+# Clock network delays
+report_timing -from [get_ports CLK] -to [get_pins -hierarchical *CK] -max_paths 5 > $design_name.clknet.txt
+exit
+Information: Defining new variable 'synth_dir'. (CMD-041)
+Information: Defining new variable 'mw_logic0_net'. (CMD-041)
+Note - message 'CMD-041' limit (2) exceeded.  Remainder will be suppressed.
+Suppressed Messages Summary:
+Id          Severity      Occurrences   Suppressed
+-------------------------------------------------------------------------------
+CMD-041     Information            20           18
+Total 1 type of message is suppressed
+
+Timing updates: 1 (0 implicit, 1 explicit) (0 incremental, 1 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 3036.39 MB
+CPU usage for this session: 5 seconds 
+Elapsed time for this session: 5 seconds
+Diagnostics summary: 1 error, 22 warnings, 18 informationals
+
+Thank you for using pt_shell!

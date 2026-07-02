@@ -1,0 +1,1320 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 100
+        -max_paths 20
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:55 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: segmented
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.836 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.898 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.986 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.051 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.051 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.051 r
+  data arrival time                                                 2.051
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.051
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.001
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_31_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.836 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.898 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.986 r
+  mult_26/U303/Y (NAND2X3MA12TR)                         0.035      2.021 f
+  mult_26/U305/Y (NAND3X4A12TR)                          0.029      2.050 r
+  mult_26/U306/Y (INVX6A12TR)                            0.014      2.064 f
+  mult_26/product[31] (mult_DW_mult_tc_1)                0.000      2.064 f
+  stage1_a2_reg_31_0/D (DFFRPQX2A12TR)                   0.000      2.064 f
+  data arrival time                                                 2.064
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_31_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.023      2.067
+  data required time                                                2.067
+  --------------------------------------------------------------------------
+  data required time                                                2.067
+  data arrival time                                                -2.064
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_31_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.836 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.898 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.986 r
+  mult_26/U302/Y (NAND2X3MA12TR)                         0.035      2.021 f
+  mult_26/U305/Y (NAND3X4A12TR)                          0.029      2.050 r
+  mult_26/U306/Y (INVX6A12TR)                            0.014      2.064 f
+  mult_26/product[31] (mult_DW_mult_tc_1)                0.000      2.064 f
+  stage1_a2_reg_31_0/D (DFFRPQX2A12TR)                   0.000      2.064 f
+  data arrival time                                                 2.064
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_31_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.023      2.067
+  data required time                                                2.067
+  --------------------------------------------------------------------------
+  data required time                                                2.067
+  data arrival time                                                -2.064
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.836 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.898 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.086      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.069      0.402 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.475 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.540 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.602 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.663 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.725 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.787 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.848 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.910 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.971 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.033 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.095 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.156 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.218 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.403 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.070      0.475 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.540 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.602 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.663 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.725 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.787 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.848 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.910 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.971 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.033 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.095 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.156 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.218 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.403 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.059      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.059      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.059      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.059      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.059      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.059      1.156 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.218 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.059      1.218 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.059      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.059      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.059      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.059      0.663 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.725 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.786 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.848 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.910 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.971 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.033 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.094 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.156 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.218 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.059      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.836 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.059      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.059      1.094 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.156 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.218 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.279 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.341 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.402 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.464 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.526 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.587 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.649 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.710 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.772 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.834 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.895 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.983 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.048 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.048 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.048 r
+  data arrival time                                                 2.048
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  --------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.048
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+1

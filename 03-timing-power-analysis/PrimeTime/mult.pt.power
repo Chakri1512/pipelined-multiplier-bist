@@ -1,0 +1,37 @@
+Information: Checking 'out_of_table_range'.
+Warning: There are 5727 out_of_range ramps.
+Information: Checking 'missing_table'.
+Information: Checking 'missing_function'.
+0
+****************************************
+Report : Averaged Power
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue May  6 21:35:34 2025
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           2.901e-05    0.0000    0.0000 2.901e-05 (14.60%)  i
+register                8.186e-05 2.074e-05 1.519e-05 1.178e-04 (59.29%)  
+combinational           1.469e-05 5.860e-06 3.134e-05 5.188e-05 (26.11%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 2.660e-05   (13.39%)
+  Cell Internal Power  = 1.256e-04   (63.19%)
+  Cell Leakage Power   = 4.653e-05   (23.42%)
+                         ---------
+Total Power            = 1.987e-04  (100.00%)
+
+1

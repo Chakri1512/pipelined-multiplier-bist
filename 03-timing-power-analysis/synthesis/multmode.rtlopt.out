@@ -1,0 +1,1228 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_3/synthesis
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+if { ![info exists SCRIPT_PATH] } {
+    if { [info exists ::env(SCRIPT_PATH)] } {
+	set SCRIPT_PATH $::env(SCRIPT_PATH)
+	echo "SCRIPT_Path set to " $SCRIPT_PATH
+    } else {
+	set SCRIPT_PATH "."
+	echo "setting script path to ."
+    }
+}
+SCRIPT_Path set to  /home/u1538580/Adv_VLSI/Lab_3/scripts
+## For this, make it fast running, few checks:
+#Runtime Exploration (rtm_exp)
+set OPTIMIZATION_FLOW  "rtm_exp" ;# Specify one flow out of hplp | hc | rtm_exp
+rtm_exp
+source -echo -verbose ${SCRIPT_PATH}/rm_setup/dc_setup.tcl
+### Include path references
+source -echo -verbose ${SCRIPT_PATH}/rm_setup/common_setup.tcl
+puts "RM-Info: Running script [info script]\n"
+RM-Info: Running script /home/u1538580/Adv_VLSI/Lab_3/scripts/rm_setup/common_setup.tcl
+
+##########################################################################################
+# Variables common to all reference methodology scripts
+# Script: common_setup.tcl
+# Version: Q-2019.12-SP4 
+# Copyright (C) 2007-2020 Synopsys, Inc. All rights reserved.
+##########################################################################################
+### Take the following from environment variables, if defined
+### Otherwise use the defaults here:
+### 
+### DESIGN_NAME       <top-cell-name>
+### LAYOUT_DENSITY    0.80
+### ASPECT_RATIO      2.00
+### FP_WIDTH and FP_HEIGHT (if defined, use W,H not aspect ratio)
+# Define IO to core spacing for power rings
+# Spacing for power and ground ring around design
+# Should be multiple of 2.4 for current library
+####################################################################
+# Begin Design Definition and Mode Setup
+# Define top level cell.
+# To make generic, create DESIGN_NAME environmental variable
+if { ![info exists DESIGN_NAME] } {
+    if { [info exists ::env(DESIGN_NAME)] } {
+	set DESIGN_NAME $::env(DESIGN_NAME)
+	echo "Design set to $DESIGN_NAME"
+    } else {
+	set DESIGN_NAME "design"
+	echo "Warning: setting design name to default of $DESIGN_NAME"
+    }
+}
+Design set to multmode
+# Define layout density
+# To make generic, create LAYOUT_DENSITY environmental variable
+if { ![info exists LAYOUT_DENSITY] } {
+    if { [info exists ::env(LAYOUT_DENSITY)] } {
+	set LAYOUT_DENSITY $::env(LAYOUT_DENSITY)
+	echo "Design density set to $LAYOUT_DENSITY"
+    } else {
+	set LAYOUT_DENSITY 0.80
+	echo "Information: setting layout density to default of $LAYOUT_DENSITY"
+    }
+}
+Information: setting layout density to default of 0.80
+# Define aspect ratio
+# To make generic, create ASPECT_RATIO environmental variable
+if { ![info exists ASPECT_RATIO] } {
+    if { [info exists ::env(ASPECT_RATIO)] } {
+	set ASPECT_RATIO $::env(ASPECT_RATIO)
+	echo "Design Aspect Ratio set to $ASPECT_RATIO"
+    } else {
+	set ASPECT_RATIO 1.00
+	echo "Information: setting aspect ratio to default of $ASPECT_RATIO"
+    }
+}
+Information: setting aspect ratio to default of 1.00
+# To use width and heigh rather than aspect ratio, define these env vars
+if { [info exists ::env(FP_WIDTH)] } {
+    puts "Information: Defining floorplan by width and height"
+    puts "Design Width = $::env(FP_WIDTH), height = $::env(FP_HEIGHT)"
+    set FP_WIDTH $::env(FP_WIDTH)
+    set FP_HEIGHT $::env(FP_HEIGHT)
+}
+if { ![info exists CRITICAL_RANGE] } {
+    if { [info exists ::env(CRITICAL_RANGE)] } {
+	set CRITICAL_RANGE $::env(CRITICAL_RANGE)
+	echo "Critical Range set to $CRITICAL_RANGE"
+    } else {
+	set CRITICAL_RANGE 0.100
+	echo "Information: setting critical range to default of $CRITICAL_RANGE"
+    }
+}
+Information: setting critical range to default of 0.100
+if { ![info exists MAXIMUM_TRANSITION] } {
+    if { [info exists ::env(MAXIMUM_TRANSITION)] } {
+	set MAXIMUM_TRANSITION $::env(MAXIMUM_TRANSITION)
+	echo "Maximum transition set to $MAXIMUM_TRANSITION"
+    } else {
+	set MAXIMUM_TRANSITION 0.180
+	echo "Information: setting maximum transition to default of $MAXIMUM_TRANSITION"
+    }
+}
+Information: setting maximum transition to default of 0.180
+if { ![info exists OUTPUT_LOAD_MULTIPLIER] } {
+    if { [info exists ::env(OUTPUT_LOAD_MULTIPLIER)] } {
+	set OUTPUT_LOAD_MULTIPLIER $::env(OUTPUT_LOAD_MULTIPLIER)
+	echo "OUTPUT_LOAD_MULTIPLIER set to $OUTPUT_LOAD_MULTIPLIER"
+    } else {
+	set OUTPUT_LOAD_MULTIPLIER 5
+	echo "Information: setting OUTPUT_LOAD_MULTIPLIER to default of $OUTPUT_LOAD_MULTIPLIER"
+    }
+}
+Information: setting OUTPUT_LOAD_MULTIPLIER to default of 5
+##################################################################
+### Set up the operating modes either from Makefile or Environment
+if { ![info exists GATE_CLOCKP] } {
+    if { [info exists ::env(GATE_CLOCKP)] } {
+	set GATE_CLOCKP $::env(GATE_CLOCKP)
+	echo "Clock gating mode set to " $GATE_CLOCKP
+    } else {
+	set GATE_CLOCKP "false"
+	echo "Setting clock gating mode to false"
+    }
+}
+Setting clock gating mode to false
+if { ![info exists GATE_POWERP] } {
+    if { [info exists ::env(GATE_POWERP)] } {
+	set GATE_POWERP $::env(GATE_POWERP)
+	echo "Power gating mode set to " $GATE_POWERP
+    } else {
+	set GATE_POWERP "false"
+	echo "Setting power gating mode to false"
+    }
+}
+Setting power gating mode to false
+if { ![info exists SCAN_TESTP] } {
+    if { [info exists ::env(SCAN_TESTP)] } {
+	set SCAN_TESTP $::env(SCAN_TESTP)
+	echo "Scan test mode set to " $SCAN_TESTP
+    } else {
+	set SCAN_TESTP "false"
+	echo "Setting scan test mode to false"
+    }
+}
+Setting scan test mode to false
+if { ![info exists RETIMEP] } {
+    if { [info exists ::env(RETIMEP)] } {
+	set RETIMEP $::env(RETIMEP)
+	echo "Retiming optimizations set to " $RETIMEP
+    } else {
+	set RETIMEP "false"
+	echo "Setting retiming optimizations to false"
+    }
+}
+Setting retiming optimizations to false
+# End Design Definition and Mode Setup
+####################################################################
+##set DESIGN_REF_DATA_PATH          ""  ;#  Absolute path prefix variable for library/design data.
+#  Use this variable to prefix the common absolute path  
+#  to the common variables defined below.
+#  Absolute paths are mandatory for hierarchical 
+#  reference methodology flow.
+#######################################################################################
+############################## GF cmos65g Library #####################################
+#######################################################################################
+set typ_lib         "tt_1p0v_25c"
+tt_1p0v_25c
+set max_lib         "ss_0p9v_125c"
+ss_0p9v_125c
+set min_lib         "ff_1p1v_m40c"
+ff_1p1v_m40c
+set tech_path       "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12
+set cell_density    "scadv12"
+scadv12
+set cell_height     "a12"
+a12
+set base_name	    "cmos10sf"
+cmos10sf
+set lib_thresh0     "rvt"
+rvt
+set lib_thresh1	    "hvt"
+hvt
+set lib_thresh2	    "lvt"
+lvt
+## Nodes without operating condition:
+set node_name0       "${cell_density}_${base_name}_${lib_thresh0}"
+scadv12_cmos10sf_rvt
+set node_name1       "${cell_density}_${base_name}_${lib_thresh1}"
+scadv12_cmos10sf_hvt
+set node_name2       "${cell_density}_${base_name}_${lib_thresh2}"
+scadv12_cmos10sf_lvt
+############# Wire models incomplete:
+set wire_load_model "cmos10sf_wl10"
+cmos10sf_wl10
+set wire_model_syn "5_20_02_ut20"
+5_20_02_ut20
+### nb: need TLU files!
+set tlu_path       ""
+set tlu_map_path   ""
+########### END wire models
+set lib_path0      "${tech_path}/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+# k7: make sure set_wire_load_selection_group is used rather than wire_load_model
+set WIRE_LOAD_MODEL              ${wire_load_model}	;# Use wire load model if not in topographical mode
+cmos10sf_wl10
+set DRIVING_CELL                 "INVX1A12TR"
+INVX1A12TR
+set LOAD_PIN                     "A"		;# pin for output load (4x of driving cell)
+A
+set OPERATING_CONDITION          "$typ_lib"	;# operating conditions
+tt_1p0v_25c
+#######################################################################################
+############################### LIB ACCESS USAGE ######################################
+#######################################################################################
+########## Libs used in the design ##########
+## set LIBRARY_DONT_USE_SYN_* files to force specific gate usage.
+## Probably very important for hvt devices 
+set cell_paths "${lib_path0}"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+set lib_names "${node_name0}"
+scadv12_cmos10sf_rvt
+#set lib_names "${node_name0} ${node_name1} ${node_name2}"
+################
+## Generic paths
+## Structure design to synthesize in subdirectory:
+set synthesis_path  "./synthesis" ;
+./synthesis
+## k7: Wire load, input load, output load definition
+#  Milkyway technology file (used by DC, DCNXT)
+set TECH_FILE             "${tech_path}/astro/tf/${base_name}_${cell_height}_${wire_model_syn}.tf"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/astro/tf/cmos10sf_a12_5_20_02_ut20.tf
+# NDM Reference Library (used by DCNXT)
+set NDM_REFERENCE_LIB_DIRS        "" 
+# Mapping file for TLUplus  (used by DC, DCNXT)
+##set MAP_FILE              "${tlu_map_path}/starrc_2xa1xd3xe2z_1.0a.map"
+set MAP_FILE              ""
+# Max TLUplus file  (used by DC, DCNXT)
+##set TLUPLUS_MAX_FILE      "${tlu_path}/typical_CCworst/cln12ffc_1p9m_2xa1xd3xe2z_mim_ut-alrdl_typical_CCworst.tluplus"  ;#  Max TLUplus file
+set TLUPLUS_MAX_FILE              ""  ;
+##set TLUPLUS_FILE          "${tlu_path}/typical/cln12ffc_1p9m_2xa1xd3xe2z_mim_ut-alrdl_typical.tluplus"
+# Min TLUplus file  (used by DC, DCNXT)
+##set TLUPLUS_MIN_FILE      "${tlu_path}/typical_CCbest/cln12ffc_1p9m_2xa1xd3xe2z_mim_ut-alrdl_typical_CCbest.tluplus"  ;#  Min TLUplus file
+set TLUPLUS_MIN_FILE              ""  ;
+#### NB: k7: MISSING MODELS RIGHT NOW...
+### Leave FA, FB, and LB for over the cell signal, power, and ground routing
+set MIN_ROUTING_LAYER            "M1"   ;# Min routing layer (used by DC, DCNXT)
+M1
+set MAX_ROUTING_LAYER            "M5"   ;# Max routing layer (used by DC, DCNXT)
+M5
+set TARGET_LIBRARY_NAME	 "${node_name0}"	;# lib
+scadv12_cmos10sf_rvt
+#set TARGET_LIBRARY_NAME2 "${node_name1}"	;# lib
+echo $TARGET_LIBRARY_NAME
+scadv12_cmos10sf_rvt
+# Tcl file with library modifications for dont_use
+set LIBRARY_DONT_USE_FILE        "${SCRIPT_PATH}/data/dont-use-sim.tcl"
+/home/u1538580/Adv_VLSI/Lab_3/scripts/data/dont-use-sim.tcl
+## TIEHI and TIELO cells: (not used)
+#set TIEHI_CELL_NAME      "TIEHIX1A12TR"
+#set TIELO_CELL_NAME      "TIELOX1A12TR"
+##########################################################################################
+# Hierarchical Flow Design Variables
+##########################################################################################
+set HIERARCHICAL_DESIGNS           "$DESIGN_NAME" ;# List of hierarchical block design names "DesignA DesignB" ...
+multmode
+set HIERARCHICAL_CELLS             "$DESIGN_NAME" ;# List of hierarchical block cell instance names "u_DesignA u_DesignB" ...
+multmode
+##########################################################################################
+# Library Setup Variables
+##########################################################################################
+# For the following variables, use a blank space to separate multiple entries.
+# Example: set TARGET_LIBRARY_FILES "lib1.db lib2.db lib3.db"
+#  Additional search path to be added to the default search path (used by all tools)
+## k7: This messes up ICC when we run dc in topographical mode... just add for DC:
+#set ADDITIONAL_SEARCH_PATH        "$synthesis_path/${DESIGN_NAME}_LIB/CEL";
+set ADDITIONAL_SEARCH_PATH        "${synthesis_path}/results"
+./synthesis/results
+foreach {specific_cell_path} $cell_paths {
+    set ADDITIONAL_SEARCH_PATH        "${specific_cell_path} $ADDITIONAL_SEARCH_PATH"
+}
+echo "Information: Added additional search path: $ADDITIONAL_SEARCH_PATH"
+Information: Added additional search path: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys ./synthesis/results
+#  Target technology logical libraries (used by DC, DCCNT)
+set TARGET_LIBRARY_FILES          ""
+foreach {specific_lib_name} $lib_names {
+    set TARGET_LIBRARY_FILES  "${specific_lib_name}_${typ_lib}.db $TARGET_LIBRARY_FILES"
+}
+echo "Information: Added additional library files: $TARGET_LIBRARY_FILES"
+Information: Added additional library files: scadv12_cmos10sf_rvt_tt_1p0v_25c.db 
+set ADDITIONAL_LINK_LIB_FILES     ""  ;#  Extra link logical libraries not included in TARGET_LIBRARY_FILES (used by DC, DCNXT)
+#  List of max min library pairs "max1 min1 max2 min2 max3 min3"...
+set MIN_LIBRARY_FILES             ""
+foreach specific_lib_name $lib_names {
+    set MIN_LIBRARY_FILES "${specific_lib_name}_${max_lib}.db
+                           ${specific_lib_name}_${min_lib}.db
+                           $MIN_LIBRARY_FILES"
+}
+echo "Information: Added min lib files: $MIN_LIBRARY_FILES"
+Information: Added min lib files: scadv12_cmos10sf_rvt_ss_0p9v_125c.db
+                           scadv12_cmos10sf_rvt_ff_1p1v_m40c.db
+                           
+#  Milkyway reference libraries (include IC Compiler ILMs here) (used by DC, DCNXT)
+set MW_REFERENCE_LIB_DIRS         ""
+#foreach specific_cell_path $cell_paths specific_lib_name $lib_names {
+#    set MW_REFERENCE_LIB_DIRS "${specific_cell_path}/milkyway_eval/${specific_lib_name}.mw $MW_REFERENCE_LIB_DIRS"
+#}
+#echo "Information: Added additional MW reference library directories $MW_REFERENCE_LIB_DIRS"
+set MW_REFERENCE_CONTROL_FILE     ""  ;#  Reference Control file to define the Milkyway reference libs
+# Tcl file with library modifications for dont_use
+set LIBRARY_DONT_USE_FILE        "${SCRIPT_PATH}/data/dont-use-layout.tcl"
+/home/u1538580/Adv_VLSI/Lab_3/scripts/data/dont-use-layout.tcl
+#Tcl file for customized don't use list before first compile
+set LIBRARY_DONT_USE_PRE_COMPILE_LIST "${SCRIPT_PATH}/data/dont-use-sim.tcl"
+/home/u1538580/Adv_VLSI/Lab_3/scripts/data/dont-use-sim.tcl
+# Tcl file with library modifications for dont_use before incr compile
+set LIBRARY_DONT_USE_PRE_INCR_COMPILE_LIST ""
+##########################################################################################
+# Multivoltage Common Variables
+#
+# Define the following multivoltage common variables for the reference methodology scripts 
+# for multivoltage flows. 
+# Use as few or as many of the following definitions as needed by your design.
+##########################################################################################
+set PD1                          ""           ;# Name of power domain/voltage area  1
+set VA1_COORDINATES              {}           ;# Coordinates for voltage area 1
+set MW_POWER_NET1                "VDD1"       ;# Power net for voltage area 1
+VDD1
+set PD2                          ""           ;# Name of power domain/voltage area  2
+set VA2_COORDINATES              {}           ;# Coordinates for voltage area 2
+set MW_POWER_NET2                "VDD2"       ;# Power net for voltage area 2
+VDD2
+set PD3                          ""           ;# Name of power domain/voltage area  3
+set VA3_COORDINATES              {}           ;# Coordinates for voltage area 3
+set MW_POWER_NET3                "VDD3"       ;# Power net for voltage area 3
+VDD3
+set PD4                          ""           ;# Name of power domain/voltage area  4
+set VA4_COORDINATES              {}           ;# Coordinates for voltage area 4
+set MW_POWER_NET4                "VDD4"       ;# Power net for voltage area 4
+VDD4
+puts "RM-Info: Completed script [info script]\n"
+RM-Info: Completed script /home/u1538580/Adv_VLSI/Lab_3/scripts/rm_setup/common_setup.tcl
+
+source -echo -verbose ${SCRIPT_PATH}/rm_setup/dc_setup_filenames.tcl
+puts "RM-Info: Running script [info script]\n"
+RM-Info: Running script /home/u1538580/Adv_VLSI/Lab_3/scripts/rm_setup/dc_setup_filenames.tcl
+
+#################################################################################
+# Design Compiler Reference Methodology Filenames Setup
+# Script: dc_setup_filenames.tcl
+# Version: Q-2019.12-SP4 
+# Copyright (C) 2010-2020 Synopsys, Inc. All rights reserved.
+#################################################################################
+#################################################################################
+# Use this file to customize the filenames used in the Design Compiler
+# Reference Methodology scripts.  This file is designed to be sourced at the
+# beginning of the dc_setup.tcl file after sourcing the common_setup.tcl file.
+#
+# Note that the variables presented in this file depend on the type of flow
+# selected when generating the reference methodology files.
+#
+# Example.
+#    If you set DFT flow as FALSE, you will not see DFT related filename
+#    variables in this file.
+#
+# When reusing this file for different flows or newer release, ensure that
+# all the required filename variables are defined.  One way to do this is
+# to source the default dc_setup_filenames.tcl file and then override the
+# default settings as needed for your design.
+#
+# The default values are backwards compatible with older
+# Design Compiler Reference Methodology releases.
+#
+# Note: Care should be taken when modifying the names of output files
+#       that are used in other scripts or tools.
+#################################################################################
+#################################################################################
+# General Flow Files
+#################################################################################
+##########################
+# Milkyway Library Names #
+##########################
+set DCRM_MW_LIBRARY_NAME                                ${DESIGN_NAME}_LIB
+multmode_LIB
+set DCRM_NDM_LIBRARY_NAME                               ${DESIGN_NAME}_LIB
+multmode_LIB
+set DCRM_FINAL_MW_CEL_NAME                              ${DESIGN_NAME}_DCT
+multmode_DCT
+###############
+# Input Files #
+###############
+set DCRM_SDC_INPUT_FILE                                 ${DESIGN_NAME}.cstr.tcl
+multmode.cstr.tcl
+set DCRM_RETIME_INPUT_FILE                              ${DESIGN_NAME}.retime.tcl
+multmode.retime.tcl
+set DCRM_CONSTRAINTS_INPUT_FILE                         ${DESIGN_NAME}.rt-constraints.tcl
+multmode.rt-constraints.tcl
+#NDM BLOCK ABSTRACT RELATED FILES
+set DCRM_BLOCK_DDC_FILE                                  ${DESIGN_NAME}_BLOCK.ddc
+multmode_BLOCK.ddc
+set NDM_ABSTRACT_DIR                                     ${DESIGN_NAME}_NDM_ABSTRACT_DIR
+multmode_NDM_ABSTRACT_DIR
+###########
+# Reports #
+###########
+set DCRM_CHECK_LIBRARY_REPORT                           ${DESIGN_NAME}.check_library.rpt
+multmode.check_library.rpt
+set DCRM_CONSISTENCY_CHECK_ENV_FILE                     ${DESIGN_NAME}.compile_ultra.env
+multmode.compile_ultra.env
+set DCRM_CHECK_DESIGN_REPORT                            ${DESIGN_NAME}.check_design.rpt
+multmode.check_design.rpt
+set DCRM_ANALYZE_DATAPATH_EXTRACTION_REPORT             ${DESIGN_NAME}.analyze_datapath_extraction.rpt
+multmode.analyze_datapath_extraction.rpt
+set DCRM_FINAL_QOR_REPORT                               ${DESIGN_NAME}.mapped.qor.rpt
+multmode.mapped.qor.rpt
+set DCRM_FINAL_TIMING_REPORT                            ${DESIGN_NAME}.mapped.timing.rpt
+multmode.mapped.timing.rpt
+set DCRM_FINAL_AREA_REPORT                              ${DESIGN_NAME}.mapped.area.rpt
+multmode.mapped.area.rpt
+set DCRM_FINAL_POWER_REPORT                             ${DESIGN_NAME}.mapped.power.rpt
+multmode.mapped.power.rpt
+set DCRM_FINAL_CLOCK_GATING_REPORT                      ${DESIGN_NAME}.mapped.clock_gating.rpt
+multmode.mapped.clock_gating.rpt
+set DCRM_FINAL_SELF_GATING_REPORT                       ${DESIGN_NAME}.mapped.self_gating.rpt
+multmode.mapped.self_gating.rpt
+set DCRM_THRESHOLD_VOLTAGE_GROUP_REPORT                 ${DESIGN_NAME}.mapped.threshold.voltage.group.rpt
+multmode.mapped.threshold.voltage.group.rpt
+set DCRM_INSTANTIATE_CLOCK_GATES_REPORT                 ${DESIGN_NAME}.instantiate_clock_gates.rpt
+multmode.instantiate_clock_gates.rpt
+set DCRM_FINAL_DESIGNWARE_AREA_REPORT                   ${DESIGN_NAME}.mapped.designware_area.rpt
+multmode.mapped.designware_area.rpt
+set DCRM_FINAL_RESOURCES_REPORT                         ${DESIGN_NAME}.mapped.final_resources.rpt
+multmode.mapped.final_resources.rpt
+set DCRM_MULTIBIT_CREATE_REGISTER_BANK_FILE             ${DESIGN_NAME}.register_bank.rpt
+multmode.register_bank.rpt
+set DCRM_MULTIBIT_CREATE_REGISTER_BANK_REPORT           ${DESIGN_NAME}.register_bank_report_file.rpt 
+multmode.register_bank_report_file.rpt
+set DCRM_MULTIBIT_COMPONENTS_REPORT                     ${DESIGN_NAME}.multibit.components.rpt
+multmode.multibit.components.rpt
+set DCRM_MULTIBIT_BANKING_REPORT                        ${DESIGN_NAME}.multibit.banking.rpt
+multmode.multibit.banking.rpt
+################
+# Output Files #
+################
+set DCRM_AUTOREAD_RTL_SCRIPT                            ${DESIGN_NAME}.autoread_rtl.tcl
+multmode.autoread_rtl.tcl
+set DCRM_ELABORATED_DESIGN_DDC_OUTPUT_FILE              ${DESIGN_NAME}.elab.ddc
+multmode.elab.ddc
+set DCRM_COMPILE_ULTRA_DDC_OUTPUT_FILE                  ${DESIGN_NAME}.compile_ultra.ddc
+multmode.compile_ultra.ddc
+set DCRM_FINAL_DDC_OUTPUT_FILE                          ${DESIGN_NAME}.mapped.ddc
+multmode.mapped.ddc
+set DCRM_FINAL_PG_VERILOG_OUTPUT_FILE                   ${DESIGN_NAME}.mapped.pg.v
+multmode.mapped.pg.v
+set DCRM_FINAL_VERILOG_OUTPUT_FILE                      ${DESIGN_NAME}.mapped.v
+multmode.mapped.v
+set DCRM_FINAL_SDC_OUTPUT_FILE                          ${DESIGN_NAME}.mapped.sdc
+multmode.mapped.sdc
+set DCRM_FINAL_DESIGN_ICC2                              ICC2_files
+ICC2_files
+#################################################################################
+# DCT Flow Files
+#################################################################################
+###################
+# DCT Input Files #
+###################
+set DCRM_DCT_DEF_INPUT_FILE                             ${DESIGN_NAME}.def
+multmode.def
+set DCRM_DCT_FLOORPLAN_INPUT_FILE                       ${DESIGN_NAME}.fp
+multmode.fp
+set DCRM_DCT_PHYSICAL_CONSTRAINTS_INPUT_FILE            ${DESIGN_NAME}.physical_constraints.tcl
+multmode.physical_constraints.tcl
+###############
+# DCT Reports #
+###############
+set DCRM_DCT_PHYSICAL_CONSTRAINTS_REPORT                ${DESIGN_NAME}.physical_constraints.rpt
+multmode.physical_constraints.rpt
+set DCRM_DCT_FINAL_CONGESTION_REPORT                    ${DESIGN_NAME}.mapped.congestion.rpt
+multmode.mapped.congestion.rpt
+set DCRM_DCT_FINAL_CONGESTION_MAP_OUTPUT_FILE           ${DESIGN_NAME}.mapped.congestion_map.png
+multmode.mapped.congestion_map.png
+set DCRM_DCT_FINAL_CONGESTION_MAP_WINDOW_OUTPUT_FILE    ${DESIGN_NAME}.mapped.congestion_map_window.png
+multmode.mapped.congestion_map_window.png
+set DCRM_ANALYZE_RTL_CONGESTION_REPORT_FILE             ${DESIGN_NAME}.analyze_rtl_congetion.rpt
+multmode.analyze_rtl_congetion.rpt
+set DCRM_DCT_FINAL_QOR_SNAPSHOT_FOLDER                  ${DESIGN_NAME}.qor_snapshot
+multmode.qor_snapshot
+set DCRM_DCT_FINAL_QOR_SNAPSHOT_REPORT                  ${DESIGN_NAME}.qor_snapshot.rpt
+multmode.qor_snapshot.rpt
+####################
+# DCT Output Files #
+####################
+set DCRM_DCT_FLOORPLAN_OUTPUT_FILE                      ${DESIGN_NAME}.initial.fp
+multmode.initial.fp
+set DCRM_DCT_FINAL_FLOORPLAN_OUTPUT_FILE                ${DESIGN_NAME}.mapped.fp
+multmode.mapped.fp
+set DCRM_DCT_FINAL_SPEF_OUTPUT_FILE                     ${DESIGN_NAME}.mapped.spef
+multmode.mapped.spef
+set DCRM_DCT_FINAL_SDF_OUTPUT_FILE                      ${DESIGN_NAME}.mapped.sdf
+multmode.mapped.sdf
+# Uncomment the DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE variable setting to save the
+# standard cell placement for physical guidance flow when ASCII hand-off to IC Compiler 
+# is used.  
+set DCRM_DCT_SPG_PLACEMENT_OUTPUT_FILE                  ${DESIGN_NAME}.mapped.std_cell.def
+multmode.mapped.std_cell.def
+#################################################################################
+# Formality Flow Files
+#################################################################################
+set DCRM_SVF_OUTPUT_FILE                                ${DESIGN_NAME}.mapped.svf
+multmode.mapped.svf
+set FMRM_UNMATCHED_POINTS_REPORT                        ${DESIGN_NAME}.fmv_unmatched_points.rpt
+multmode.fmv_unmatched_points.rpt
+set FMRM_FAILING_SESSION_NAME                           ${DESIGN_NAME}
+multmode
+set FMRM_FAILING_POINTS_REPORT                          ${DESIGN_NAME}.fmv_failing_points.rpt
+multmode.fmv_failing_points.rpt
+set FMRM_ABORTED_POINTS_REPORT                          ${DESIGN_NAME}.fmv_aborted_points.rpt
+multmode.fmv_aborted_points.rpt
+set FMRM_ANALYZE_POINTS_REPORT                          ${DESIGN_NAME}.fmv_analyze_points.rpt
+multmode.fmv_analyze_points.rpt
+puts "RM-Info: Completed script [info script]\n"
+RM-Info: Completed script /home/u1538580/Adv_VLSI/Lab_3/scripts/rm_setup/dc_setup_filenames.tcl
+
+puts "RM-Info: Running script [info script]\n"
+RM-Info: Running script /home/u1538580/Adv_VLSI/Lab_3/scripts/rm_setup/dc_setup.tcl
+
+#set variable OPTIMIZATION_FLOW from following RM+ flows
+#High Performance Low Power (hplp)
+#High Connectivity (hc)
+#Runtime Exploration (rtm_exp)
+#set OPTIMIZATION_FLOW  "hplp" ;# Specify one flow out of hplp | hc | rtm_exp
+### Determine the optimizations to use in Design Compiler:
+if { ![info exists OPTIMIZATION_FLOW] } {
+    if { [info exists ::env(OPTIMIZATION_FLOW)] } {
+	set OPTIMIZATION_FLOW $::env(OPTIMIZATION_FLOW)
+	echo "OPTIMIZATION_FLOW set to " $OPTIMIZATION_FLOW
+    } else {
+	echo "setting optimization flow to default hplp (high performance low power)"
+	set OPTIMIZATION_FLOW "hplp"
+    }
+}
+#################################################################################
+# Design Compiler Reference Methodology Setup for Top-Down MCMM Flow
+# Script: dc_setup.tcl
+# Version: Q-2019.12-SP4 
+# Copyright (C) 2007-2020 Synopsys, Inc. All rights reserved.
+#################################################################################
+#################################################################################
+# Setup Variables
+#
+# Modify settings in this section to customize your Design Compiler Reference 
+# Methodology run.
+# Portions of dc_setup.tcl may be used by other tools so program name checks
+# are performed where necessary.
+#################################################################################
+# The following setting removes new variable info messages from the end of the log file
+set_app_var sh_new_variable_message false
+false
+if {$synopsys_program_name == "dc_shell" || $synopsys_program_name == "de_shell" || $synopsys_program_name == "dcnxt_shell"}  {
+
+    #################################################################################
+    # Design Compiler and  DC Explorer Setup Variables
+    #################################################################################
+
+    # Use the set_host_options command to enable multicore optimization to improve runtime.
+    # This feature has special usage and license requirements.  Refer to the 
+    # "Support for Multicore Technology" section in the Design Compiler User Guide
+    # for multicore usage guidelines.
+    # Note: This is a DC Ultra feature and is not supported in DC Expert.
+
+    set_host_options -max_cores 4
+
+    if {[shell_is_dcnxt_shell]} {
+	set_host_options -max_cores 8
+    }
+
+
+    # Change alib_library_analysis_path to point to a central cache of analyzed libraries
+    # to save runtime and disk space.  The following setting only reflects the
+    # default value and should be changed to a central location for best results.
+
+    set_app_var alib_library_analysis_path .
+
+    # Add any additional Design Compiler variables needed here
+
+    #################################################################################
+    # DC Explorer Specific Setup Variables
+    #################################################################################
+
+    if {[shell_is_in_exploration_mode]} {
+	# Uncomment the following setting to use top-level signal ports instead of a  
+	# isolation power controller.
+
+	# set_app_var upf_auto_iso_enable_source top_level_port
+ 
+	# Uncomment the following setting to allow DC Explorer to perform optimization with
+	# physical design data and ensure all scenarios for Multicorner-Multimode (MCMM) are 
+	# considered during synthesis.
+ 
+	set_app_var de_enable_physical_flow true 
+
+	# Add any additional DC Explorer variables needed here
+
+    }
+}
+### Identify the files to synthesize from RTL_SOURCE_FILES or DESIGN_NAME
+if { ![info exists RTL_SOURCE_FILES] } {
+    if { [info exists ::env(RTL_SOURCE_FILES)] } {
+	set RTL_SOURCE_FILES $::env(RTL_SOURCE_FILES)
+	echo "RTL_SOURCE_FILES set to " $RTL_SOURCE_FILES
+    } else {
+	if { ![info exists DESIGN_NAME] } {
+	    set DESIGN_NAME $::env(DESIGN_NAME)
+	}
+	echo "setting rtl source files to ${DESIGN_NAME}.v"
+	set RTL_SOURCE_FILES "${DESIGN_NAME}.v"
+    }
+}
+RTL_SOURCE_FILES set to  /home/u1538580/Adv_VLSI/Lab_3/synthesis/mult.v /home/u1538580/Adv_VLSI/Lab_3/synthesis/chip.v /home/u1538580/Adv_VLSI/Lab_3/synthesis/lfsr16.v /home/u1538580/Adv_VLSI/Lab_3/synthesis/sa16.v /home/u1538580/Adv_VLSI/Lab_3/synthesis/multmode.v /home/u1538580/Adv_VLSI/Lab_3/synthesis/validate.v
+# The location of the pins: k7:
+set PIN_PHYSICAL_CONSTRAINTS_FILE "${DESIGN_NAME}.pin_pad_constraints.tcl"	;
+multmode.pin_pad_constraints.tcl
+# The following variables are used by scripts in the rm_dc_scripts folder to direct 
+# the location of the output files.
+set REPORTS_DIR "reports"
+reports
+set RESULTS_DIR "results"
+results
+file mkdir ${REPORTS_DIR}
+file mkdir ${RESULTS_DIR}
+## Set the varible to TRUE if ICC2 LINK is being used in the flow. { TRUE FALSE }
+set ICC2LINK_FLOW "FALSE" 
+FALSE
+## Set the varible to TRUE to enable NDM Flow in DCNXT. { TRUE FALSE }
+set NDM_FLOW "FALSE"
+FALSE
+### NB:k7: I think these are extensions to the RM flow
+### Bug fix for topographical mode: Define these three files.
+### -topo mode doesn't do min_delay, so create delays by running non-topo
+### mode, then manually create this file, and then run -topo mode.
+set IN_SIZEONLY_FILE        "" ;# "${DESIGN_NAME}.sizeonly.tcl" ;#
+set RTL_SOURCE_TOPO_FILE    "" ;# $DCRM_FINAL_VERILOG_OUTPUT_FILE ;# When fixing topo bug
+set CONSTRAINTS_TOPO_FILE   "" ;# $DCRM_FINAL_SDC_OUTPUT_FILE ;#
+set DC_RELATIVE_PLACE_FILE  "" ;#
+###set IN_SIZEONLY_FILE        ${DESIGN_NAME}.sizeonly.tcl ;#
+###set RTL_SOURCE_TOPO_FILE    ${RESULTS_DIR}/${DCRM_FINAL_VERILOG_OUTPUT_FILE} ;# When fixing topo bug
+###set CONSTRAINTS_TOPO_FILE   ${RESULTS_DIR}/${DCRM_FINAL_SDC_OUTPUT_FILE} ;#
+###set DC_RELATIVE_PLACE_FILE  ${DESIGN_NAME}.relativeplace.tcl
+#################################################################################
+# Search Path Setup
+#
+# Set up the search path to find the libraries and design files.
+#################################################################################
+## Add DC specific milkyway search path for topographical mode...
+#set_app_var search_path ". $synthesis_path $synthesis_path/${DESIGN_NAME}_LIB/CEL ${ADDITIONAL_SEARCH_PATH} $search_path"
+set_app_var search_path ". ${ADDITIONAL_SEARCH_PATH} $search_path"
+. /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys ./synthesis/results . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+#################################################################################
+# Library Setup
+#
+# This section is designed to work with the settings from common_setup.tcl
+# without any additional modification.
+#################################################################################
+# Milkyway variable settings
+# Make sure to define the Milkyway library variable
+# mw_design_library, it is needed by write_milkyway command
+set mw_reference_library ${MW_REFERENCE_LIB_DIRS}
+set ndm_reference_library ${NDM_REFERENCE_LIB_DIRS}
+set mw_design_library ${DCRM_MW_LIBRARY_NAME}
+multmode_LIB
+set ndm_design_library ${DCRM_NDM_LIBRARY_NAME}
+multmode_LIB
+set mw_site_name_mapping { {CORE unit} {Core unit} {core unit} }
+ {CORE unit} {Core unit} {core unit} 
+# The remainder of the setup below should only be performed in Design Compiler or DC Explorer
+if {$synopsys_program_name == "dc_shell" || $synopsys_program_name == "de_shell" || $synopsys_program_name == "dcnxt_shell"}  {
+
+    set_app_var target_library ${TARGET_LIBRARY_FILES}
+    set_app_var synthetic_library dw_foundation.sldb
+
+    set_app_var link_library "* $target_library $ADDITIONAL_LINK_LIB_FILES $synthetic_library"
+
+    echo "TARGET LIBRARIES: ${TARGET_LIBRARY_FILES}"
+    echo "MIN LIBRARIES: ${MIN_LIBRARY_FILES}"
+
+    # To apply the same min library to all scenarios for Multicorner-Multimode (MCMM), 
+    # uncomment the following to use set_min_library here.  Otherwise specify the min library
+    # with set_operating_conditions for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}.
+    # Set min libraries if they exist
+    foreach {max_library min_library} $MIN_LIBRARY_FILES {
+	echo "set_min_library $max_library -min_version $min_library"
+	set_min_library $max_library -min_version $min_library
+    }
+
+    if {[shell_is_in_topographical_mode]} {
+
+	if {$NDM_FLOW == TRUE} {
+	    if {[shell_is_dcnxt_shell]} {   
+		create_lib -technology ${TECH_FILE} -ref_libs $ndm_reference_library $ndm_design_library
+	    }
+	## \} I think this is a mistake, I removed this.
+	} else {
+
+	# To activate the extended layer mode to support 4095 layers
+	# uncomment the extend_mw_layers command before creating the
+	# Milkyway library. The extended layer mode is permanent and
+	# cannot be reverted back to the 255 layer mode once activated.
+
+	extend_mw_layers
+
+	# Only create new Milkyway design library if it doesn't already exist
+	if {![file isdirectory $mw_design_library ]} {
+	    create_mw_lib -technology $TECH_FILE \
+		-mw_reference_library $mw_reference_library \
+		$mw_design_library
+	} else {
+	    # If Milkyway design library already exists, ensure that it is consistent
+	    # with specified Milkyway reference libraries
+	    set_mw_lib_reference $mw_design_library -mw_reference_library $mw_reference_library
+	}
+
+	open_mw_lib     $mw_design_library
+
+	set_check_library_options -mcmm
+	check_library > ${REPORTS_DIR}/${DCRM_CHECK_LIBRARY_REPORT}
+
+	## NB:k7: Get TLUPLUS working...
+	#set_tlu_plus_files -max_tluplus $TLUPLUS_MAX_FILE \
+	#    -min_tluplus $TLUPLUS_MIN_FILE \
+	#    -tech2itf_map $MAP_FILE
+	#check_tlu_plus_files
+
+	# For MCMM flow, do not set_tlu_plus_files here.  TLUPlus files should be
+	# set up for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+    }
+    }
+
+
+    #################################################################################
+    # Library Modifications
+    #
+    # Apply library modifications after the libraries are loaded.
+    #################################################################################
+
+    if {[file exists [which ${LIBRARY_DONT_USE_FILE}]]} {
+	puts "RM-Info: Sourcing script file [which ${LIBRARY_DONT_USE_FILE}]\n"
+	source -echo -verbose ${LIBRARY_DONT_USE_FILE}
+    } else {
+	puts "RM-Info: -D- Did not find file ${LIBRARY_DONT_USE_FILE}]\n"
+    }
+
+    # Tcl file for Synopsys Logic Library don't use list before first compile          
+    # Redefined
+    #set LIBRARY_DONT_USE_PRE_COMPILE_LIST  "./rm_dc_scripts/snpsll_hpdu_synth.tcl"
+}
+TARGET LIBRARIES: scadv12_cmos10sf_rvt_tt_1p0v_25c.db 
+MIN LIBRARIES: scadv12_cmos10sf_rvt_ss_0p9v_125c.db
+                           scadv12_cmos10sf_rvt_ff_1p1v_m40c.db
+                           
+set_min_library scadv12_cmos10sf_rvt_ss_0p9v_125c.db -min_version scadv12_cmos10sf_rvt_ff_1p1v_m40c.db
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ss_0p9v_125c.db'
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_ff_1p1v_m40c.db'
+Warning: File '/home/u1538580/Adv_VLSI/Lab_3/scripts/data/dont-use-layout.tcl' was not found in search path. (CMD-030)
+RM-Info: -D- Did not find file /home/u1538580/Adv_VLSI/Lab_3/scripts/data/dont-use-layout.tcl]
+
+#################################################################################
+### k7: Suppress error messages that we don't want to see
+### LINT-28: unconnected ports
+### LINT-29: feedthroughs
+### LINT-31: shorted outputs
+### LINT-52: constant outputs
+if [info exists dc_shell_mode] {
+    set_message_info -id CMD-036   -limit 10 ;# value for object list must have 1 element 
+    set_message_info -id DDB-72    -limit 10 ;# added DesignWare key list to module
+    set_message_info -id HDL-193   -limit 25 ;# Contact is missing an attribute
+    set_message_info -id LBR-1     -limit 5  ;# Cannot find the design
+    set_message_info -id OPT-164   -limit 7  ;# Multi-driven net pin excluded from MPN fixing
+    set_message_info -id OPT-170   -limit 2  ;# Changing wire load model
+    set_message_info -id OPT-319   -limit 2  ;# Complementing port
+    set_message_info -id OPT-776   -limit 10 ;# Ungrouping hierarchy before pass 1
+    set_message_info -id OPT-1726  -limit 1  ;# Variable only suppored in DC NXT
+    set_message_info -id PSYN-024  -limit 5  ;# Library cell without physical cell description
+    set_message_info -id PSYN-025  -limit 5  ;# Physical cell without logical cell description
+    set_message_info -id PSYN-039  -limit 5  ;# Cell being marked as dont_use
+    set_message_info -id PSYN-040  -limit 5  ;# Cell marked as dont_touch due to fixed placement
+    set_message_info -id PSYN-053  -limit 10 ;# Relative Placement block size estimate
+    set_message_info -id PSYN-058  -limit 5  ;# No physical link for logical cell lib
+    set_message_info -id PSYN-1002 -limit 2  ;# Skipping high fanout net marked dont_touch
+    set_message_info -id PWR-80    -limit 1  ;# There is no defined clock in the design
+    set_message_info -id PWR-703   -limit 3  ;# Performing clock-gating on design
+    set_message_info -id PWR-730   -limit 3  ;# Performing clock gating on design
+    set_message_info -id PWR-806   -limit 3  ;# Skipping clock-gating on design
+    set_message_info -id PWR-891   -limit 1  ;# Low power placement not performed
+    set_message_info -id TIM-112   -limit 10 ;# Input delay added to clock's propagated skew
+    set_message_info -id TIM-113   -limit 10 ;# Delay values added to clock's propagated skew
+    set_message_info -id TIM-175   -limit 2  ;# break timing path due to user constraint
+    set_message_info -id UID-4     -limit 5  ;# Design is not defined
+    set_message_info -id UID-95    -limit 5  ;# Can't find RP groups
+    set_message_info -id UID-109   -limit 10 ;# Can't find cell
+    set_message_info -id UID-193   -limit 2  ;# Set size_only for all instances of cell
+    set_message_info -id UID-341   -limit 5  ;# Desing has unresolved references
+    set_message_info -id UID-401   -limit 2  ;# Driving cell design attribute added
+
+}
+1
+set report_default_significant_digits 3
+3
+puts "RM-Info: Completed script [info script]\n"
+RM-Info: Completed script /home/u1538580/Adv_VLSI/Lab_3/scripts/rm_setup/dc_setup.tcl
+
+#################################################################################
+# Design Compiler Reference Methodology Script for Top-Down MCMM Flow
+# Script: dc.tcl
+# Version: Q-2019.12-SP4  
+# Copyright (C) 2007-2020 Synopsys, Inc. All rights reserved.
+#################################################################################
+#################################################################################
+# Additional Variables
+#
+# Add any additional variables needed for your flow here.
+#################################################################################
+################################################################################
+# You can enable inference of multibit registers from the buses defined in the RTL.
+# The replacement of single-bit cells with multibit library cells occurs during execution 
+# of the compile_ultra command. This variable has to be set before reading the RTL
+#
+# set_app_var hdlin_infer_multibit default_all
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    set_app_var hdlin_infer_multibit default_all
+}
+# Enable the support of via resistance for RC estimation to improve the timing 
+# correlation with IC Compiler
+set_app_var spg_enable_via_resistance_support true
+true
+if {[file exists [which ${LIBRARY_DONT_USE_PRE_COMPILE_LIST}]]} {
+    puts "RM-Info: Sourcing script file [which ${LIBRARY_DONT_USE_PRE_COMPILE_LIST}]\n"
+    source -echo -verbose $LIBRARY_DONT_USE_PRE_COMPILE_LIST
+}
+Warning: File '/home/u1538580/Adv_VLSI/Lab_3/scripts/data/dont-use-sim.tcl' was not found in search path. (CMD-030)
+#################################################################################
+# Setup for Formality Verification
+#################################################################################
+# In the event of an inconclusive (or hard) verification, we recommend using
+# the set_verification_priority commands provided from the analyze_points command
+# in Formality. The set_verification_priority commands target specific
+# operators to reduce verification complexity while minimizing QoR impact.
+# The set_verification_priority commands should be applied after the design
+# is read and elaborated.
+# For designs that don't have tight QoR constraints and don't have register retiming,
+# you can use the following variable to enable the highest productivity single pass flow.
+# This flow modifies the optimizations to make verification easier.
+# This variable setting should be applied prior to reading in the RTL for the design.
+# set_app_var simplified_verification_mode true
+# For more information about facilitating formal verification in the flow, refer
+# to the following SolvNet article:
+# "Resolving Inconclusive and Hard Verifications in Design Compiler"
+# https://solvnet.synopsys.com/retrieve/033140.html
+# Define the verification setup file for Formality
+set_svf ${RESULTS_DIR}/${DCRM_SVF_OUTPUT_FILE}
+1
+#################################################################################
+# Setup SAIF Name Mapping Database
+#
+# Include an RTL SAIF for better power optimization and analysis.
+#
+# saif_map should be issued prior to RTL elaboration to create a name mapping
+# database for better annotation.
+################################################################################
+saif_map -start
+Information: The SAIF name mapping information database is now active. (PWR-602)
+1
+#################################################################################
+# Read in the RTL Design
+#
+# Read in the RTL source files or read in the elaborated design (.ddc).
+#################################################################################
+define_design_lib WORK -path ./WORK
+1
+###The following variable helps verification when there are differences between
+###DC and FM while inferring logical hierarchies 
+#set_app_var hdlin_enable_hier_map true
+## k7: Fix topographical mode bug: first run topographical mode, then
+if {[file exists [which ${RTL_SOURCE_TOPO_FILE}]]} {
+    puts "RM-Info: Loading previously synthesized design file: ${RTL_SOURCE_TOPO_FILE}"
+    analyze -format verilog ${RTL_SOURCE_TOPO_FILE}
+} else {
+    analyze -format verilog ${RTL_SOURCE_FILES}
+}
+Running PRESTO HDLC
+Compiling source file /home/u1538580/Adv_VLSI/Lab_3/synthesis/mult.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_3/synthesis/chip.v
+Warning:  /home/u1538580/Adv_VLSI/Lab_3/synthesis/chip.v:38: the undeclared symbol 'signature' assumed to have the default net type, which is 'wire'. (VER-936)
+Compiling source file /home/u1538580/Adv_VLSI/Lab_3/synthesis/lfsr16.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_3/synthesis/sa16.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_3/synthesis/multmode.v
+Compiling source file /home/u1538580/Adv_VLSI/Lab_3/synthesis/validate.v
+Presto compilation completed successfully.
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb'
+1
+##analyze -format verilog ${RTL_SOURCE_FILES}
+elaborate ${DESIGN_NAME}
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/gtech.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/standard.sldb'
+  Loading link library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (multmode)
+Elaborated 1 design.
+Current design is now 'multmode'.
+Information: Building the design 'lfsr16'. (HDL-193)
+
+Inferred memory devices in process
+	in routine lfsr16 line 9 in file
+		'/home/u1538580/Adv_VLSI/Lab_3/synthesis/lfsr16.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    shift_reg_reg    | Flip-flop |   8   |  Y  | N  | N  | Y  | N  | N  | N  |
+|    shift_reg_reg    | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine lfsr16 line 16 in file
+		'/home/u1538580/Adv_VLSI/Lab_3/synthesis/lfsr16.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       out_reg       | Flip-flop |  16   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (lfsr16)
+1
+# OR
+# You can read an elaborated design from the same release.
+# Using an elaborated design from an older release will not give the best results.
+# read_ddc ${DCRM_ELABORATED_DESIGN_DDC_OUTPUT_FILE}
+#write -hierarchy -format ddc -output ${RESULTS_DIR}/${DCRM_ELABORATED_DESIGN_DDC_OUTPUT_FILE}
+## k7: This is the ending point for rtlopt and starting point for dcopt
+#################################################################################
+# sets the multibit_mode attribute
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hplp"} {
+    # Enable mapping to multibit only if the timing is not degraded.
+    # Adjust the critical Range as required by the design.
+    ## ? set_multibit_options -mode timing_driven
+    ##set_multibit_options -mode timing_only -critical_range 0.1
+    set_multibit_options -mode timing_only
+}
+#################################################################################
+# Reports pre-synthesis congestion analysis.
+#################################################################################
+if { $OPTIMIZATION_FLOW == "hc"} {
+    #Analyze the RTL constructs which may lead to congestion
+    analyze_rtl_congestion > ${REPORTS_DIR}/${DCRM_ANALYZE_RTL_CONGESTION_REPORT_FILE}
+}
+#################################################################################
+# Apply Logical Design Constraints
+#################################################################################
+# For MCMM, do not apply the constraints here.  Constraints should be
+# applied for each scenario in the ${DCRM_MCMM_SCENARIOS_SETUP_FILE}
+### k7: I load them anyway, currently not set up for MCMM...
+puts "RM-Info: Output Load Multiplier value is $OUTPUT_LOAD_MULTIPLIER"
+RM-Info: Output Load Multiplier value is 5
+set_driving_cell -lib_cell $DRIVING_CELL -library ${TARGET_LIBRARY_NAME}_${typ_lib} [all_inputs]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Note - message 'UID-401' limit (2) exceeded.  Remainder will be suppressed.
+1
+set_load [expr $OUTPUT_LOAD_MULTIPLIER * [load_of ${TARGET_LIBRARY_NAME}_${typ_lib}/${DRIVING_CELL}/${LOAD_PIN}]] [all_outputs]
+1
+puts "RM-Info: Critical Range value is $CRITICAL_RANGE"
+RM-Info: Critical Range value is 0.100
+set_critical_range $CRITICAL_RANGE [get_designs *]
+1
+## Signal transition time
+puts "RM-Info: Maximum Transition value is $MAXIMUM_TRANSITION"
+RM-Info: Maximum Transition value is 0.180
+set_max_transition $MAXIMUM_TRANSITION [get_designs *]
+1
+#set_max_transition 0.100 [remove_from_collection [all_inputs] [get_port rst]]
+### Load specific design constraints
+## Fix topographical mode bug:
+if {[file exists [which ${CONSTRAINTS_TOPO_FILE}]]} {
+    puts "RM-Info: Loading previosly synthesized constraint file: ${CONSTRAINTS_TOPO_FILE}"
+    source ${CONSTRAINTS_TOPO_FILE}
+}
+if {[file exists ${DCRM_CONSTRAINTS_INPUT_FILE}]} {
+    puts "RM-Info: Sourcing script file [which ${DCRM_CONSTRAINTS_INPUT_FILE}]\n"
+    source -echo -verbose ${DCRM_CONSTRAINTS_INPUT_FILE}
+}
+### This must execute AFTER rt-constraints.tcl file, for ungroup to work
+### NB: Does this create a problem with path finding?
+# You can use either SDC file ${DCRM_SDC_INPUT_FILE} or Tcl file 
+# ${DCRM_CONSTRAINTS_INPUT_FILE} to constrain your design.
+if {[file exists [which ${DCRM_SDC_INPUT_FILE}]]} {
+    puts "RM-Info: Reading SDC file [which ${DCRM_SDC_INPUT_FILE}]\n"
+    ## read_sdc fails
+    ##read_sdc -echo ${DCRM_SDC_INPUT_FILE}
+    source -echo -verbose ${DCRM_SDC_INPUT_FILE}
+}
+RM-Info: Reading SDC file /home/u1538580/Adv_VLSI/Lab_3/synthesis/multmode.cstr.tcl
+
+#######################################################################
+# tcl variable $design_name defined in calling script
+set design_name multmode
+multmode
+current_design $design_name
+Current design is 'multmode'.
+{multmode}
+#######################################################################
+# Define operational modes
+#set_operating_conditions "tt_1p0v_25c" -library scadv12_cmos10sf_rvt_tt_1p0v_25c
+#set_wire_load_mode "segmented"
+#set_wire_load_model -name "cmos10sf_wl10"
+set_max_fanout 64 $design_name
+1
+#######################################################################
+# Define frequency parameters
+set clk_period       0.420
+0.420
+set clk_port      "clk"
+clk
+set clk_name      "clock"
+clock
+### Derived frequency values:
+### 50% duty cycle, 5% variation in clock tree
+set duty_cycle        0.50
+0.50
+set clk_skew_factor   0.05
+0.05
+set clk_phase   [expr $clk_period * $duty_cycle]
+0.21
+#######################################################################
+# create clocks
+create_clock -name $clk_name -period $clk_period -waveform "0 $clk_phase" [get_port $clk_port]
+1
+#######################################################################
+# constrain clocks
+set_clock_uncertainty [expr $clk_skew_factor * $clk_period] $clk_name
+1
+#set_propagated_clock [all_clocks]
+#set_fix_hold [all_clocks]
+set_dont_touch_network $clk_port
+1
+#####################
+### input output delay and load models
+### caps in pf for Utah and Artisan, ff for UWash
+set CLKTOQ 0.105
+0.105
+set_input_delay $CLKTOQ  -clock [get_clocks $clk_name] [all_inputs]
+1
+set TSETUP 0.20
+0.20
+set_output_delay $TSETUP -clock [get_clocks $clk_name] [all_outputs]
+1
+# Set the input and output loads
+set_default_load -wire_load 0.005
+1
+remove_input_delay -clock $clk_name [get_port $clk_port]
+1
+##set_clock_latency -source 0 [all_clocks]
+# Set actual load for the outputs
+set_load 0.009269 [all_outputs]
+1
+#######################################################################
+### size_only constraints
+#set_size_only -all_instances { */linear_control0 }
+#######################################################################
+### Break loops:
+#set_disable_timing -from A3 -to Z  [find -hier cell *linear_control0]
+#######################################################################
+### Timing Constraints:
+#set_max_delay $clk_period -from R0_reg/q -to { R10_reg/d R11_reg/d }
+## in topo mode, load the pin placement definitions:
+if {[shell_is_in_topographical_mode]} {
+    #source $PIN_PHYSICAL_CONSTRAINTS_FILE
+    echo "Loading pin placement information"
+    puts "Warning: *** NOT LOADING PIN PLACEMENT FILE\n"
+}
+## k7: non-topo mode doesn't understand relative place
+#  ## in topo mode, load RP file when justified
+#  if {[shell_is_in_topographical_mode]} {
+#      echo "In Topographical Mode"
+#  } else {
+#      ## Definitions loaded in .cstr file...
+#      if {[file exists [which ${DC_RELATIVE_PLACE_FILE}]]} {
+#      puts "RM-Info: Sourcing RP file ${DC_RELATIVE_PLACE_FILE}\n"
+#      source ${DC_RELATIVE_PLACE_FILE}
+#      }
+#  }
+## Uniquify names such that we don't get modelsim clashes:
+## k7: unfortunately this messes up relative place...  figure it out!
+#set uniquify_naming_style "%s_${DESIGN_NAME}_%d"
+#uniquify -force
+#check_rp_group -all --- for some reason this seems to fail.
+# You can enable analysis and optimization for multiple clocks per register.
+# To use this, you must constrain to remove false interactions between mutually exclusive
+# clocks.  This is needed to prevent unnecessary analysis that can result in
+# a significant runtime increase with this feature enabled.
+#
+# set_clock_groups -physically_exclusive | -logically_exclusive | -asynchronous \
+#                  -group {CLKA, CLKB} -group {CLKC, CLKD} 
+#
+# set_app_var timing_enable_multiple_clocks_per_reg true
+#################################################################################
+# Apply The Operating Conditions
+#################################################################################
+# Set operating condition on top level
+# set_operating_conditions -max <max_opcond> -min <min_opcond>
+#################################################################################
+# Define Operating Voltages on Power Nets
+#################################################################################
+if {$GATE_POWERP} {
+    # Important Note: set_related_supply net settings should now be included in the
+    #                 RTL UPF otherwise Formality verification will fail.
+
+    # Create a file with the "set_voltage" commands for your design.
+
+    # Example: set_voltage 1.08 -object_list [list TOP.primary.power LEON3_p0.primary.power]  
+
+    if {[file exists [which ${DCRM_MV_SET_VOLTAGE_INPUT_FILE}]]} {
+	puts "RM-Info: Sourcing script file [which ${DCRM_MV_SET_VOLTAGE_INPUT_FILE}]\n"
+	source -echo -verbose ${DCRM_MV_SET_VOLTAGE_INPUT_FILE}
+    }
+
+    # set_voltage commands will be written out in SDC version 1.8 and might
+    # be defined as a part of the SDC for your design.
+
+    # Check and exit if any supply nets are missing a defined voltage.
+    if {![check_mv_design -power_nets]} {
+	puts "RM-Error: One or more supply nets are missing a defined voltage.  Use the set_voltage command to set the appropriate voltage upon the supply."
+	puts "This script will now exit."
+	sproc_script_stop
+    }
+}
+#############################################################################
+# Power Optimization Setup
+#############################################################################
+# Include a SAIF file, if possible, for dynamic power scenario.  If a SAIF file
+# is not provided, the default switching activity values will be used on input port for propagating
+# switching activity.
+if {[file exists ${DESIGN_NAME}.saif]} {
+    read_saif -auto_map_names -input ${DESIGN_NAME}.saif -instance ${DESIGN_NAME} -verbose
+}
+# If a SAIF file is not available and a PrimePower mapping file is still
+# needed for the design, you can manually update the saif_map database.
+## Create a collection of registers in the design
+# set power_keep_license_after_power_commands true 
+# set track_reg [filter_collection [remove_from_collection [all_registers] [all_macro_cells]] "ff_edge_sense!=0"]; 
+#foreach map_reg $track_reg { 
+# set RTL_NAME [regsub {_reg} $map_reg {}] 
+# saif_map -add_name $RTL_NAME $map_reg 
+#}
+set power_keep_license_after_power_commands false
+false
+#unset track_reg
+if {[shell_is_in_topographical_mode]} {
+    # For multi-Vth design, replace the following to set the threshold voltage groups in the libraries.
+
+    # set_attribute <my_hvt_lib> default_threshold_voltage_group HVT -type string
+    # set_attribute <my_lvt_lib> default_threshold_voltage_group LVT -type string
+}
+# Starting in J-2014.09, leakage optimization is the default flow and is always enabled.
+if {[shell_is_in_topographical_mode]} {
+    # Use the following command to enable power prediction using clock tree estimation.
+
+    # set_power_prediction true -ct_references <LIB CELL LIST>
+}
+#################################################################################
+# Check for Design Problems
+#################################################################################
+# Check the current design for consistency
+check_design -summary
+1
+check_design > ${REPORTS_DIR}/${DCRM_CHECK_DESIGN_REPORT}
+#################################################################################
+# Write out Design
+#################################################################################
+#write -format ddc     -hierarchy -output ${RESULTS_DIR}/${DCRM_FINAL_DDC_OUTPUT_FILE}
+write -format verilog -hierarchy -output ${RESULTS_DIR}/${DESIGN_NAME}.rtlopt.v
+Writing verilog file '/home/u1538580/Adv_VLSI/Lab_3/synthesis/results/multmode.rtlopt.v'.
+Warning: Module multmode contains unmapped components.  The output netlist might not be read back into the system. (VO-12)
+1
+exit
+
+Memory usage for this session 385 Mbytes.
+Memory usage for this session including child processes 385 Mbytes.
+CPU usage for this session 3 seconds ( 0.00 hours ).
+Elapsed time for this session 4 seconds ( 0.00 hours ).
+
+Thank you...

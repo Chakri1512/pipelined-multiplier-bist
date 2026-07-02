@@ -1,0 +1,111 @@
+report_qor 
+ 
+****************************************
+Report : qor
+Design : validate
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:51:42 2025
+****************************************
+
+
+  Timing Path Group 'REGIN'
+  -----------------------------------
+  Levels of Logic:              1.000
+  Critical Path Length:         0.099
+  Critical Path Slack:          2.248
+  Critical Path Clk Period:     2.638
+  Total Negative Slack:         0.000
+  No. of Violating Paths:       0.000
+  Worst Hold Violation:        -0.012
+  Total Hold Violation:        -0.318
+  No. of Hold Violations:      26.000
+  -----------------------------------
+
+  Timing Path Group 'REGOUT'
+  -----------------------------------
+  Levels of Logic:              0.000
+  Critical Path Length:         0.160
+  Critical Path Slack:          2.246
+  Critical Path Clk Period:     2.638
+  Total Negative Slack:         0.000
+  No. of Violating Paths:       0.000
+  Worst Hold Violation:         0.000
+  Total Hold Violation:         0.000
+  No. of Hold Violations:       0.000
+  -----------------------------------
+
+  Timing Path Group 'clock'
+  -----------------------------------
+  Levels of Logic:              6.000
+  Critical Path Length:         0.358
+  Critical Path Slack:          2.089
+  Critical Path Clk Period:     2.638
+  Total Negative Slack:         0.000
+  No. of Violating Paths:       0.000
+  Worst Hold Violation:        -0.007
+  Total Hold Violation:        -0.007
+  No. of Hold Violations:       1.000
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          2
+  Hierarchical Port Count:         68
+  Leaf Cell Count:                113
+  Buf/Inv Cell Count:               4
+  Buf Cell Count:                   0
+  Inv Cell Count:                   4
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:        71
+  Sequential Cell Count:           42
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:         262.800
+  Noncombinational Area:      484.800
+  Buf/Inv Area:                 7.200
+  Total Buffer Area:            0.000
+  Total Inverter Area:          7.200
+  Macro/Black Box Area:         0.000
+  Net Area:                     0.000
+  -----------------------------------
+  Cell Area:                  747.600
+  Design Area:                747.600
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:           147
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: lab1-1.eng.utah.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   0.000
+  Logic Optimization:                 0.007
+  Mapping Optimization:               0.112
+  -----------------------------------------
+  Overall Compile Time:               3.746
+  Overall Compile Wall Clock Time:    4.035
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.000  TNS: 0.000  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.012  TNS: 0.326  Number of Violating Paths: 27
+
+  --------------------------------------------------------------------
+
+
+
+

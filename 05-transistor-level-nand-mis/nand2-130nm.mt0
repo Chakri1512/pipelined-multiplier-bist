@@ -1,0 +1,8 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09-SP2-1 linux64' PARAM_COUNT=0
+.TITLE 'mis characterization of 2-input nand gates in a 130nm process'
+ rmsen            risedel0         falldel0         rise0           
+ fall0            risedel1         falldel1         rise1           
+ fall1            temper           alter#          
+  3.255e-04        3.102e-11        4.820e-11        4.279e-11      
+  4.869e-11        5.213e-11        4.227e-11        6.846e-11      
+  4.930e-11         25.0000        1               

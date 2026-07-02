@@ -1,0 +1,60 @@
+ScopeSigMgr:loadpffile /home/u1538580/Adv_VLSI/Lab_5/nand2-7nm.tr0 1 openonly
+# PF:1
+wm geometry .sigmgr._PF:1 232x342+683+384
+pf:read PF:1 v(a0) v(b0) v(o0) v(a1) v(b1) v(o1)
+# WF:1:1 WF:1:2 WF:1:3 WF:1:4 WF:1:5 WF:1:6
+Graph addsignal {WF:1:1 WF:1:2 WF:1:3 WF:1:4 WF:1:5 WF:1:6} -region {new new new new new new} -yview {real(y) real(y) real(y) real(y) real(y) real(y)} -xview {real(x) real(x) real(x) real(x) real(x) real(x)} -tracehi {2 2 2 2 2 2}
+# Signal0 Signal1 Signal2 Signal3 Signal4 Signal5
+Graph:Select Graph0
+Graph:DSel
+Graph itemselect Signal4 add
+# Signal4
+Graph sigconfig Signal4 -region 3 -rgnindex 1
+Graph:DSel
+Graph itemselect Signal5 add
+# Signal5
+Graph sigconfig Signal5 -region 3 -rgnindex 2
+Graph:DSel
+Graph itemselect Signal1 add
+# Signal1
+Graph sigconfig Signal1 -region 0 -rgnindex 1
+Graph:DSel
+Graph itemselect Signal2 add
+# Signal2
+Graph sigconfig Signal2 -region 0 -rgnindex 2
+Mdi:Resize 658 493
+Mdi:Move 5 5
+wm geometry .sigmgr._PF:1 232x342+677+343
+wm geometry .sigmgr._PF:1 232x342+687+343
+wm geometry .sigmgr._PF:1 232x342+699+343
+wm geometry .sigmgr._PF:1 232x342+714+343
+wm geometry .sigmgr._PF:1 232x342+724+343
+wm geometry .sigmgr._PF:1 232x342+736+343
+wm geometry .sigmgr._PF:1 232x342+738+343
+wm geometry .sigmgr._PF:1 232x342+761+343
+wm geometry .sigmgr._PF:1 232x342+768+343
+wm geometry .sigmgr._PF:1 232x342+793+343
+wm geometry .sigmgr._PF:1 232x342+799+343
+wm geometry .sigmgr._PF:1 232x342+807+343
+wm geometry .sigmgr._PF:1 232x342+817+343
+wm geometry .sigmgr._PF:1 232x342+825+343
+wm geometry .sigmgr._PF:1 232x342+833+343
+wm geometry .sigmgr._PF:1 232x342+836+343
+wm geometry .sigmgr._PF:1 232x342+859+343
+wm geometry .sigmgr._PF:1 232x342+867+343
+wm geometry .sigmgr._PF:1 232x342+879+343
+wm geometry .sigmgr._PF:1 232x342+890+343
+wm geometry .sigmgr._PF:1 232x342+899+343
+wm geometry .sigmgr._PF:1 232x342+914+343
+wm geometry .sigmgr._PF:1 232x342+922+343
+wm geometry .sigmgr._PF:1 232x342+924+343
+wm geometry .sigmgr._PF:1 232x342+935+343
+wm geometry .sigmgr._PF:1 232x342+940+343
+wm geometry .sigmgr._PF:1 232x342+950+343
+wm geometry .sigmgr._PF:1 232x342+954+343
+wm geometry .sigmgr._PF:1 232x342+960+343
+wm geometry .sigmgr._PF:1 232x342+961+343
+wm geometry .sigmgr._PF:1 232x342+962+343
+Mdi:Resize 807 502
+Mdi:Move 5 5
+Graph:DSel

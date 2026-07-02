@@ -1,0 +1,72 @@
+Lab 2: High-Performance Pipelined Multiplier with Built-In Self-Test (BIST)
+
+1. Overview
+-----------
+This project extends the pipelined multiplier from Lab 1 into a complete hierarchical system with integrated Built-In Self-Test (BIST). The goal was to achieve timing closure (>1 GHz) using synthesis optimizations, while verifying correctness through simulation with a Verilog testbench.
+
+The final design consists of a 4-stage pipelined multiplier, pseudo-random test pattern generation via an LFSR, a signature analyzer for output compaction, and a top-level wrapper that integrates all blocks.
+
+2. Design Files
+---------------
+- `mult.v`         : 4-stage pipelined multiplier with registered outputs.
+- `lfsr16.v`       : 16-bit Linear Feedback Shift Register to generate pseudo-random inputs.
+- `sa16.v`         : 16-bit Signature Analyzer to compact output responses.
+- `multmode.v`     : Top-level wrapper for switching between BIST and functional modes.
+- `chip.v`         : Top-level integration module for simulation and synthesis.
+- `validate.v`     : Reference-based validator used for simulation checking.
+- `mult.cstr.tcl`  : Synthesis constraint script including clock period, I/O delays, and load.
+- `waveform.png`   : Simulation waveform illustrating multiplier behavior and signature accumulation.
+
+3. BIST Evaluation:
+-------------------
+This design includes a Built-In Self-Test (BIST) mechanism using:
+- An LFSR (Linear Feedback Shift Register) to generate pseudo-random input test vectors.
+- A signature analyzer to compress the multiplier’s output into a compact form.
+- These modules are integrated into a top-level wrapper (test_top.v), enabling BIST mode via a control signal.
+- In BIST mode, the LFSR drives inputs to the multiplier, and the signature block records the result.
+- In normal mode, inputs and outputs are connected to external ports.
+- This setup allows testing the multiplier without requiring external stimuli or comparators.
+
+4. Design Evaluation:
+---------------------
+The design is a 4-stage pipelined multiplier. Key files include:
+- mult.v: Pipelined multiplier RTL code with proper register stages.
+- mult.cstr.tcl: Synthesis constraints including clock, input/output delay, and load values.
+- test_top.v: Instantiates the multiplier, LFSR, and signature analyzer hierarchically.
+- mult.retime.tcl: Optional retiming script to help balance the delay across stages.
+- lfsr.v and signature.v: Independently designed and synthesized for modularity.
+
+5. Design Performance Evaluation:
+---------------------------------
+- The clock period used: 0.787 ns, giving a target frequency of ~1.27 GHz.
+- Achieved WNS = 0.00, indicating the design meets timing constraints.
+- Slack optimization was performed by iteratively tightening the clock period to remove positive slack while avoiding negative slack.
+- Synthesis results:
+  - Area ≈ 7146 GE
+  - Frequency target met (>1 GHz)
+  - All timing paths were balanced through retiming and pipelining.
+
+6. Testbench and Simulation
+----------------------------
+- The simulation testbench is based on `chip.v`, with a validation module (`validate.v`) to compare actual vs expected results.
+- It tests the multiplier in both normal and BIST modes.
+- Simulation confirms functional correctness, proper BIST operation, and signature accumulation.
+
+7. Waveform Evidence
+---------------------
+- The included waveform (`waveform.png`) demonstrates:
+  - Correct pipelined multiplication
+  - Data flow from LFSR → Multiplier → Signature Analyzer
+  - Mode switching between normal and BIST
+  - Accumulated signature generation over time
+
+8. Deliverables Checklist (Rubric Items)
+-----------------------------------------
+[x] README BIST evaluation  
+[x] README design evaluation  
+[x] README design performance evaluation  
+[x] Verilog testbench (chip.v + validate.v)  
+[x] mult module (mult.v)  
+[x] LFSR block (lfsr16.v)  
+[x] Signature analyzer (sa16.v)  
+[x] Waveform image (waveform.png)

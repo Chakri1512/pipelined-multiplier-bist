@@ -1,0 +1,45 @@
+report_resources -hierarchy 
+ 
+****************************************
+Report : resources
+Design : validate
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:51:42 2025
+****************************************
+
+
+Resource Report for this hierarchy in file
+        /home/u1538580/Adv_VLSI/Lab_2/synthesis/validate.v
+=============================================================================
+| Cell           | Module         | Parameters | Contained Operations       |
+=============================================================================
+| add_x_1        | DW01_inc       | width=8    | add_41 (validate.v:41)     |
+=============================================================================
+
+
+Implementation Report
+===============================================================================
+|                    |                  | Current            | Set            |
+| Cell               | Module           | Implementation     | Implementation |
+===============================================================================
+| add_x_1            | DW01_inc         | apparch (area)     |                |
+===============================================================================
+
+
+No resource sharing information to report.
+ 
+****************************************
+Design : sa16_validate_0
+****************************************
+
+No implementations to report
+
+No resource sharing information to report.
+ 
+****************************************
+Design : sa16_validate_1
+****************************************
+
+No implementations to report
+
+

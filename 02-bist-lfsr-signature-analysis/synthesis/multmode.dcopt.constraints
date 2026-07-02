@@ -1,0 +1,1820 @@
+report_constraint -all_violators -verbose -sig 3 
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -verbose
+Design : multmode
+Version: S-2021.06-SP5
+Date   : Sun Feb 23 23:50:36 2025
+****************************************
+
+
+  Startpoint: lfsr_a/shift_reg_reg_12_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_13_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_12_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_a/shift_reg_reg_12_/Q (DFFRPQX0P5A12TR)           0.109      0.109 f
+  lfsr_a/shift_reg_reg_13_/D (DFFSQX0P5A12TR)            0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_13_/CK (DFFSQX0P5A12TR)           0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_14_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_15_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_14_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_a/shift_reg_reg_14_/Q (DFFRPQX0P5A12TR)           0.109      0.109 f
+  lfsr_a/shift_reg_reg_15_/D (DFFSQX0P5A12TR)            0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_15_/CK (DFFSQX0P5A12TR)           0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_0_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_1_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_0_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_0_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_a/shift_reg_reg_1_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_1_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_3_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_2_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_2_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_a/shift_reg_reg_3_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_3_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_4_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_5_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_4_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_4_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_a/shift_reg_reg_5_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_5_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_6_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_6_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_a/shift_reg_reg_7_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_7_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_8_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_9_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_8_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_8_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_a/shift_reg_reg_9_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_9_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_10_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_11_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_10_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_a/shift_reg_reg_10_/Q (DFFRPQX0P5A12TR)           0.109      0.109 f
+  lfsr_a/shift_reg_reg_11_/D (DFFSQX0P5A12TR)            0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_11_/CK (DFFSQX0P5A12TR)           0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_10_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_11_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_10_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_b/shift_reg_reg_10_/Q (DFFRPQX0P5A12TR)           0.109      0.109 f
+  lfsr_b/shift_reg_reg_11_/D (DFFSQX0P5A12TR)            0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_11_/CK (DFFSQX0P5A12TR)           0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_14_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_15_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_14_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_b/shift_reg_reg_14_/Q (DFFRPQX0P5A12TR)           0.109      0.109 f
+  lfsr_b/shift_reg_reg_15_/D (DFFSQX0P5A12TR)            0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_15_/CK (DFFSQX0P5A12TR)           0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_0_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_1_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_0_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_0_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_b/shift_reg_reg_1_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_1_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_3_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_2_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_2_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_b/shift_reg_reg_3_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_3_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_4_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_5_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_4_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_4_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_b/shift_reg_reg_5_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_5_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_6_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_6_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_b/shift_reg_reg_7_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_7_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_8_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_9_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_8_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_8_/Q (DFFRPQX0P5A12TR)            0.109      0.109 f
+  lfsr_b/shift_reg_reg_9_/D (DFFSQX0P5A12TR)             0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_9_/CK (DFFSQX0P5A12TR)            0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_b/shift_reg_reg_12_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_13_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_12_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_b/shift_reg_reg_12_/Q (DFFRPQX0P5A12TR)           0.109      0.109 f
+  lfsr_b/shift_reg_reg_13_/D (DFFSQX0P5A12TR)            0.000      0.109 f
+  data arrival time                                                 0.109
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_13_/CK (DFFSQX0P5A12TR)           0.000      0.132 r
+  library hold time                                      0.005      0.137
+  data required time                                                0.137
+  --------------------------------------------------------------------------
+  data required time                                                0.137
+  data arrival time                                                -0.109
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.028
+
+
+  Startpoint: lfsr_a/shift_reg_reg_14_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_14_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_14_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_a/shift_reg_reg_14_/Q (DFFRPQX0P5A12TR)           0.099      0.099 r
+  lfsr_a/out_reg_14_/D (DFFQX0P5A12TR)                   0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_14_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_12_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_12_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_12_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_a/shift_reg_reg_12_/Q (DFFRPQX0P5A12TR)           0.099      0.099 r
+  lfsr_a/out_reg_12_/D (DFFQX0P5A12TR)                   0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_12_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_10_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_10_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_10_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_a/shift_reg_reg_10_/Q (DFFRPQX0P5A12TR)           0.099      0.099 r
+  lfsr_a/out_reg_10_/D (DFFQX0P5A12TR)                   0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_10_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_8_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_8_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_8_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_8_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_a/out_reg_8_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_8_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_6_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_6_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_6_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_a/out_reg_6_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_6_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_4_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_4_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_4_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_4_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_a/out_reg_4_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_4_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_2_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_2_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_2_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_a/out_reg_2_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_2_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_0_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_0_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_0_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_0_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_a/out_reg_0_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_0_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_14_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_14_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_14_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_b/shift_reg_reg_14_/Q (DFFRPQX0P5A12TR)           0.099      0.099 r
+  lfsr_b/out_reg_14_/D (DFFQX0P5A12TR)                   0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_14_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_12_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_12_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_12_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_b/shift_reg_reg_12_/Q (DFFRPQX0P5A12TR)           0.099      0.099 r
+  lfsr_b/out_reg_12_/D (DFFQX0P5A12TR)                   0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_12_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_10_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_10_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_10_/CK (DFFRPQX0P5A12TR)          0.000      0.000 r
+  lfsr_b/shift_reg_reg_10_/Q (DFFRPQX0P5A12TR)           0.099      0.099 r
+  lfsr_b/out_reg_10_/D (DFFQX0P5A12TR)                   0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_10_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_8_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_8_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_8_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_8_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_b/out_reg_8_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_8_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_6_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_6_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_6_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_6_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_b/out_reg_6_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_6_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_4_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_4_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_4_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_4_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_b/out_reg_4_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_4_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_2_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_2_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_2_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_2_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_b/out_reg_2_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_2_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_b/shift_reg_reg_0_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_0_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_0_/CK (DFFRPQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_0_/Q (DFFRPQX0P5A12TR)            0.099      0.099 r
+  lfsr_b/out_reg_0_/D (DFFQX0P5A12TR)                    0.000      0.099 r
+  data arrival time                                                 0.099
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_0_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.006      0.125
+  data required time                                                0.125
+  --------------------------------------------------------------------------
+  data required time                                                0.125
+  data arrival time                                                -0.099
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.026
+
+
+  Startpoint: lfsr_a/shift_reg_reg_11_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_11_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_11_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_11_/Q (DFFSQX0P5A12TR)            0.110      0.110 f
+  lfsr_a/out_reg_11_/D (DFFQX0P5A12TR)                   0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_11_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_9_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_9_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_9_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_9_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/out_reg_9_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_9_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_7_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_7_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/out_reg_7_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_7_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_5_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_5_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_5_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_5_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/out_reg_5_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_5_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_3_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_3_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_3_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_3_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/out_reg_3_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_3_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_1_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_1_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_1_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_1_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/out_reg_1_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_1_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_11_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_11_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_11_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_11_/Q (DFFSQX0P5A12TR)            0.110      0.110 f
+  lfsr_b/out_reg_11_/D (DFFQX0P5A12TR)                   0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_11_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_9_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_9_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_9_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_9_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/out_reg_9_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_9_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_7_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_7_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_7_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/out_reg_7_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_7_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_5_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_5_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_5_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_5_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/out_reg_5_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_5_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_3_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_3_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_3_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_3_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/out_reg_3_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_3_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_1_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_1_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_1_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_1_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/out_reg_1_/D (DFFQX0P5A12TR)                    0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_1_/CK (DFFQX0P5A12TR)                   0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_1_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_2_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_1_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_1_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/shift_reg_reg_2_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_2_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_3_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_4_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_3_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_3_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/shift_reg_reg_4_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_4_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_5_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_6_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_5_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_5_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/shift_reg_reg_6_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_6_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_8_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_7_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_7_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/shift_reg_reg_8_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_8_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_9_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_10_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_9_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_a/shift_reg_reg_9_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_a/shift_reg_reg_10_/D (DFFRPQX0P5A12TR)           0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_10_/CK (DFFRPQX0P5A12TR)          0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_11_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_12_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_11_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_11_/Q (DFFSQX0P5A12TR)            0.110      0.110 f
+  lfsr_a/shift_reg_reg_12_/D (DFFRPQX0P5A12TR)           0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_12_/CK (DFFRPQX0P5A12TR)          0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_1_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_2_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_1_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_1_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/shift_reg_reg_2_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_2_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_3_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_4_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_3_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_3_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/shift_reg_reg_4_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_4_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_5_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_6_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_5_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_5_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/shift_reg_reg_6_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_6_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_7_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_8_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_7_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_7_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/shift_reg_reg_8_/D (DFFRPQX0P5A12TR)            0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_8_/CK (DFFRPQX0P5A12TR)           0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_9_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_10_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_9_/CK (DFFSQX0P5A12TR)            0.000      0.000 r
+  lfsr_b/shift_reg_reg_9_/Q (DFFSQX0P5A12TR)             0.110      0.110 f
+  lfsr_b/shift_reg_reg_10_/D (DFFRPQX0P5A12TR)           0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_10_/CK (DFFRPQX0P5A12TR)          0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_b/shift_reg_reg_11_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_12_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_11_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_11_/Q (DFFSQX0P5A12TR)            0.110      0.110 f
+  lfsr_b/shift_reg_reg_12_/D (DFFRPQX0P5A12TR)           0.000      0.110 f
+  data arrival time                                                 0.110
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_12_/CK (DFFRPQX0P5A12TR)          0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.110
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.018
+
+
+  Startpoint: lfsr_a/shift_reg_reg_15_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_15_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_15_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_15_/Q (DFFSQX0P5A12TR)            0.111      0.111 f
+  lfsr_a/out_reg_15_/D (DFFQX0P5A12TR)                   0.000      0.111 f
+  data arrival time                                                 0.111
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_15_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.111
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.017
+
+
+  Startpoint: lfsr_b/shift_reg_reg_15_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_15_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_15_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_15_/Q (DFFSQX0P5A12TR)            0.111      0.111 f
+  lfsr_b/out_reg_15_/D (DFFQX0P5A12TR)                   0.000      0.111 f
+  data arrival time                                                 0.111
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_15_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.004      0.128
+  data required time                                                0.128
+  --------------------------------------------------------------------------
+  data required time                                                0.128
+  data arrival time                                                -0.111
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.017
+
+
+  Startpoint: lfsr_a/shift_reg_reg_13_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/out_reg_13_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_13_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_13_/Q (DFFSQX0P5A12TR)            0.116      0.116 f
+  lfsr_a/out_reg_13_/D (DFFQX0P5A12TR)                   0.000      0.116 f
+  data arrival time                                                 0.116
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/out_reg_13_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.005      0.127
+  data required time                                                0.127
+  --------------------------------------------------------------------------
+  data required time                                                0.127
+  data arrival time                                                -0.116
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.011
+
+
+  Startpoint: lfsr_b/shift_reg_reg_13_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/out_reg_13_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_13_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_13_/Q (DFFSQX0P5A12TR)            0.116      0.116 f
+  lfsr_b/out_reg_13_/D (DFFQX0P5A12TR)                   0.000      0.116 f
+  data arrival time                                                 0.116
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/out_reg_13_/CK (DFFQX0P5A12TR)                  0.000      0.132 r
+  library hold time                                     -0.005      0.127
+  data required time                                                0.127
+  --------------------------------------------------------------------------
+  data required time                                                0.127
+  data arrival time                                                -0.116
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.011
+
+
+  Startpoint: lfsr_a/shift_reg_reg_13_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_a/shift_reg_reg_14_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_a/shift_reg_reg_13_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_a/shift_reg_reg_13_/Q (DFFSQX0P5A12TR)            0.116      0.116 f
+  lfsr_a/shift_reg_reg_14_/D (DFFRPQX0P5A12TR)           0.000      0.116 f
+  data arrival time                                                 0.116
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_a/shift_reg_reg_14_/CK (DFFRPQX0P5A12TR)          0.000      0.132 r
+  library hold time                                     -0.006      0.126
+  data required time                                                0.126
+  --------------------------------------------------------------------------
+  data required time                                                0.126
+  data arrival time                                                -0.116
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.010
+
+
+  Startpoint: lfsr_b/shift_reg_reg_13_
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: lfsr_b/shift_reg_reg_14_
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  lfsr_b/shift_reg_reg_13_/CK (DFFSQX0P5A12TR)           0.000      0.000 r
+  lfsr_b/shift_reg_reg_13_/Q (DFFSQX0P5A12TR)            0.116      0.116 f
+  lfsr_b/shift_reg_reg_14_/D (DFFRPQX0P5A12TR)           0.000      0.116 f
+  data arrival time                                                 0.116
+
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  clock uncertainty                                      0.132      0.132
+  lfsr_b/shift_reg_reg_14_/CK (DFFRPQX0P5A12TR)          0.000      0.132 r
+  library hold time                                     -0.006      0.126
+  data required time                                                0.126
+  --------------------------------------------------------------------------
+  data required time                                                0.126
+  data arrival time                                                -0.116
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.010
+
+
+    Design: multmode
+
+    max_leakage_power         0.000
+  - Current Leakage Power     0.003
+  ----------------------------------
+    Slack                    -0.003  (VIOLATED)
+
+
+
+

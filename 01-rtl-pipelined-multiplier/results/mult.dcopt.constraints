@@ -1,0 +1,44 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -verbose
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:54 2025
+****************************************
+
+
+  Startpoint: A[0] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_0_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  input external delay                    0.100      0.100 f
+  A[0] (in)                               0.000      0.100 f
+  stage1_a2_reg_0_0/D (DFFRPQX2A12TR)     0.000      0.100 f
+  data arrival time                                  0.100
+
+  clock clock (rise edge)                 0.000      0.000
+  clock network delay (ideal)             0.000      0.000
+  clock uncertainty                       0.110      0.110
+  stage1_a2_reg_0_0/CK (DFFRPQX2A12TR)    0.000      0.110 r
+  library hold time                       0.004      0.114
+  data required time                                 0.114
+  -----------------------------------------------------------
+  data required time                                 0.114
+  data arrival time                                 -0.100
+  -----------------------------------------------------------
+  slack (VIOLATED)                                  -0.014
+
+
+1

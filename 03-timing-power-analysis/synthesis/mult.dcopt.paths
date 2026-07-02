@@ -1,0 +1,41 @@
+report_timing -path end  -delay max -max_paths 10 -nworst 10 -sig 3 
+ 
+****************************************
+Report : timing
+        -path end
+        -delay max
+        -nworst 10
+        -max_paths 10
+Design : mult
+Version: S-2021.06-SP5
+Date   : Sat May 10 16:54:07 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: top
+
+Endpoint                         Path Delay     Path Required     Slack
+------------------------------------------------------------------------
+clock_r_REG380_S3/D (DFFQX1A12TR)
+                                   0.373 r           0.373        0.000
+mult_29_clock_r_REG529_S2/D (DFFQX1A12TR)
+                                   0.374 f           0.374        0.000
+mult_26_clock_r_REG479_S2/D (DFFQX1A12TR)
+                                   0.373 r           0.373        0.000
+mult_26_clock_r_REG660_S1/D (DFFQX1A12TR)
+                                   0.373 r           0.373        0.000
+clock_r_REG380_S3/D (DFFQX1A12TR)
+                                   0.373 r           0.373        0.000
+mult_26_clock_r_REG650_S1/D (DFFQX1A12TR)
+                                   0.376 r           0.376        0.000
+mult_26_clock_r_REG446_S2/D (DFFQX1A12TR)
+                                   0.374 f           0.374        0.000
+clock_r_REG380_S3/D (DFFQX1A12TR)
+                                   0.373 r           0.373        0.000
+mult_26_clock_r_REG679_S1/D (DFFQX2A12TR)
+                                   0.378 f           0.379        0.000
+mult_26_clock_r_REG551_S2/D (DFFQX0P5A12TR)
+                                   0.363 f           0.363        0.000
+
+
+

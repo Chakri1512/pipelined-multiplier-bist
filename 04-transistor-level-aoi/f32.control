@@ -1,0 +1,37 @@
+32nm Implementation of f = abc + cd
+* Function: f = abc + cd
+
+*** include the circuit
+.include 'f32.sp'
+
+*** include the transistor models
+.include '32nm_HP.pm'
+
+*** ".option post" generates the outputs for cscope
+.option acct=1 post
+
+*** set up our power and ground sources
+VCC vdd 0 DC 1.0
+
+*** Input waveforms as piecewise linear saturated ramps
+* Test 1: cd term - set a=b=0, d=1, toggle c
+VA a 0 PWL 0p 0 400p 0
+VB b 0 PWL 0p 0 400p 0
+VC c 0 PWL 0p 0 50p 0 70p 1.0 250p 1.0 270p 0 400p 0
+VD d 0 PWL 0p 1.0 400p 1.0
+
+*** run a transient analysis 
+.TRAN 200f 400p START=0ps
+.save type=nodeset level=all
+
+*** measure the power
+.MEAS TRAN pwr1 avg power from=0ps to=400ps
+
+* measure gate delays (50% to 50%) and rise/fall times (20-80%)
+.MEAS TRAN risedel TRIG V(c) VAL=0.5 RISE=1 TARG V(out) VAL=0.5 RISE=1
+.MEAS TRAN rise TRIG V(out) VAL=0.2 RISE=1 TARG V(out) VAL=0.8 RISE=1
+
+.MEAS TRAN falldel TRIG V(c) VAL=0.5 FALL=1 TARG V(out) VAL=0.5 FALL=1
+.MEAS TRAN fall TRIG V(out) VAL=0.8 FALL=1 TARG V(out) VAL=0.2 FALL=1
+
+.end

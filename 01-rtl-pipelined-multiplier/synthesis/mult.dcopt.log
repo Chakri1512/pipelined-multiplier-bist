@@ -1,0 +1,1282 @@
+Using setup-synopsys from S22
+Assuming your OS is amd64
+You are now set up to run the synopsys tools.
+
+Working directory is /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version S-2021.06-SP5 for linux64 - Jan 11, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+### This is the script for optimizing the verilog
+#----------------------------------------------------------------------#
+#                        DESIGN DEFINITION                             #
+#----------------------------------------------------------------------#
+set design_name  mult
+mult
+set design_dir   "."
+.
+### EDIT $design_name.cstr.tcl for timing and other constraints!
+############## technology files #########################
+### can include multiple .db files in string.
+### Utah
+#set lib_name  "UofU_Digital_v1_2"
+#set lib_db    "UofU_Digital_v1_2.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/UofU_Digital_v1_2/"
+### set lib_pdb   physical db defs
+## UWashington 130nm:
+#set lib_name  "static184cg_1.5V_25C"
+#set lib_db    "static184cg_1.5V_25C.db"
+#set lib_dir   "/uusoc/facility/cad_common/local/Cadence/lib/cg_lib13_v096/"
+##set lib_pdb   physical db defs
+## Artisan 130nm:
+#set lib_name  "typical"
+#set lib_db    "typical.db"
+#set lib_dir   "/uusoc/facility/cad_common/IBM/Artisan/8RF-1.2v/aci/sc-x/synopsys/"
+#set lib_pdb   "ibm13svt_8lm_2thick_3rf.pdb"
+## Artisan 65nm:
+set lib_name  "scadv12_cmos10sf_rvt_tt_1p0v_25c"
+scadv12_cmos10sf_rvt_tt_1p0v_25c
+set lib_db    "scadv12_cmos10sf_rvt_tt_1p0v_25c.db"
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set lib_dir   "/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys"
+/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys
+##set lib_pdb
+############# custom library files #############################
+#set custom_cells ../lib/custom-cells.v
+#set custom_seq   ../lib/custom-sequentials.v
+################################################
+#            DC configuration variables
+# Milkyway related variables
+set mw_design_library $design_name.mw
+mult.mw
+#set mw_power_net   VDD
+#set mw_ground_net  VSS
+set mw_logic1_net  VDD
+VDD
+set mw_logic0_net  VSS
+VSS
+set mw_power_port  VDD
+VDD
+set mw_ground_port VSS
+VSS
+##set mw_tech_file /.../milkyway/tcbn90ghphvt_130a/techfiles/tsmcn90_7lm_6x6.tf
+##set mw_reference_library [list /../milkyway/tcbn90ghphvt_130a /../milkyway/tcbn90ghplvt_130a]
+# db and cache configuration
+set cache_read  {}
+Information: Variable 'cache_read' is obsolete and is being ignored. (INFO-100)
+set cache_write {}
+Information: Variable 'cache_write' is obsolete and is being ignored. (INFO-100)
+set allow_newer_db_files       true
+true
+set write_compressed_db_files  true
+true
+set sh_source_uses_search_path true
+true
+#################################################
+# Define checkpoint function
+proc checkpoint {name} {
+  echo "CPU-$name: [cputime -self -child]"
+  echo "MEM-$name: [mem]"
+  echo "CLK-$name: [clock seconds]"
+}
+#----------------------------------------------------------------------#
+#                             DESIGN SETUP                             #
+#----------------------------------------------------------------------#
+set search_path [concat  . $design_dir $lib_dir $search_path]
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+set search_path "$search_path ${synopsys_root}/libraries/syn"
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn
+set search_path "$search_path ${synopsys_root}/dw/sim_ver"
+. . /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys . /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/syn_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn /uusoc/facility/cad_common/Synopsys/SYN-S22/dw/sim_ver
+################################################################
+# DC library definitions
+set local_link_library [list ]
+set target_library $lib_db
+scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+set synthetic_library "dw_foundation.sldb"
+dw_foundation.sldb
+set link_library [concat * $lib_db $synthetic_library]
+* scadv12_cmos10sf_rvt_tt_1p0v_25c.db dw_foundation.sldb
+if [info exists lib_pdb] {
+    set physical_library $lib_pdb
+} else {
+    set physical_library [list ]
+}
+set symbol_library [list ]
+################################################################
+if [info exists dc_shell_mode] {
+    set suppress_errors "$suppress_errors TRANS-1 TIM-111 TIM-164 OPT-109 UID-101 TIM-134 DDB-74"
+}
+ TRANS-1 TIM-111 TIM-164 OPT-109 UID-101 TIM-134 DDB-74
+checkpoint setup
+CPU-setup: 3
+MEM-setup: 66608
+CLK-setup: 1737749681
+#----------------------------------------------------------------------#
+#                        READ DB FROM RTLOPT                           #
+#----------------------------------------------------------------------#
+read_file -format ddc $design_name.rtlopt.ddc
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/gtech.db'
+Loading db file '/uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/standard.sldb'
+  Loading link library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'
+  Loading link library 'gtech'
+Reading ddc file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.ddc'.
+Loaded 1 design.
+Current design is 'mult'.
+mult
+checkpoint read
+CPU-read: 5
+MEM-read: 235112
+CLK-read: 1737749683
+current_design $design_name
+Current design is 'mult'.
+{mult}
+link
+
+  Linking design 'mult'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  mult                        /home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.ddc
+  scadv12_cmos10sf_rvt_tt_1p0v_25c (library) /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db
+  dw_foundation.sldb (library) /uusoc/facility/cad_common/Synopsys/SYN-S22/libraries/syn/dw_foundation.sldb
+
+1
+checkpoint link
+CPU-link: 5
+MEM-link: 235112
+CLK-link: 1737749683
+#----------------------------------------------------------------------#
+#                           READ CONSTRAINTS                           #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+#set formality_link_debug true
+set svf_file_records_change_names_changes true
+true
+set enable_dw_datapath_in_svf true
+true
+#set enable_ununiquify_in_svf true
+set hlo_write_svf_info true
+true
+set synlib_fmlink_output_verilog true
+true
+set enable_constant_propagation_in_svf true
+true
+set_svf $design_name.dcopt.svf
+1
+set_vsdc $design_name.dcopt.vsdc
+1
+current_design  $design_name
+Current design is 'mult'.
+{mult}
+source $design_name.cstr.tcl
+Current design is 'mult'.
+Using operating conditions 'tt_1p0v_25c' found in library 'scadv12_cmos10sf_rvt_tt_1p0v_25c'.
+Warning: overriding result from previous dont_touch_network command on object CLK. (UID-1329)
+###source $design_name.tcl
+checkpoint cstr
+CPU-cstr: 5
+MEM-cstr: 235112
+CLK-cstr: 1737749683
+#----------------------------------------------------------------------#
+#                                COMPILE                               #
+#----------------------------------------------------------------------#
+#current_design $design_name
+#set ungroup_record_report_info true
+list_designs -show_file
+
+/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.rtlopt.ddc
+mult (*)
+1
+current_design $design_name
+Current design is 'mult'.
+{mult}
+echo "Start: [cputime -self -child]"
+Start: 5
+## Do retiming?
+#set_balance_registers true
+check_design
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5
+Date:        Fri Jan 24 13:14:43 2025
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               1
+    Cells do not drive (LINT-1)                                     1
+--------------------------------------------------------------------------------
+
+Warning: In design 'mult', cell 'B_0' does not drive any nets. (LINT-1)
+1
+## compile design
+compile -area_effort high -map_effort high -gate_clock
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | S-2021.06-DWBB_202106.5 |     *     |
+| Licensed DW Building Blocks        | S-2021.06-DWBB_202106.5 |     *     |
+============================================================================
+
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 165            |
+| Number of User Hierarchies                              | 0              |
+| Sequential Cell Count                                   | 160            |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+
+Information: There are 1 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Performing clock-gating with positive edge logic: 'integrated' and negative edge logic: 'or'. (PWR-1047)
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'mult'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'mult_DW01_sub_0'
+  Mapping 'mult_DW_mult_tc_0'
+  Mapping 'mult_DW_mult_tc_1'
+Information: Skipping clock gating on design mult_DW01_sub_0, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design mult_DW_mult_tc_0, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design mult_DW_mult_tc_1, since there are no registers. (PWR-806)
+Information: Performing clock-gating on design mult. (PWR-730)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+Information: The register 'stage1_a2_reg[1]' is a constant and will be removed. (OPT-1206)
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:04   12633.0      0.02       0.0       0.0                                0.00  
+    0:00:04   12633.0      0.02       0.0       0.0                                0.00  
+    0:00:04   12633.0      0.02       0.0       0.0                                0.00  
+    0:00:04   12634.2      0.02       0.0       0.0                                0.00  
+    0:00:04   12634.2      0.02       0.0       0.0                                0.00  
+    0:00:05    6219.6      1.28      11.5       0.0                                0.00  
+    0:00:05    6359.4      1.23       8.9       0.0                                0.00  
+    0:00:05    6302.4      1.22      10.0       0.0                                0.00  
+    0:00:06    6304.2      1.21       9.3       0.0                                0.00  
+    0:00:06    6355.2      1.16       9.2       0.0                                0.00  
+    0:00:06    6321.6      1.12       8.8       0.0                                0.00  
+    0:00:06    6317.4      1.05       8.1       0.0                                0.00  
+    0:00:06    6330.6      0.82       6.0       0.0                                0.00  
+    0:00:06    6421.2      0.86       6.6       0.0                                0.00  
+    0:00:06    6334.2      1.02       8.7       0.0                                0.00  
+    0:00:06    6448.8      0.66       4.9       0.0                                0.00  
+    0:00:06    6577.8      0.51       4.3       0.0                                0.00  
+    0:00:06    6620.4      0.44       3.6       0.0                                0.00  
+    0:00:07    6685.2      0.44       3.5       0.0                                0.00  
+    0:00:07    6720.6      0.42       3.2       0.0                                0.00  
+    0:00:07    6754.8      0.35       2.5       0.0                                0.00  
+    0:00:07    6770.4      0.33       2.3       0.0                                0.00  
+    0:00:07    6793.2      0.28       1.8       0.0                                0.00  
+    0:00:07    6819.6      0.22       1.4       0.0                                0.00  
+    0:00:07    6819.6      0.22       1.4       0.0                                0.00  
+    0:00:07    6819.6      0.22       1.4       0.0                                0.00  
+    0:00:07    6819.6      0.22       1.4       0.0                                0.00  
+    0:00:07    6819.6      0.22       1.4       0.0                                0.00  
+    0:00:07    6819.6      0.22       1.4       0.0                                0.00  
+    0:00:08    7054.8      0.09       0.4       0.0 stage1_a2_reg[30]/D            0.00  
+    0:00:08    7129.2      0.00       0.0       0.0                                0.00  
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:08    7129.2      0.00       0.0       0.0                                0.00  
+    0:00:08    7129.2      0.00       0.0       0.0                                0.00  
+    0:00:08    7129.2      0.00       0.0       0.0                                0.00  
+
+
+  Beginning Design Rule Fixing  (min_path)
+  ----------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:08    7129.2      0.00       0.0       0.0                               -0.94  
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:08    7129.2      0.00       0.0       0.0                               -0.94  
+    0:00:08    7129.2      0.00       0.0       0.0                               -0.94  
+    0:00:08    7001.4      0.04       0.1       0.0                               -0.94  
+    0:00:08    6988.8      0.03       0.1       0.0                               -0.94  
+    0:00:08    6970.8      0.03       0.1       0.0                               -0.94  
+    0:00:08    6970.8      0.03       0.1       0.0                               -0.94  
+    0:00:08    6970.8      0.03       0.1       0.0                               -0.94  
+    0:00:08    6968.4      0.00       0.0       0.0                               -0.94  
+    0:00:08    6702.0      0.60       3.2       0.0                               -0.91  
+    0:00:08    6669.6      0.58       3.1       0.0                               -0.91  
+    0:00:08    6662.4      0.58       3.1       0.0                               -0.91  
+    0:00:08    6662.4      0.58       3.1       0.0                               -0.91  
+    0:00:08    6662.4      0.58       3.1       0.0                               -0.91  
+    0:00:08    6662.4      0.58       3.1       0.0                               -0.91  
+    0:00:08    6662.4      0.58       3.1       0.0                               -0.91  
+    0:00:08    6662.4      0.58       3.1       0.0                               -0.91  
+    0:00:09    7011.0      0.00       0.0       0.0 RESULT_reg[1]/D               -0.03  
+    0:00:09    7013.4      0.00       0.0       0.0                               -0.01  
+Loading db file '/uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+1
+#compile -area_effort high -power_effort high
+#compile -area_effort high -power_effort high -map_effort medium -ungroup_all
+#compile -area_effort high -power_effort high -map_effort high -ungroup_all -verify_effort high
+## guarantee naming consistency
+source namingrules.dc
+
+Design          Type    Object                  New Name
+--------------------------------------------------------------------------------
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+mult            cell    stage4_res_reg[27]      stage4_res_reg_27_
+mult            cell    stage3_res_reg[28]      stage3_res_reg_28_
+mult            cell    stage3_res_reg[27]      stage3_res_reg_27_
+mult            cell    stage4_res_reg[26]      stage4_res_reg_26_
+mult            cell    stage3_res_reg[26]      stage3_res_reg_26_
+mult            cell    stage4_res_reg[25]      stage4_res_reg_25_
+mult            cell    stage3_res_reg[25]      stage3_res_reg_25_
+mult            cell    stage4_res_reg[24]      stage4_res_reg_24_
+mult            cell    stage3_res_reg[24]      stage3_res_reg_24_
+mult            cell    stage4_res_reg[23]      stage4_res_reg_23_
+mult            cell    stage3_res_reg[23]      stage3_res_reg_23_
+mult            cell    stage4_res_reg[18]      stage4_res_reg_18_
+mult            cell    stage3_res_reg[19]      stage3_res_reg_19_
+mult            cell    stage3_res_reg[18]      stage3_res_reg_18_
+mult            cell    stage4_res_reg[2]       stage4_res_reg_2_
+mult            cell    stage3_res_reg[3]       stage3_res_reg_3_
+mult            cell    stage3_res_reg[2]       stage3_res_reg_2_
+mult            cell    stage4_res_reg[1]       stage4_res_reg_1_
+mult            cell    stage3_res_reg[1]       stage3_res_reg_1_
+mult            cell    stage3_res_reg[0]       stage3_res_reg_0_
+mult            cell    RESULT_reg[31]          RESULT_reg_31_
+mult            cell    stage4_res_reg[31]      stage4_res_reg_31_
+mult            cell    stage1_a2_reg[29]       stage1_a2_reg_29_
+mult            cell    stage2_ab_reg[29]       stage2_ab_reg_29_
+mult            cell    stage1_a2_reg[28]       stage1_a2_reg_28_
+mult            cell    stage2_ab_reg[28]       stage2_ab_reg_28_
+mult            cell    stage1_a2_reg[27]       stage1_a2_reg_27_
+mult            cell    stage2_ab_reg[27]       stage2_ab_reg_27_
+mult            cell    stage1_a2_reg[26]       stage1_a2_reg_26_
+mult            cell    stage1_a2_reg[25]       stage1_a2_reg_25_
+mult            cell    stage2_ab_reg[25]       stage2_ab_reg_25_
+mult            cell    stage1_a2_reg[24]       stage1_a2_reg_24_
+mult            cell    stage2_ab_reg[24]       stage2_ab_reg_24_
+mult            cell    stage1_a2_reg[23]       stage1_a2_reg_23_
+mult            cell    stage2_ab_reg[23]       stage2_ab_reg_23_
+mult            cell    stage1_a2_reg[22]       stage1_a2_reg_22_
+mult            cell    stage2_ab_reg[22]       stage2_ab_reg_22_
+mult            cell    stage1_a2_reg[21]       stage1_a2_reg_21_
+mult            cell    stage2_ab_reg[21]       stage2_ab_reg_21_
+mult            cell    stage1_a2_reg[20]       stage1_a2_reg_20_
+mult            cell    stage2_ab_reg[20]       stage2_ab_reg_20_
+mult            cell    stage1_a2_reg[19]       stage1_a2_reg_19_
+mult            cell    stage2_ab_reg[19]       stage2_ab_reg_19_
+mult            cell    stage1_a2_reg[18]       stage1_a2_reg_18_
+mult            cell    stage2_ab_reg[18]       stage2_ab_reg_18_
+mult            cell    stage1_a2_reg[17]       stage1_a2_reg_17_
+mult            cell    stage2_ab_reg[17]       stage2_ab_reg_17_
+mult            cell    stage1_a2_reg[16]       stage1_a2_reg_16_
+mult            cell    stage2_ab_reg[16]       stage2_ab_reg_16_
+mult            cell    stage1_a2_reg[15]       stage1_a2_reg_15_
+mult            cell    stage2_ab_reg[15]       stage2_ab_reg_15_
+mult            cell    stage1_a2_reg[14]       stage1_a2_reg_14_
+mult            cell    stage2_ab_reg[14]       stage2_ab_reg_14_
+mult            cell    stage1_a2_reg[13]       stage1_a2_reg_13_
+mult            cell    stage2_ab_reg[13]       stage2_ab_reg_13_
+mult            cell    stage1_a2_reg[12]       stage1_a2_reg_12_
+mult            cell    stage2_ab_reg[12]       stage2_ab_reg_12_
+mult            cell    stage1_a2_reg[11]       stage1_a2_reg_11_
+mult            cell    stage2_ab_reg[11]       stage2_ab_reg_11_
+mult            cell    stage1_a2_reg[10]       stage1_a2_reg_10_
+mult            cell    stage2_ab_reg[10]       stage2_ab_reg_10_
+mult            cell    stage1_a2_reg[9]        stage1_a2_reg_9_
+mult            cell    stage2_ab_reg[9]        stage2_ab_reg_9_
+mult            cell    stage1_a2_reg[8]        stage1_a2_reg_8_
+mult            cell    stage2_ab_reg[8]        stage2_ab_reg_8_
+mult            cell    stage1_a2_reg[7]        stage1_a2_reg_7_
+mult            cell    stage2_ab_reg[7]        stage2_ab_reg_7_
+mult            cell    stage1_a2_reg[6]        stage1_a2_reg_6_
+mult            cell    stage2_ab_reg[6]        stage2_ab_reg_6_
+mult            cell    stage1_a2_reg[5]        stage1_a2_reg_5_
+mult            cell    stage2_ab_reg[5]        stage2_ab_reg_5_
+mult            cell    stage1_a2_reg[4]        stage1_a2_reg_4_
+mult            cell    stage2_ab_reg[2]        stage2_ab_reg_2_
+mult            cell    stage4_res_reg[0]       stage4_res_reg_0_
+mult            cell    stage4_res_reg[3]       stage4_res_reg_3_
+mult            cell    stage3_res_reg[4]       stage3_res_reg_4_
+mult            cell    stage4_res_reg[4]       stage4_res_reg_4_
+mult            cell    stage3_res_reg[5]       stage3_res_reg_5_
+mult            cell    stage4_res_reg[5]       stage4_res_reg_5_
+mult            cell    stage3_res_reg[6]       stage3_res_reg_6_
+mult            cell    stage4_res_reg[6]       stage4_res_reg_6_
+mult            cell    stage3_res_reg[7]       stage3_res_reg_7_
+mult            cell    stage4_res_reg[7]       stage4_res_reg_7_
+mult            cell    stage3_res_reg[8]       stage3_res_reg_8_
+mult            cell    stage4_res_reg[8]       stage4_res_reg_8_
+mult            cell    stage3_res_reg[9]       stage3_res_reg_9_
+mult            cell    stage4_res_reg[9]       stage4_res_reg_9_
+mult            cell    stage3_res_reg[10]      stage3_res_reg_10_
+mult            cell    stage4_res_reg[10]      stage4_res_reg_10_
+mult            cell    stage3_res_reg[11]      stage3_res_reg_11_
+mult            cell    stage4_res_reg[11]      stage4_res_reg_11_
+mult            cell    stage3_res_reg[12]      stage3_res_reg_12_
+mult            cell    stage4_res_reg[12]      stage4_res_reg_12_
+mult            cell    stage3_res_reg[13]      stage3_res_reg_13_
+mult            cell    stage4_res_reg[13]      stage4_res_reg_13_
+mult            cell    stage3_res_reg[14]      stage3_res_reg_14_
+mult            cell    stage4_res_reg[14]      stage4_res_reg_14_
+mult            cell    stage3_res_reg[15]      stage3_res_reg_15_
+mult            cell    stage4_res_reg[15]      stage4_res_reg_15_
+mult            cell    stage3_res_reg[16]      stage3_res_reg_16_
+mult            cell    stage4_res_reg[16]      stage4_res_reg_16_
+mult            cell    stage3_res_reg[17]      stage3_res_reg_17_
+mult            cell    stage4_res_reg[17]      stage4_res_reg_17_
+mult            cell    stage4_res_reg[19]      stage4_res_reg_19_
+mult            cell    stage3_res_reg[20]      stage3_res_reg_20_
+mult            cell    stage4_res_reg[20]      stage4_res_reg_20_
+mult            cell    stage3_res_reg[21]      stage3_res_reg_21_
+mult            cell    stage4_res_reg[21]      stage4_res_reg_21_
+mult            cell    stage3_res_reg[22]      stage3_res_reg_22_
+mult            cell    stage4_res_reg[22]      stage4_res_reg_22_
+mult            cell    stage4_res_reg[28]      stage4_res_reg_28_
+mult            cell    stage4_res_reg[29]      stage4_res_reg_29_
+mult            cell    stage3_res_reg[30]      stage3_res_reg_30_
+mult            cell    stage4_res_reg[30]      stage4_res_reg_30_
+mult            cell    RESULT_reg[30]          RESULT_reg_30_
+mult            cell    RESULT_reg[29]          RESULT_reg_29_
+mult            cell    RESULT_reg[28]          RESULT_reg_28_
+mult            cell    RESULT_reg[27]          RESULT_reg_27_
+mult            cell    RESULT_reg[26]          RESULT_reg_26_
+mult            cell    RESULT_reg[25]          RESULT_reg_25_
+mult            cell    RESULT_reg[24]          RESULT_reg_24_
+mult            cell    RESULT_reg[23]          RESULT_reg_23_
+mult            cell    RESULT_reg[22]          RESULT_reg_22_
+mult            cell    RESULT_reg[21]          RESULT_reg_21_
+mult            cell    RESULT_reg[20]          RESULT_reg_20_
+mult            cell    RESULT_reg[19]          RESULT_reg_19_
+mult            cell    RESULT_reg[18]          RESULT_reg_18_
+mult            cell    RESULT_reg[17]          RESULT_reg_17_
+mult            cell    RESULT_reg[16]          RESULT_reg_16_
+mult            cell    RESULT_reg[15]          RESULT_reg_15_
+mult            cell    RESULT_reg[14]          RESULT_reg_14_
+mult            cell    RESULT_reg[13]          RESULT_reg_13_
+mult            cell    RESULT_reg[12]          RESULT_reg_12_
+mult            cell    RESULT_reg[11]          RESULT_reg_11_
+mult            cell    RESULT_reg[10]          RESULT_reg_10_
+mult            cell    RESULT_reg[9]           RESULT_reg_9_
+mult            cell    RESULT_reg[8]           RESULT_reg_8_
+mult            cell    RESULT_reg[7]           RESULT_reg_7_
+mult            cell    RESULT_reg[6]           RESULT_reg_6_
+mult            cell    RESULT_reg[5]           RESULT_reg_5_
+mult            cell    RESULT_reg[4]           RESULT_reg_4_
+mult            cell    RESULT_reg[3]           RESULT_reg_3_
+mult            cell    RESULT_reg[2]           RESULT_reg_2_
+mult            cell    RESULT_reg[1]           RESULT_reg_1_
+mult            cell    RESULT_reg[0]           RESULT_reg_0_
+mult            cell    stage2_ab_reg[30]       stage2_ab_reg_30_
+mult            cell    stage2_ab_reg[4]        stage2_ab_reg_4_
+mult            cell    stage1_a2_reg[3]        stage1_a2_reg_3_
+mult            cell    stage1_a2_reg[30]       stage1_a2_reg_30_
+mult            cell    stage3_res_reg[31]      stage3_res_reg_31_
+mult            cell    stage1_a2_reg[31]       stage1_a2_reg_31_
+mult            cell    stage1_a2_reg[2]        stage1_a2_reg_2_
+mult            cell    stage3_res_reg[29]      stage3_res_reg_29_
+mult            cell    stage2_ab_reg[3]        stage2_ab_reg_3_
+mult            cell    stage2_ab_reg[26]       stage2_ab_reg_26_
+mult            cell    stage2_ab_reg[31]       stage2_ab_reg_31_
+mult            cell    stage2_ab_reg[0]        stage2_ab_reg_0_
+mult            cell    stage1_a2_reg[0]        stage1_a2_reg_0_
+mult            cell    stage2_ab_reg[1]        stage2_ab_reg_1_
+mult            net     n1                      n110
+mult            net     n3                      n310
+mult            net     n4                      n410
+mult            net     n5                      n510
+mult            net     n6                      n610
+mult            net     n7                      n710
+mult            net     n8                      n810
+mult            net     n9                      n97
+mult            net     n10                     n100
+mult            net     n11                     n111
+mult            net     n12                     n120
+mult            net     n13                     n130
+mult            net     n14                     n140
+mult            net     n15                     n150
+mult            net     n16                     n160
+mult            net     n17                     n170
+mult            net     n18                     n180
+mult            net     n19                     n190
+mult            net     n20                     n200
+mult            net     n21                     n210
+mult            net     n22                     n220
+mult            net     n23                     n230
+mult            net     n24                     n240
+mult            net     n25                     n250
+mult            net     n26                     n260
+mult            net     n27                     n270
+mult            net     n28                     n280
+mult            net     n29                     n290
+mult            net     n30                     n300
+mult            net     n31                     n311
+mult            net     n32                     n320
+mult            net     n33                     n330
+mult            net     n34                     n340
+mult            net     n35                     n350
+mult            net     n36                     n360
+mult            net     n37                     n370
+mult            net     n38                     n380
+mult            net     n39                     n390
+mult            net     n40                     n400
+mult            net     n41                     n411
+mult            net     n42                     n420
+mult            net     n43                     n430
+mult            net     n44                     n440
+mult            net     n45                     n450
+mult            net     n46                     n460
+mult            net     n47                     n470
+mult            net     n48                     n480
+mult            net     n49                     n490
+mult            net     n50                     n500
+mult            net     n51                     n511
+mult            net     n52                     n520
+mult            net     n53                     n530
+mult            net     n54                     n540
+mult            net     n55                     n550
+mult            net     n56                     n560
+mult            net     n57                     n570
+mult            net     n58                     n580
+mult            net     n59                     n590
+mult            net     n60                     n600
+mult            net     n61                     n611
+mult            net     n62                     n620
+mult            net     n63                     n630
+mult            net     n64                     n640
+mult            net     n65                     n650
+mult            net     n66                     n660
+mult            net     n67                     n670
+mult            net     n68                     n680
+mult            net     n69                     n690
+mult            net     n70                     n700
+mult            net     n71                     n711
+mult            net     n72                     n720
+mult            net     n73                     n730
+mult            net     n74                     n740
+mult            net     n75                     n750
+mult            net     n76                     n760
+mult            net     n77                     n770
+Warning: In the design mult_DW_mult_tc_1, net 'b[0]' is connecting multiple ports. (UCN-1)
+mult_DW_mult_tc_1 net   a[15]                   a_15_
+mult_DW_mult_tc_1 net   a[14]                   a_14_
+mult_DW_mult_tc_1 net   a[13]                   a_13_
+mult_DW_mult_tc_1 net   a[12]                   a_12_
+mult_DW_mult_tc_1 net   a[11]                   a_11_
+mult_DW_mult_tc_1 net   a[10]                   a_10_
+mult_DW_mult_tc_1 net   a[9]                    a_9_
+mult_DW_mult_tc_1 net   a[8]                    a_8_
+mult_DW_mult_tc_1 net   a[7]                    a_7_
+mult_DW_mult_tc_1 net   a[6]                    a_6_
+mult_DW_mult_tc_1 net   a[5]                    a_5_
+mult_DW_mult_tc_1 net   a[4]                    a_4_
+mult_DW_mult_tc_1 net   a[3]                    a_3_
+mult_DW_mult_tc_1 net   a[2]                    a_2_
+mult_DW_mult_tc_1 net   a[1]                    a_1_
+mult_DW_mult_tc_1 net   b[0]                    b_0_
+mult_DW_mult_tc_1 net   product[2]              product_2_
+mult_DW_mult_tc_1 net   product[3]              product_3_
+mult_DW_mult_tc_1 net   product[4]              product_4_
+mult_DW_mult_tc_1 net   product[5]              product_5_
+mult_DW_mult_tc_1 net   product[6]              product_6_
+mult_DW_mult_tc_1 net   product[7]              product_7_
+mult_DW_mult_tc_1 net   product[8]              product_8_
+mult_DW_mult_tc_1 net   product[9]              product_9_
+mult_DW_mult_tc_1 net   product[10]             product_10_
+mult_DW_mult_tc_1 net   product[11]             product_11_
+mult_DW_mult_tc_1 net   product[12]             product_12_
+mult_DW_mult_tc_1 net   product[13]             product_13_
+mult_DW_mult_tc_1 net   product[14]             product_14_
+mult_DW_mult_tc_1 net   product[15]             product_15_
+mult_DW_mult_tc_1 net   product[16]             product_16_
+mult_DW_mult_tc_1 net   product[17]             product_17_
+mult_DW_mult_tc_1 net   product[18]             product_18_
+mult_DW_mult_tc_1 net   product[19]             product_19_
+mult_DW_mult_tc_1 net   product[20]             product_20_
+mult_DW_mult_tc_1 net   product[21]             product_21_
+mult_DW_mult_tc_1 net   product[22]             product_22_
+mult_DW_mult_tc_1 net   product[23]             product_23_
+mult_DW_mult_tc_1 net   product[24]             product_24_
+mult_DW_mult_tc_1 net   product[25]             product_25_
+mult_DW_mult_tc_1 net   product[26]             product_26_
+mult_DW_mult_tc_1 net   product[27]             product_27_
+mult_DW_mult_tc_1 net   product[28]             product_28_
+mult_DW_mult_tc_1 net   product[29]             product_29_
+mult_DW_mult_tc_1 net   product[30]             product_30_
+mult_DW_mult_tc_1 net   a[0]                    a_0_
+mult_DW_mult_tc_1 net   product[31]             product_31_
+mult_DW_mult_tc_1 net   b[15]                   b_15_
+mult_DW_mult_tc_1 net   b[14]                   b_14_
+mult_DW_mult_tc_1 net   b[13]                   b_13_
+mult_DW_mult_tc_1 net   b[12]                   b_12_
+mult_DW_mult_tc_1 net   b[11]                   b_11_
+mult_DW_mult_tc_1 net   b[10]                   b_10_
+mult_DW_mult_tc_1 net   b[9]                    b_9_
+mult_DW_mult_tc_1 net   b[7]                    b_7_
+mult_DW_mult_tc_1 net   b[6]                    b_6_
+mult_DW_mult_tc_1 net   b[5]                    b_5_
+mult_DW_mult_tc_1 net   b[4]                    b_4_
+mult_DW_mult_tc_1 net   b[3]                    b_3_
+mult_DW_mult_tc_1 net   b[2]                    b_2_
+mult_DW_mult_tc_1 net   b[1]                    b_1_
+mult_DW_mult_tc_2 net   product[0]              product_0_
+mult_DW_mult_tc_2 net   product[1]              product_1_
+mult_DW_mult_tc_2 net   product[2]              product_2_
+mult_DW_mult_tc_2 net   product[3]              product_3_
+mult_DW_mult_tc_2 net   product[4]              product_4_
+mult_DW_mult_tc_2 net   product[5]              product_5_
+mult_DW_mult_tc_2 net   product[6]              product_6_
+mult_DW_mult_tc_2 net   product[7]              product_7_
+mult_DW_mult_tc_2 net   product[8]              product_8_
+mult_DW_mult_tc_2 net   product[9]              product_9_
+mult_DW_mult_tc_2 net   product[10]             product_10_
+mult_DW_mult_tc_2 net   product[11]             product_11_
+mult_DW_mult_tc_2 net   product[12]             product_12_
+mult_DW_mult_tc_2 net   product[13]             product_13_
+mult_DW_mult_tc_2 net   product[14]             product_14_
+mult_DW_mult_tc_2 net   product[15]             product_15_
+mult_DW_mult_tc_2 net   product[16]             product_16_
+mult_DW_mult_tc_2 net   product[17]             product_17_
+mult_DW_mult_tc_2 net   product[18]             product_18_
+mult_DW_mult_tc_2 net   product[19]             product_19_
+mult_DW_mult_tc_2 net   product[20]             product_20_
+mult_DW_mult_tc_2 net   product[21]             product_21_
+mult_DW_mult_tc_2 net   product[22]             product_22_
+mult_DW_mult_tc_2 net   product[23]             product_23_
+mult_DW_mult_tc_2 net   product[24]             product_24_
+mult_DW_mult_tc_2 net   product[25]             product_25_
+mult_DW_mult_tc_2 net   product[26]             product_26_
+mult_DW_mult_tc_2 net   product[27]             product_27_
+mult_DW_mult_tc_2 net   product[28]             product_28_
+mult_DW_mult_tc_2 net   product[29]             product_29_
+mult_DW_mult_tc_2 net   product[30]             product_30_
+mult_DW_mult_tc_2 net   product[31]             product_31_
+mult_DW_mult_tc_2 net   a[0]                    a_0_
+mult_DW_mult_tc_2 net   a[2]                    a_2_
+mult_DW_mult_tc_2 net   a[4]                    a_4_
+mult_DW_mult_tc_2 net   a[6]                    a_6_
+mult_DW_mult_tc_2 net   a[8]                    a_8_
+mult_DW_mult_tc_2 net   a[10]                   a_10_
+mult_DW_mult_tc_2 net   a[12]                   a_12_
+mult_DW_mult_tc_2 net   a[14]                   a_14_
+
+Design          Type    Object                  New Name
+--------------------------------------------------------------------------------
+mult            cell    stage4_res_reg_27_      stage4_res_reg_27_0
+mult            cell    stage3_res_reg_28_      stage3_res_reg_28_0
+mult            cell    stage3_res_reg_27_      stage3_res_reg_27_0
+mult            cell    stage4_res_reg_26_      stage4_res_reg_26_0
+mult            cell    stage3_res_reg_26_      stage3_res_reg_26_0
+mult            cell    stage4_res_reg_25_      stage4_res_reg_25_0
+mult            cell    stage3_res_reg_25_      stage3_res_reg_25_0
+mult            cell    stage4_res_reg_24_      stage4_res_reg_24_0
+mult            cell    stage3_res_reg_24_      stage3_res_reg_24_0
+mult            cell    stage4_res_reg_23_      stage4_res_reg_23_0
+mult            cell    stage3_res_reg_23_      stage3_res_reg_23_0
+mult            cell    stage4_res_reg_18_      stage4_res_reg_18_0
+mult            cell    stage3_res_reg_19_      stage3_res_reg_19_0
+mult            cell    stage3_res_reg_18_      stage3_res_reg_18_0
+mult            cell    stage4_res_reg_2_       stage4_res_reg_2_0
+mult            cell    stage3_res_reg_3_       stage3_res_reg_3_0
+mult            cell    stage3_res_reg_2_       stage3_res_reg_2_0
+mult            cell    stage4_res_reg_1_       stage4_res_reg_1_0
+mult            cell    stage3_res_reg_1_       stage3_res_reg_1_0
+mult            cell    stage3_res_reg_0_       stage3_res_reg_0_0
+mult            cell    RESULT_reg_31_          RESULT_reg_31_0
+mult            cell    stage4_res_reg_31_      stage4_res_reg_31_0
+mult            cell    stage1_a2_reg_29_       stage1_a2_reg_29_0
+mult            cell    stage2_ab_reg_29_       stage2_ab_reg_29_0
+mult            cell    stage1_a2_reg_28_       stage1_a2_reg_28_0
+mult            cell    stage2_ab_reg_28_       stage2_ab_reg_28_0
+mult            cell    stage1_a2_reg_27_       stage1_a2_reg_27_0
+mult            cell    stage2_ab_reg_27_       stage2_ab_reg_27_0
+mult            cell    stage1_a2_reg_26_       stage1_a2_reg_26_0
+mult            cell    stage1_a2_reg_25_       stage1_a2_reg_25_0
+mult            cell    stage2_ab_reg_25_       stage2_ab_reg_25_0
+mult            cell    stage1_a2_reg_24_       stage1_a2_reg_24_0
+mult            cell    stage2_ab_reg_24_       stage2_ab_reg_24_0
+mult            cell    stage1_a2_reg_23_       stage1_a2_reg_23_0
+mult            cell    stage2_ab_reg_23_       stage2_ab_reg_23_0
+mult            cell    stage1_a2_reg_22_       stage1_a2_reg_22_0
+mult            cell    stage2_ab_reg_22_       stage2_ab_reg_22_0
+mult            cell    stage1_a2_reg_21_       stage1_a2_reg_21_0
+mult            cell    stage2_ab_reg_21_       stage2_ab_reg_21_0
+mult            cell    stage1_a2_reg_20_       stage1_a2_reg_20_0
+mult            cell    stage2_ab_reg_20_       stage2_ab_reg_20_0
+mult            cell    stage1_a2_reg_19_       stage1_a2_reg_19_0
+mult            cell    stage2_ab_reg_19_       stage2_ab_reg_19_0
+mult            cell    stage1_a2_reg_18_       stage1_a2_reg_18_0
+mult            cell    stage2_ab_reg_18_       stage2_ab_reg_18_0
+mult            cell    stage1_a2_reg_17_       stage1_a2_reg_17_0
+mult            cell    stage2_ab_reg_17_       stage2_ab_reg_17_0
+mult            cell    stage1_a2_reg_16_       stage1_a2_reg_16_0
+mult            cell    stage2_ab_reg_16_       stage2_ab_reg_16_0
+mult            cell    stage1_a2_reg_15_       stage1_a2_reg_15_0
+mult            cell    stage2_ab_reg_15_       stage2_ab_reg_15_0
+mult            cell    stage1_a2_reg_14_       stage1_a2_reg_14_0
+mult            cell    stage2_ab_reg_14_       stage2_ab_reg_14_0
+mult            cell    stage1_a2_reg_13_       stage1_a2_reg_13_0
+mult            cell    stage2_ab_reg_13_       stage2_ab_reg_13_0
+mult            cell    stage1_a2_reg_12_       stage1_a2_reg_12_0
+mult            cell    stage2_ab_reg_12_       stage2_ab_reg_12_0
+mult            cell    stage1_a2_reg_11_       stage1_a2_reg_11_0
+mult            cell    stage2_ab_reg_11_       stage2_ab_reg_11_0
+mult            cell    stage1_a2_reg_10_       stage1_a2_reg_10_0
+mult            cell    stage2_ab_reg_10_       stage2_ab_reg_10_0
+mult            cell    stage1_a2_reg_9_        stage1_a2_reg_9_0
+mult            cell    stage2_ab_reg_9_        stage2_ab_reg_9_0
+mult            cell    stage1_a2_reg_8_        stage1_a2_reg_8_0
+mult            cell    stage2_ab_reg_8_        stage2_ab_reg_8_0
+mult            cell    stage1_a2_reg_7_        stage1_a2_reg_7_0
+mult            cell    stage2_ab_reg_7_        stage2_ab_reg_7_0
+mult            cell    stage1_a2_reg_6_        stage1_a2_reg_6_0
+mult            cell    stage2_ab_reg_6_        stage2_ab_reg_6_0
+mult            cell    stage1_a2_reg_5_        stage1_a2_reg_5_0
+mult            cell    stage2_ab_reg_5_        stage2_ab_reg_5_0
+mult            cell    stage1_a2_reg_4_        stage1_a2_reg_4_0
+mult            cell    stage2_ab_reg_2_        stage2_ab_reg_2_0
+mult            cell    stage4_res_reg_0_       stage4_res_reg_0_0
+mult            cell    stage4_res_reg_3_       stage4_res_reg_3_0
+mult            cell    stage3_res_reg_4_       stage3_res_reg_4_0
+mult            cell    stage4_res_reg_4_       stage4_res_reg_4_0
+mult            cell    stage3_res_reg_5_       stage3_res_reg_5_0
+mult            cell    stage4_res_reg_5_       stage4_res_reg_5_0
+mult            cell    stage3_res_reg_6_       stage3_res_reg_6_0
+mult            cell    stage4_res_reg_6_       stage4_res_reg_6_0
+mult            cell    stage3_res_reg_7_       stage3_res_reg_7_0
+mult            cell    stage4_res_reg_7_       stage4_res_reg_7_0
+mult            cell    stage3_res_reg_8_       stage3_res_reg_8_0
+mult            cell    stage4_res_reg_8_       stage4_res_reg_8_0
+mult            cell    stage3_res_reg_9_       stage3_res_reg_9_0
+mult            cell    stage4_res_reg_9_       stage4_res_reg_9_0
+mult            cell    stage3_res_reg_10_      stage3_res_reg_10_0
+mult            cell    stage4_res_reg_10_      stage4_res_reg_10_0
+mult            cell    stage3_res_reg_11_      stage3_res_reg_11_0
+mult            cell    stage4_res_reg_11_      stage4_res_reg_11_0
+mult            cell    stage3_res_reg_12_      stage3_res_reg_12_0
+mult            cell    stage4_res_reg_12_      stage4_res_reg_12_0
+mult            cell    stage3_res_reg_13_      stage3_res_reg_13_0
+mult            cell    stage4_res_reg_13_      stage4_res_reg_13_0
+mult            cell    stage3_res_reg_14_      stage3_res_reg_14_0
+mult            cell    stage4_res_reg_14_      stage4_res_reg_14_0
+mult            cell    stage3_res_reg_15_      stage3_res_reg_15_0
+mult            cell    stage4_res_reg_15_      stage4_res_reg_15_0
+mult            cell    stage3_res_reg_16_      stage3_res_reg_16_0
+mult            cell    stage4_res_reg_16_      stage4_res_reg_16_0
+mult            cell    stage3_res_reg_17_      stage3_res_reg_17_0
+mult            cell    stage4_res_reg_17_      stage4_res_reg_17_0
+mult            cell    stage4_res_reg_19_      stage4_res_reg_19_0
+mult            cell    stage3_res_reg_20_      stage3_res_reg_20_0
+mult            cell    stage4_res_reg_20_      stage4_res_reg_20_0
+mult            cell    stage3_res_reg_21_      stage3_res_reg_21_0
+mult            cell    stage4_res_reg_21_      stage4_res_reg_21_0
+mult            cell    stage3_res_reg_22_      stage3_res_reg_22_0
+mult            cell    stage4_res_reg_22_      stage4_res_reg_22_0
+mult            cell    stage4_res_reg_28_      stage4_res_reg_28_0
+mult            cell    stage4_res_reg_29_      stage4_res_reg_29_0
+mult            cell    stage3_res_reg_30_      stage3_res_reg_30_0
+mult            cell    stage4_res_reg_30_      stage4_res_reg_30_0
+mult            cell    RESULT_reg_30_          RESULT_reg_30_0
+mult            cell    RESULT_reg_29_          RESULT_reg_29_0
+mult            cell    RESULT_reg_28_          RESULT_reg_28_0
+mult            cell    RESULT_reg_27_          RESULT_reg_27_0
+mult            cell    RESULT_reg_26_          RESULT_reg_26_0
+mult            cell    RESULT_reg_25_          RESULT_reg_25_0
+mult            cell    RESULT_reg_24_          RESULT_reg_24_0
+mult            cell    RESULT_reg_23_          RESULT_reg_23_0
+mult            cell    RESULT_reg_22_          RESULT_reg_22_0
+mult            cell    RESULT_reg_21_          RESULT_reg_21_0
+mult            cell    RESULT_reg_20_          RESULT_reg_20_0
+mult            cell    RESULT_reg_19_          RESULT_reg_19_0
+mult            cell    RESULT_reg_18_          RESULT_reg_18_0
+mult            cell    RESULT_reg_17_          RESULT_reg_17_0
+mult            cell    RESULT_reg_16_          RESULT_reg_16_0
+mult            cell    RESULT_reg_15_          RESULT_reg_15_0
+mult            cell    RESULT_reg_14_          RESULT_reg_14_0
+mult            cell    RESULT_reg_13_          RESULT_reg_13_0
+mult            cell    RESULT_reg_12_          RESULT_reg_12_0
+mult            cell    RESULT_reg_11_          RESULT_reg_11_0
+mult            cell    RESULT_reg_10_          RESULT_reg_10_0
+mult            cell    RESULT_reg_9_           RESULT_reg_9_0
+mult            cell    RESULT_reg_8_           RESULT_reg_8_0
+mult            cell    RESULT_reg_7_           RESULT_reg_7_0
+mult            cell    RESULT_reg_6_           RESULT_reg_6_0
+mult            cell    RESULT_reg_5_           RESULT_reg_5_0
+mult            cell    RESULT_reg_4_           RESULT_reg_4_0
+mult            cell    RESULT_reg_3_           RESULT_reg_3_0
+mult            cell    RESULT_reg_2_           RESULT_reg_2_0
+mult            cell    RESULT_reg_1_           RESULT_reg_1_0
+mult            cell    RESULT_reg_0_           RESULT_reg_0_0
+mult            cell    stage2_ab_reg_30_       stage2_ab_reg_30_0
+mult            cell    stage2_ab_reg_4_        stage2_ab_reg_4_0
+mult            cell    stage1_a2_reg_3_        stage1_a2_reg_3_0
+mult            cell    stage1_a2_reg_30_       stage1_a2_reg_30_0
+mult            cell    stage3_res_reg_31_      stage3_res_reg_31_0
+mult            cell    stage1_a2_reg_31_       stage1_a2_reg_31_0
+mult            cell    stage1_a2_reg_2_        stage1_a2_reg_2_0
+mult            cell    stage3_res_reg_29_      stage3_res_reg_29_0
+mult            cell    stage2_ab_reg_3_        stage2_ab_reg_3_0
+mult            cell    stage2_ab_reg_26_       stage2_ab_reg_26_0
+mult            cell    stage2_ab_reg_31_       stage2_ab_reg_31_0
+mult            cell    stage2_ab_reg_0_        stage2_ab_reg_0_0
+mult            cell    stage1_a2_reg_0_        stage1_a2_reg_0_0
+mult            cell    stage2_ab_reg_1_        stage2_ab_reg_1_0
+1
+echo "End: [cputime -self -child]"
+End: 15
+checkpoint compile
+CPU-compile: 15
+MEM-compile: 235112
+CLK-compile: 1737749694
+check_design
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5
+Date:        Fri Jan 24 13:14:54 2025
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                      7
+    Unloaded inputs (LINT-8)                                        3
+    Unconnected ports (LINT-28)                                     3
+    Feedthrough (LINT-29)                                           1
+
+Cells                                                              18
+    Connected to power or ground (LINT-32)                          2
+    Nets connected to multiple pins on same cell (LINT-33)         16
+
+Nets                                                                3
+    Unloaded nets (LINT-2)                                          3
+--------------------------------------------------------------------------------
+
+Warning: In design 'mult', net 'mult_26/a_0_' driven by pin 'mult_26/a[0]' has no loads. (LINT-2)
+Warning: In design 'mult', net 'sub_32/A[1]' driven by pin 'sub_32/A[1]' has no loads. (LINT-2)
+Warning: In design 'mult', net 'mult_26/a_8_' driven by pin 'mult_26/a[8]' has no loads. (LINT-2)
+Warning: In design 'mult_DW01_sub_0', input port 'A[1]' is unloaded. (LINT-8)
+Warning: In design 'mult_DW_mult_tc_1', input port 'a[8]' is unloaded. (LINT-8)
+Warning: In design 'mult_DW_mult_tc_1', input port 'a[0]' is unloaded. (LINT-8)
+Warning: In design 'mult_DW01_sub_0', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'mult_DW01_sub_0', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'mult_DW_mult_tc_1', port 'product[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'mult_DW_mult_tc_1', input port 'b[0]' is connected directly to output port 'product[0]'. (LINT-29)
+Warning: In design 'mult', a pin on submodule 'sub_32' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'mult', a pin on submodule 'sub_32' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[15]' is connected to pins 'a[15]', 'b[15]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[14]' is connected to pins 'a[14]', 'b[14]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[13]' is connected to pins 'a[13]', 'b[13]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[12]' is connected to pins 'a[12]', 'b[12]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[11]' is connected to pins 'a[11]', 'b[11]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[10]' is connected to pins 'a[10]', 'b[10]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[9]' is connected to pins 'a[9]', 'b[9]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[8]' is connected to pins 'a[8]', 'b[8]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[7]' is connected to pins 'a[7]', 'b[7]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[6]' is connected to pins 'a[6]', 'b[6]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[5]' is connected to pins 'a[5]', 'b[5]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[4]' is connected to pins 'a[4]', 'b[4]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[3]' is connected to pins 'a[3]', 'b[3]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[2]' is connected to pins 'a[2]', 'b[2]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[1]' is connected to pins 'a[1]', 'b[1]''.
+Warning: In design 'mult', the same net is connected to more than one pin on submodule 'mult_26'. (LINT-33)
+   Net 'A[0]' is connected to pins 'a[0]', 'b[0]''.
+1
+#----------------------------------------------------------------------#
+#                           FINAL QOR REPORT                           #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+file delete $design_name.profile_post.out
+report_qor
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:54 2025
+****************************************
+
+
+  Timing Path Group 'clock'
+  -----------------------------------
+  Levels of Logic:              31.00
+  Critical Path Length:          1.95
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      2.20
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.01
+  Total Hold Violation:         -0.01
+  No. of Hold Violations:        1.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          3
+  Hierarchical Port Count:        226
+  Leaf Cell Count:               1200
+  Buf/Inv Cell Count:             187
+  Buf Cell Count:                  94
+  Inv Cell Count:                  93
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:      1041
+  Sequential Cell Count:          159
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:     5101.200045
+  Noncombinational Area:  1912.200002
+  Buf/Inv Area:            549.000000
+  Total Buffer Area:           343.80
+  Total Inverter Area:         205.20
+  Macro/Black Box Area:      0.000000
+  Net Area:             146580.739655
+  -----------------------------------
+  Cell Area:              7013.400046
+  Design Area:          153594.139701
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          1482
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: lab1-10.eng.utah.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.93
+  Logic Optimization:                  1.34
+  Mapping Optimization:                4.70
+  -----------------------------------------
+  Overall Compile Time:               10.89
+  Overall Compile Wall Clock Time:    11.31
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.01  TNS: 0.01  Number of Violating Paths: 1
+
+  --------------------------------------------------------------------
+
+
+1
+report_area
+ 
+****************************************
+Report : area
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:54 2025
+****************************************
+
+Library(s) Used:
+
+    scadv12_cmos10sf_rvt_tt_1p0v_25c (File: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db)
+
+Number of ports:                          292
+Number of nets:                          1702
+Number of cells:                         1206
+Number of combinational cells:           1041
+Number of sequential cells:               159
+Number of macros/black boxes:               0
+Number of buf/inv:                        187
+Number of references:                       9
+
+Combinational area:               5101.200045
+Buf/Inv area:                      549.000000
+Noncombinational area:            1912.200002
+Macro/Black Box area:                0.000000
+Net Interconnect area:          146580.739655
+
+Total cell area:                  7013.400046
+Total area:                     153594.139701
+1
+report_timing -attributes -significant_digits 3
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:54 2025
+****************************************
+
+Operating Conditions: tt_1p0v_25c   Library: scadv12_cmos10sf_rvt_tt_1p0v_25c
+Wire Load Model Mode: segmented
+
+  Startpoint: A[1] (input port clocked by clock)
+  Endpoint: stage1_a2_reg_30_0
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mult               cmos10sf_wl10         scadv12_cmos10sf_rvt_tt_1p0v_25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                   Incr       Path      Attributes
+  -----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  input external delay                                   0.100      0.100 r
+  A[1] (in)                                              0.000      0.100 r
+  mult_26/b[1] (mult_DW_mult_tc_1)                       0.000      0.100 r
+  mult_26/U288/Y (INVX3A12TR)                            0.065      0.165 f
+  mult_26/U285/Y (NOR2X2A12TR)                           0.053      0.218 r
+  mult_26/U30/CO (ADDHX1A12TR)                           0.058      0.276 r
+  mult_26/U29/CO (ADDHX1A12TR)                           0.058      0.334 r
+  mult_26/U311/CO (ADDFX1A12TR)                          0.071      0.405 r
+  mult_26/U312/CO (ADDFX1A12TR)                          0.073      0.478 r
+  mult_26/U295/CO (ADDFX2A12TR)                          0.065      0.543 r
+  mult_26/U294/CO (ADDFX2A12TR)                          0.062      0.605 r
+  mult_26/U299/CO (ADDFX2A12TR)                          0.062      0.666 r
+  mult_26/U298/CO (ADDFX2A12TR)                          0.062      0.728 r
+  mult_26/U290/CO (ADDFX2A12TR)                          0.062      0.789 r
+  mult_26/U307/CO (ADDFX2A12TR)                          0.062      0.851 r
+  mult_26/U329/CO (ADDFX2A12TR)                          0.062      0.913 r
+  mult_26/U330/CO (ADDFX2A12TR)                          0.062      0.974 r
+  mult_26/U322/CO (ADDFX2A12TR)                          0.062      1.036 r
+  mult_26/U321/CO (ADDFX2A12TR)                          0.062      1.097 r
+  mult_26/U327/CO (ADDFX2A12TR)                          0.062      1.159 r
+  mult_26/U328/CO (ADDFX2A12TR)                          0.062      1.220 r
+  mult_26/U289/CO (ADDFX2A12TR)                          0.062      1.282 r
+  mult_26/U324/CO (ADDFX2A12TR)                          0.062      1.344 r
+  mult_26/U323/CO (ADDFX2A12TR)                          0.062      1.405 r
+  mult_26/U326/CO (ADDFX2A12TR)                          0.062      1.467 r
+  mult_26/U325/CO (ADDFX2A12TR)                          0.062      1.528 r
+  mult_26/U293/CO (ADDFX2A12TR)                          0.062      1.590 r
+  mult_26/U292/CO (ADDFX2A12TR)                          0.062      1.652 r
+  mult_26/U297/CO (ADDFX2A12TR)                          0.062      1.713 r
+  mult_26/U296/CO (ADDFX2A12TR)                          0.062      1.775 r
+  mult_26/U291/CO (ADDFX2A12TR)                          0.062      1.836 r
+  mult_26/U332/CO (ADDFX2A12TR)                          0.062      1.898 r
+  mult_26/U331/CO (ADDFX2A12TR)                          0.088      1.986 r
+  mult_26/U301/Y (XOR2X2A12TR)                           0.064      2.051 r
+  mult_26/product[30] (mult_DW_mult_tc_1)                0.000      2.051 r
+  stage1_a2_reg_30_0/D (DFFRPQX2A12TR)                   0.000      2.051 r
+  data arrival time                                                 2.051
+
+  clock clock (rise edge)                                2.200      2.200
+  clock network delay (ideal)                            0.000      2.200
+  clock uncertainty                                     -0.110      2.090
+  stage1_a2_reg_30_0/CK (DFFRPQX2A12TR)                  0.000      2.090 r
+  library setup time                                    -0.039      2.051
+  data required time                                                2.051
+  -----------------------------------------------------------------------------------------------
+  data required time                                                2.051
+  data arrival time                                                -2.051
+  -----------------------------------------------------------------------------------------------
+  slack (MET)                                                       0.001
+
+
+1
+report_constraints
+ 
+****************************************
+Report : constraint
+Design : mult
+Version: S-2021.06-SP5
+Date   : Fri Jan 24 13:14:54 2025
+****************************************
+
+
+                                                   Weighted
+    Group (max_delay/setup)      Cost     Weight     Cost
+    -----------------------------------------------------
+    clock                        0.00      1.00      0.00
+    default                      0.00      1.00      0.00
+    -----------------------------------------------------
+    max_delay/setup                                  0.00
+
+                              Total Neg  Critical
+    Group (critical_range)      Slack    Endpoints   Cost
+    -----------------------------------------------------
+    clock                        0.00         0      0.00
+    default                      0.00         0      0.00
+    -----------------------------------------------------
+    critical_range                                   0.00
+
+                                                   Weighted
+    Group (min_delay/hold)       Cost     Weight     Cost
+    -----------------------------------------------------
+    clock                        0.01      1.00      0.01
+    default                      0.00      1.00      0.00
+    -----------------------------------------------------
+    min_delay/hold                                   0.01
+
+
+    Constraint                                       Cost
+    -----------------------------------------------------
+    max_transition                                   0.00 (MET)
+    max_fanout                                       0.00 (MET)
+    max_capacitance                                  0.00 (MET)
+    max_delay/setup                                  0.00 (MET)
+    sequential_clock_pulse_width                     0.00 (MET)
+    critical_range                                   0.00 (MET)
+    min_delay/hold                                   0.01 (VIOLATED)
+    min_period                                       0.00 (MET)
+
+
+1
+checkpoint report
+CPU-report: 15
+MEM-report: 235112
+CLK-report: 1737749694
+#----------------------------------------------------------------------#
+#                                 WRITE                                #
+#----------------------------------------------------------------------#
+current_design $design_name
+Current design is 'mult'.
+{mult}
+write -format ddc -hierarchy -output $design_name.dcopt.ddc
+Writing ddc file 'mult.dcopt.ddc'.
+1
+write -format verilog -hierarchy -output $design_name.dcopt.v
+Writing verilog file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.dcopt.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 1 nets to module mult using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+1
+write_sdc $design_name.dcopt.sdc
+1
+write_sdf -context verilog $design_name.dcopt.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.dcopt.sdf'. (WT-3)
+1
+redirect $design_name.dcopt.constraints { report_constraints -all_violators -verbose -significant_digits 3}
+redirect $design_name.dcopt.paths { report_timing -path end -delay max -max_paths 20 -nworst 100 -significant_digits 3}
+redirect $design_name.dcopt.fullpaths { report_timing -path full -delay max -max_paths 20 -nworst 100 -significant_digits 3}
+redirect $design_name.dcopt.area { report_area }
+redirect $design_name.dcopt.power { report_power }
+# write_mw_verilog -design $design_name $design_name.mw.v
+write_parasitics -format reduced -output $design_name.spef
+Information: Writing parasitics to file '/home/u1538580/Adv_VLSI/Lab_1_Adv_VLSI/synthesis/mult.spef'. (WP-3)
+1
+checkpoint write
+CPU-write: 18
+MEM-write: 242856
+CLK-write: 1737749697
+exit
+
+Memory usage for this session 237 Mbytes.
+Memory usage for this session including child processes 237 Mbytes.
+CPU usage for this session 18 seconds ( 0.01 hours ).
+Elapsed time for this session 20 seconds ( 0.01 hours ).
+
+Thank you...

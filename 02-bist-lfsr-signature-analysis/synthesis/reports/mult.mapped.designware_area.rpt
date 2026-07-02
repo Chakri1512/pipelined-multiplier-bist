@@ -1,0 +1,49 @@
+report_area -designware  
+ 
+****************************************
+Report : area
+Design : mult
+Version: S-2021.06-SP5
+Date   : Tue Mar 18 18:07:26 2025
+****************************************
+
+Library(s) Used:
+
+    scadv12_cmos10sf_rvt_tt_1p0v_25c (File: /uusoc/facility/cad_common/Artisan/GF/cmos65g/aci/sc-adv12/synopsys/scadv12_cmos10sf_rvt_tt_1p0v_25c.db)
+
+Number of ports:                           66
+Number of nets:                          1575
+Number of cells:                         1305
+Number of combinational cells:           1071
+Number of sequential cells:               234
+Number of macros/black boxes:               0
+Number of buf/inv:                         57
+Number of references:                      65
+
+Combinational area:               4461.600050
+Buf/Inv area:                      103.199997
+Noncombinational area:            2260.800081
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                  6722.400132
+Total area:                 undefined
+
+Area of detected synthetic parts
+--------------------------------
+  No DW parts to report!
+
+Estimated area of ungrouped synthetic parts
+-------------------------------------------
+                             Estimated  Perc. of
+  Module     Implem.  Count       Area cell area
+  ---------- -------  ----- ---------- ---------
+  DW01_sub    pparch      1   793.5891     11.8%
+  DW_mult_tc apparch      2  4695.9305     69.9%
+  ---------- -------  ----- ---------- ---------
+  Total:                  3  5489.5196     81.7%
+
+Total synthetic cell area:              5489.5196  81.7%  (estimated)
+
+
+
