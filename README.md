@@ -1,8 +1,26 @@
-# ASIC Design & Analysis of a Pipelined Multiplier with BIST
+# ASIC Design of a Pipelined Multiplier with BIST
 
 An end-to-end digital VLSI project built around a **4-stage pipelined signed multiplier** with **Built-In Self-Test (BIST)**, taken from RTL through synthesis, timing/power analysis, and transistor-level characterization. The datapath computes the function **`result = a² − a·b`** on 16-bit signed inputs, and is wrapped with an LFSR pattern generator and a signature analyzer for self-test.
 
 *Advanced VLSI Design course project — University of Utah, ECE. Developed as a sequence of design labs and assembled into a single project.*
+
+## Engineering results at a glance
+
+| Metric | Reported result / scope |
+|---|---|
+| RTL interface | Two signed 16-bit inputs, signed 32-bit output |
+| Arithmetic function | `a² − a·b` |
+| Evaluated clock constraint | 0.420 ns (approximately 2.38 GHz) |
+| Register-to-register critical path | 0.360 ns (360 ps) |
+| Typical-corner worst slack | −0.001 ns (−1 ps); timing not fully closed |
+| Fast and slow corners | Hold violations reported |
+| Estimated total power | 198.7 µW, activity-based PrimeTime analysis |
+| Energy per applied test vector | 9.935 pJ, based on 64 vectors over 3,200 ns |
+| Self-test response compaction | Two 16-bit signature analyzers combined into a 32-bit signature |
+
+These are academic synthesis and simulation results, not measured silicon performance. The 2.38 GHz value is a clock target, not a sign-off frequency. The energy result reflects the testbench workload, not continuous full-rate throughput. The timing study uses an ideal clock network.
+
+[Timing and power analysis](03-timing-power-analysis/README.txt) · [Multiplier RTL](01-rtl-pipelined-multiplier/synthesis/mult.v) · [BIST integration](02-bist-lfsr-signature-analysis/synthesis/chip.v) · [Signature validation RTL](02-bist-lfsr-signature-analysis/synthesis/validate.v)
 
 ## What's Inside
 
@@ -22,10 +40,14 @@ Phases 04 and 05 characterize cells across **130 nm, 32 nm, and 7 nm FinFET** te
 ## Design Highlights
 
 - **Pipelined multiplier:** 4-stage signed datapath (`a²`, `a·b`, subtract, register) with synchronous reset — see `01-rtl-pipelined-multiplier/synthesis/mult.v`.
-- **BIST:** 16-bit LFSR pseudo-random pattern generator (`lfsr16.v`) and a tapped-LFSR/MISR signature analyzer (`sa16.v`) integrated in `chip.v` for at-speed self-test.
+- **BIST:** LFSR-based pseudorandom pattern generation and test-mode multiplexing, with two 16-bit response compactors (`sa16.v`) combined into a 32-bit signature in `validate.v`. The supplied logic contains a 256-cycle counter and a zero-signature failure check; no measured fault coverage or golden-signature qualification is claimed.
 - **Golden-model verification:** C++ reference model used to validate RTL functional correctness.
-- **Physical characterization:** synthesized at a ~0.42 ns clock period (~2.38 GHz typical corner); power ≈ 199 µW; energy-delay product reported across corners.
+- **Timing and power characterization:** evaluated a 0.42 ns clock constraint, analyzed a 360 ps register-to-register path, and estimated 198.7 µW from simulation activity; timing violations remain as documented above.
 - **Technology scaling:** energy-delay product and power measured across 130 nm → 32 nm → 7 nm, quantifying FinFET efficiency gains.
+
+## Analysis workflow
+
+The timing/power lab documents Makefile targets for VCD generation, PrimeTime timing and power analysis, SDF generation, and corner validation. The repository also preserves Tcl analysis scripts and HSPICE decks. Proprietary tools, licenses and compatible technology libraries are required to rerun the commercial EDA flow. Original lab artifacts are retained for reference.
 
 ## Repository Structure
 
